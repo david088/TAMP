@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** the MVP is complete (27 December 2026, build `sim-p4dlg-g5-c19`).
+> **Status:** the MVP and the first learning design increment are complete (27 December 2026, build `sim-ld1-c22`).
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -20,10 +20,10 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 | **Today** | A daily plan that fits your study time, reviews that are due, and suggested next topics |
 | **Roadmap** | All 98 topics and how they build on each other |
 | **Learn** | Foundations, data structures, algorithms, engineering, systems and system design, with lessons, reference sheets, external links and knowledge checks |
-| **Practice** | Guided and timed coding exercises in Java, C and C++, with AI grading when you ask for it |
+| **Practice** | Guided and timed coding exercises in Java, C and C++, with AI grading when you ask for it. After a guided submission, most exercises offer a worked solution |
 | **System design interviews** | Two seven-stage sessions, one guided and one independent, with clarifying questions, changing requirements, automatic checks and an optional AI review |
 | **Progress** | Evidence by skill, plus coding and design review history |
-| **Weaknesses** | Problems found by grading, with links to the topics that address them |
+| **Weaknesses** | Problems found by grading, with what to study and, for many coding problems, an exercise or drill to try next |
 | **Settings** | Study time, interview timing, backup and restore |
 
 ## Curriculum
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For the MVP build its SHA-256 is `6a7b148bcef7ced3222df49ec5a4447e366d44fe3ba3165a6b0eef01097bc53a`.
+This writes `build-out/index.html`. For this build its SHA-256 is `a648c298e7db33d6429b0ab95a2d5b467826729d951cea69ed3f7d99ce9a2aa6`.
 
 Open the file in a browser, go to **Resources** and install the content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
@@ -85,7 +85,7 @@ node tests/c19a.js
 
 - **Design grading is provisional.** It has not been calibrated, and its explanations can contain mistakes. It is not a hiring judgment or a measure of interview readiness.
 - The app cannot run code. You run it elsewhere and enter the test results.
-- Coding weaknesses can improve provisionally but cannot be fully cleared yet.
+- Coding weaknesses cannot be fully cleared yet. The current exercises count as practice only, because the app cannot confirm that they were unseen.
 - System design practice is limited to two sessions, with pre-written interviewer answers.
 - It is meant for one person, on one device, in one tab. Other setups are untested.
 
@@ -93,7 +93,7 @@ node tests/c19a.js
 
 Nothing below has started, and the order is not decided.
 
-- Learning design improvements
+- More learning design improvements
 - Better grading accuracy, and calibration
 - More system design scenarios, including low-level design
 - SQL and Kafka; containers, build tools and CI/CD; Python and AI/ML

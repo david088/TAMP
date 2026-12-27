@@ -1,0 +1,44 @@
+{
+ "hld-pilot-compute@v1": {
+  "mode": "guided",
+  "contentHash": "sha256:5d41bd2f8b79bf2cc289ac48bc611b75735d9299f345ef9de8beeaaf38395a27",
+  "intro": "**One strong answer. Other designs can be equally valid.** Compare the reasoning, not the exact parts.",
+  "parts": [
+   {
+    "n": 1,
+    "title": "Scope",
+    "text": "A *scientist* submits a run. The *service* accepts it. A *worker* computes. The service, not the worker, decides the official result.\n- **\"Accepted\" means:** the run is saved and will not be forgotten. It does not mean finished.\n- **Must never happen:** a run has two different official results, or publishes after a confirmed cancel.\n- **Should eventually happen:** each accepted run is published, canceled or reported as failed.\n- **Assumption to check:** running the same job twice is wasteful but harmless."
+   },
+   {
+    "n": 2,
+    "title": "Capacity",
+    "text": "- Average: 172,800 ÷ 86,400 = **2 jobs per second**.\n- Peak: 2 × 5 = **10 per second**.\n- Busy at once: 10 per second × 12 seconds = **120 slots of demand**.\n\nThis is not how many to buy. With exactly 120, any burst creates a queue. With 150, average use at peak would be 80%. The right number also depends on the waiting-time target, uneven arrivals, retries and failed machines. Measure waiting time, including the slowest 1%, before promising a figure."
+   },
+   {
+    "n": 3,
+    "title": "Requests and records",
+    "text": "- *Submit* sends a request key chosen by the client. The lab and key together must be unique.\n- **Lost reply:** send the same key again and get the same run back.\n- **Deliberate rerun:** use a new key, even if the input is identical.\n- **Same key, different input:** refuse it as a conflict.\n- Records: **run** (lab, key, input, status, current attempt, result) and **attempt** (worker, output location, times)."
+   },
+   {
+    "n": 4,
+    "title": "End to end",
+    "text": "```\n[Scientist] client\n[API] service\n[Runs DB] store\n[Worker] service\n[Files] store\nScientist -> API : submit\nAPI -> Runs DB : save, then reply \"accepted\"\nWorker -> Runs DB : claim attempt\nWorker -> Files : save this attempt's output\nWorker -> Runs DB : publish if still current\nScientist -> API : read status and result\n```\nThe database decides what is visible. **To test it,** finish jobs in a different order from submission and check that every run still has at most one result.\n\n**Another valid design:** a message queue hands out the work, which absorbs bursts well. It can deliver a job twice, so the database must still choose the winner. It also needs a safe way to save the run and send the message together. A third option is one ordered history of events per run, useful when audit matters."
+   },
+   {
+    "n": 5,
+    "title": "Deep dive: publishing one result",
+    "text": "Before: `running, attempt 2, no result`. After: `published, attempt 2, result file 2`.\n1. The worker saves its output under a name used only by that attempt, and checks that it is complete.\n2. It then asks the database to publish:\n```sql\nUPDATE runs SET status = 'published', result_ref = :ref, result_checksum = :sum\nWHERE id = :run AND status = 'running' AND current_attempt = :attempt;\n```\nOne changed row means it won. Zero means it did not, so read the run to see why. **Cost:** some unused files must be cleaned up later."
+   },
+   {
+    "n": 6,
+    "title": "Cancel, and ten times the load",
+    "text": "Cancel uses the same record, so only one action can win:\n```sql\nUPDATE runs SET status = 'cancelled'\nWHERE id = :run AND lab_id = :lab AND status IN ('accepted', 'running');\n```\n`:lab` comes from the signed-in user, never from the request. If nothing changed and the run is published, answer \"too late\".\n\nPeak arrivals become **100 per second**, so demand is 100 × 12 = **1,200 slots**. One lab sends 70% of them. A single first-come queue keeps arrival order but gives no lab its own share. When that lab sends a burst, small labs wait behind it, even though they caused little of the load. If arrivals stay above capacity, waits keep growing and no lab is guaranteed any part of the service. Give each lab a guaranteed share and lend out unused slots. Limit each lab's backlog, and refuse new runs *before* accepting them."
+   },
+   {
+    "n": 7,
+    "title": "The incident",
+    "text": "1. Worker A saves file 1, then goes silent. Silence does not prove that it stopped.\n2. The service raises the current attempt to 2 and starts worker B.\n3. A returns and tries to publish attempt 1. It is no longer current, so nothing changes.\n4. B and the cancel now compete. If **B** commits first, the scientist sees result 2 and \"too late to cancel\". If **cancel** commits first, neither result is published.\n5. If B or the scientist gets no reply, they read the saved status before trying again.\n\n**Clean up** an output file only when all three are true:\n- no published result refers to it;\n- it can never become the official result later;\n- nobody is still reading it.\n\nKeep published results for as long as the retention policy requires.\n\n**Alert** someone when runs wait too long, workers often return late, or a published file is missing. **Access:** check the lab on every read *and* change, and let a worker touch only its assigned run.\n\n**Reconsider this design** if the database can no longer handle the claims, or if runs become long workflows with many steps."
+   }
+  ]
+ }
+}

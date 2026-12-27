@@ -1,5 +1,5 @@
 /* ===== APP: platform, store, flows and UI (Phase 1 vertical slice) ===== */
-const APP = 'sim-p4dlg-g5-c19', SCHEMA = 1;
+const APP = 'sim-ld1-c22', SCHEMA = 1;
 const $ = id => document.getElementById(id);
 let db = null, user = null, sample = null, dl = null, uid = null, storeName = 'none';
 const mem = {};
@@ -187,9 +187,9 @@ const reduced = w => w.rehearsalPriority === 'reduced';
 const dueWeaknesses = () => S.weaknesses.filter(w => isActive(w) && w.dueDate && w.dueDate <= clock.today()).sort((a, b) => reduced(a) - reduced(b) || b.severity - a.severity || a.dueDate.localeCompare(b.dueDate));
 function recommend() {
   const due = dueWeaknesses();
-  for (const w of due) { const m = timedPool().find(i => i.item.skills.includes(w.skill) && !attemptsFor(i.itemId).length); if (m) return { item: m, why: `due: ${w.skill} / ${w.cause}`, weakness: w }; }
-  const unseen = timedPool().find(i => !attemptsFor(i.itemId).length);
-  if (unseen) return { item: unseen, why: 'next unseen question' };
+  for (const w of due) { const m = timedPool().find(i => i.item.skills.includes(w.skill) && !recorded(i.itemId)); if (m) return { item: m, why: `due: ${wkName(w)}`, weakness: w }; }
+  const unseen = timedPool().find(i => !recorded(i.itemId));
+  if (unseen) return { item: unseen, why: 'no recorded attempt' };
   const oldest = timedPool().sort((a, b) => ((attemptsFor(a.itemId)[0] || {}).startedAt || '').localeCompare((attemptsFor(b.itemId)[0] || {}).startedAt || ''))[0];
   return oldest ? { item: oldest, why: 'all seen; a repeat is learning only and cannot clear a weakness' } : null;
 }
@@ -324,6 +324,8 @@ async function gradeSubmission(subId, tier = 'default') {
     let job = await get('grading', jobId);
     if (job && job.status === 'final') return { refused: 'final', job };
     if (!job) { job = { id: jobId, schemaVersion: 1, submissionId: subId, attemptId: att.id, rubricRef: att.rubricRef, status: 'pending', tries: [], createdAt: now() }; await put('grading', job); }
+    const saved = await get('reviews', reviewId(subId, rubric.rubricId, rubric.rubricVersion, 1), { strict: true }); /* a review that is already saved is finished, never requested again */
+    if (saved) { await finalizeGrade(saved, att, sub, item, job); await loadAll(); return { review: saved, job }; }
     const { ctx, applicable } = gradingContext(att, sub, item, rubric);
     const wsum = S.weaknesses.filter(w => isActive(w)).slice(0, 3).map(w => `${w.skill}/${w.cause} severity ${w.severity}`);
     const prompt = buildPrompt(att, sub, item, rubric, applicable, wsum), reqModel = { tier };
@@ -348,9 +350,12 @@ async function gradeSubmission(subId, tier = 'default') {
   } finally { inflight.delete(lock); }
 }
 /* Everything after the review is written is idempotent, so reconcile() can finish an interrupted grade. */
+/* LD-INT-1: 'unseen' needs a complete, authoritative history. A failed read defers finalizing: nothing is counted, and recovery applies the same rule to the stored submission time. */
+async function exposureHistory() { const k = ['attempts', 'submissions', 'reviews', 'weaknesses', 'drafts'], v = await Promise.all(k.map(x => list(x, { strict: true }))); return { ...Object.fromEntries(k.map((x, i) => [x, v[i]])), gaps: LDI.GAPS }; }
 async function finalizeGrade(rev, att, sub, item, job) {
-  const prior = attemptsFor(att.questionRef.itemId).filter(a => a.id !== att.id && a.startedAt < att.startedAt);
-  const q = updateQueue((await list('weaknesses', { strict: true })), { reviewId: rev.id, submissionId: sub.id, itemId: att.questionRef.itemId, questionSkills: item.skills, isCoding: item.type === 'coding', verdict: rev.verdict, criteria: rev.criteria, weaknesses: rev.weaknesses, execution: sub.execution.provenance, executionResult: sub.execution.result, unaided: !(att.aids.hints || att.aids.aiAssist || att.aids.externalDocs), unseen: prior.length === 0, today: clock.today(), at: now(), activeCap: settings().budgets.activeWeaknessCap });
+  let H; try { H = await exposureHistory(); } catch (x) { throw Object.assign(new Error('Your review is saved, but your attempt history could not be read (' + x.message + '), so your weaknesses were not updated. Finish it here, or reload the page. No new AI request is needed.'), { deferred: true }); }
+  const ex = LDI.codingExposure(att, sub, H);
+  const q = updateQueue(H.weaknesses, { reviewId: rev.id, submissionId: sub.id, itemId: att.questionRef.itemId, questionSkills: item.skills, isCoding: item.type === 'coding', verdict: rev.verdict, criteria: rev.criteria, weaknesses: rev.weaknesses, execution: sub.execution.provenance, executionResult: sub.execution.result, unaided: !(att.aids.hints || att.aids.aiAssist || att.aids.externalDocs), unseen: ex.status === 'unseen', exposure: ex.status, today: clock.today(), at: now(), activeCap: settings().budgets.activeWeaknessCap });
   for (const w of q.changed) await put('weaknesses', w);
   fault('grade:afterWeaknesses');
   job.status = 'final'; await put('grading', job);
@@ -513,6 +518,19 @@ function render() {
 function pill(t, c) { return h('span', { class: 'pill ' + (c || (t === 'easy' || t === 'medium' || t === 'hard' ? 'd-' + t : '')) }, t); }
 const ACR = { dp: 'DP', api: 'API', jvm: 'JVM', gpu: 'GPU', sql: 'SQL', os: 'OS', io: 'I/O', ai: 'AI', ml: 'ML', ci: 'CI', cd: 'CD', bst: 'BST', http: 'HTTP', tcp: 'TCP', c: 'C', cpp: 'C++' };
 function human(id) { const w = String(id).split('-').map(x => ACR[x] || x); const s = w.join(' '); return s.charAt(0).toUpperCase() + s.slice(1); }
+const wkName = w => human(String(w.skill).replace(/^sd-/, '')) + ' / ' + human(w.cause);
+/* LD-R2: a known content id inside learner text is shown as its title, linked to its topic. Unknown names and code blocks are left alone. */
+function idText(text, link) {
+  const out = []; let at = 0;
+  for (const m of String(text).matchAll(/[a-z0-9]+(?:-[a-z0-9]+)+/g)) {
+    const s = S.items.get(m[0]); if (!s || /[\w-]/.test(text[m.index - 1] || '') || /[\w-]/.test(text[m.index + m[0].length] || '')) continue;
+    const n = link && S.tree ? S.tree.nodes.find(x => x.resources.includes(m[0]) || x.cheatSheetId === m[0] || x.checkIds.includes(m[0]) || x.drillIds.includes(m[0])) : null;
+    out.push(text.slice(at, m.index), n ? h('button', { class: 'lnk', 'data-ref': m[0], onclick: () => setPage('topic', n.id) }, s.item.title) : '\u201c' + s.item.title + '\u201d'); at = m.index + m[0].length;
+  }
+  out.push(text.slice(at)); return out;
+}
+/* the recommendation itself is unchanged; only its wording */
+const recReason = r => { const s = r.cites && r.cites[0] && S.items.get(r.cites[0]); if (r.tier === 1 && s) return `your latest answer to \u201c${s.item.title}\u201d was wrong`; return r.reason.replace(/^active weakness (\S+) \/ (\S+)/, (_, k, c) => 'active weakness ' + wkName({ skill: k, cause: c })); };
 const skillPill = k => h('span', { class: 'pill', title: 'skill id: ' + k, 'data-skill': k }, human(k));
 function verBadge(item) {
   const v = item.verification, link = item.source.kind === 'canonical-link';
@@ -550,7 +568,7 @@ function planModel() {
     for (const a of liveAtt) for (const n of nodes) if (n.drillIds.includes(a.questionRef.itemId)) doneNodes.add(n.id);
     const doneW = S.weaknesses.filter(w => (w.history || []).some(x => x.at && todayOf(x.at) === today)).map(w => w.id), doneT = liveAtt.some(a => a.mode === 'timed' || a.mode === 'mock');
     const tmin = settings().budgets.timedMinutes.medium, costs = {}, label = {};
-    const dueW = dueWeaknesses().map(w => { costs['W:' + w.id] = 10; label['W:' + w.id] = `${w.skill} / ${w.cause}`; return 'W:' + w.id; });
+    const dueW = dueWeaknesses().map(w => { costs['W:' + w.id] = 10; label['W:' + w.id] = wkName(w); return 'W:' + w.id; });
     const dueQ = due.map(x => { costs['Q:' + x.id] = 2; const it = itemOf(x.id), n = nodeOf.get(x.id); label['Q:' + x.id] = (n ? n.title + ': ' : '') + (it.title || x.id); return 'Q:' + x.id; });
     const missedN = nodes.filter(n => n.checkIds.some(id => { const c = lastCheck(id); return c && !c.correct && itemOf(id); })).slice(0, 3).map(n => { costs['M:' + n.id] = 2; label['M:' + n.id] = n.title; return 'M:' + n.id; });
     const rs = recs(), nextT = []; for (const r of rs) { if (missedN.includes('M:' + r.nodeId)) continue; costs['N:' + r.nodeId] = r.target && r.target.kind === 'sheet' ? 15 : 10; label['N:' + r.nodeId] = r.title; nextT.push('N:' + r.nodeId); }
@@ -652,7 +670,7 @@ function topicCard(n, m) {
   const div = h('div', { class: 'tcard', 'data-node': n.id }, h('div', { class: 'tc-top' }, h('button', { class: 'tc-title', onclick: () => setPage('topic', n.id) }, n.title), stBadge(m)),
     h('div', {}, ...badges(m), n.cheatSheetId ? pill('cheat sheet') : null, m.total ? pill(`${m.total} check${m.total > 1 ? 's' : ''}`) : null, m.drills ? pill(`${m.drills} drill${m.drills > 1 ? 's' : ''}`) : null, cat ? pill(cat) : null));
   if (pre.length) div.append(h('p', { class: 'sub' }, 'Suggested first (advice, not a lock): ', ...pre.map(q => h('button', { class: 'lnk', onclick: () => setPage('topic', q.id) }, q.title))));
-  if (m.rec) div.append(h('p', { class: 'sub' }, 'Why: ' + m.rec.reason));
+  if (m.rec) div.append(h('p', { class: 'sub' }, 'Why: ' + recReason(m.rec)));
   return div;
 }
 const FLT = () => S.flt || (S.flt = { q: '', status: '', has: '', diff: '' });
@@ -711,7 +729,7 @@ function pRoadmap(root) {
   const views = h('div', { class: 'pills', role: 'group', 'aria-label': 'Roadmap view' }, ...[['diagram', 'Diagram'], ['list', 'List']].map(([v, t]) => h('button', { class: 'fp', 'aria-pressed': v === view ? 'true' : 'false', onclick: () => { S.rmView = v; render(); } }, t)));
   root.append(tabs, views);
   const models = nodeModels(), nodes = S.tree.nodes.filter(n => scope === 'Overall' || (mapOk && S.nav.byNode.get(n.id) === scope)).sort((a, b) => a.order - b.order);
-  const rs = recs(); root.append(h('section', { id: 'rmRec' }, h('h3', {}, 'Recommended next'), rs.length ? h('div', {}, ...rs.map(r => h('p', {}, h('span', { 'aria-hidden': 'true' }, '\u2605 '), h('button', { onclick: () => setPage('topic', r.nodeId) }, r.title), ' ', h('span', { class: 'sub' }, r.reason)))) : h('p', { class: 'sub' }, 'Nothing to suggest right now.'), h('p', { class: 'sub' }, 'Same suggestions as Today. They are advice and do not lock anything.')), legend());
+  const rs = recs(); root.append(h('section', { id: 'rmRec' }, h('h3', {}, 'Recommended next'), rs.length ? h('div', {}, ...rs.map(r => h('p', {}, h('span', { 'aria-hidden': 'true' }, '\u2605 '), h('button', { onclick: () => setPage('topic', r.nodeId) }, r.title), ' ', h('span', { class: 'sub' }, recReason(r))))) : h('p', { class: 'sub' }, 'Nothing to suggest right now.'), h('p', { class: 'sub' }, 'Same suggestions as Today. They are advice and do not lock anything.')), legend());
   root.append(h('p', { class: 'sub', id: 'rmCount' }, `${nodes.length} topics in this view.`));
   if (view === 'diagram') root.append(diagram(nodes, models), h('p', { class: 'sub' }, 'Use the List button for a screen-reader and narrow-screen friendly version with search and filters.'));
   else root.append(curriculumList(nodes, models, { groupByDepth: true }));
@@ -763,9 +781,9 @@ function pPractice(root) {
   root.append(mixedCard());
   const nodeOf = id => (S.tree ? S.tree.nodes.find(n => n.drillIds.includes(id)) : null);
   root.append(h('h3', {}, 'Labelled practice questions'));
-  for (const s of practiceItems()) {
+  for (const s of heldLast(practiceItems().map(x => x.itemId)).map(id => S.items.get(id))) {
     const it = s.item, att = attemptsFor(s.itemId), lastRv = att.map(reviewFor).find(Boolean), tn = nodeOf(s.itemId);
-    root.append(h('section', { class: 'lane' }, h('h3', {}, it.title), h('p', {}, pill(it.difficulty), ...it.skills.map(k => skillPill(k)), tn ? pill('topic: ' + tn.title) : null, pill(att.length ? `attempted ${att.length}\u00d7` : 'no prior recorded attempt')), h('p', {}, verBadge(it), lastRv ? pill('last: ' + vtext(lastRv.verdict) + ' (provisional)', VCLASS[lastRv.verdict]) : null),
+    root.append(h('section', { class: 'lane' }, h('h3', {}, it.title), h('p', {}, pill(it.difficulty), ...it.skills.map(k => skillPill(k)), tn ? pill('topic: ' + tn.title) : null, pill(att.length ? `attempted ${att.length}\u00d7` : recorded(s.itemId) ? 'opened before, then abandoned' : 'no prior recorded attempt')), heldNote(s.itemId), h('p', {}, verBadge(it), lastRv ? pill('last: ' + vtext(lastRv.verdict) + ' (provisional)', VCLASS[lastRv.verdict]) : null),
       h('div', { class: 'actrow' }, h('strong', {}, 'Learning (labelled): '), h('div', { class: 'btns' }, it.modes.includes('learn') ? h('button', { 'data-pg': 'begin', onclick: e => begin(s.itemId, 'learn', e.currentTarget) }, 'Untimed (learn)') : null, it.modes.includes('guided') ? h('button', { 'data-pg': 'begin', onclick: e => begin(s.itemId, 'guided', e.currentTarget) }, 'Guided (aided)') : null)),
       h('div', { class: 'actrow' }, h('strong', {}, 'Independent: '), h('div', { class: 'btns' }, it.modes.includes('timed') ? h('button', { class: 'go', 'data-pg': 'begin', onclick: e => begin(s.itemId, 'timed', e.currentTarget) }, `Timed, no aids (${limitFor(it, 'timed') / 60} min)`) : null))));
   }
@@ -779,10 +797,10 @@ function pInterviews(root) {
   root.append(h('h2', {}, 'Interviews'), h('p', { class: 'sub' }, 'What is supported today, and what is not. Nothing on this page awards credit or claims readiness.'));
   const open = S.attempts.filter(a => a.status === 'in_progress'), sub = S.attempts.filter(a => a.status === 'submitted');
   if (open.length || sub.length) { const sc = h('section', { id: 'ivResume' }, h('h3', {}, 'Resume existing work first')); for (const a of open) { const it = itemTitleOf(a), bl = S.blind && S.blind.has(a.id); sc.append(h('p', {}, h('button', { 'data-pg': 'openatt', onclick: e => openAttempt(a.id, e.currentTarget) }, bl ? 'Mixed question in progress' : (it ? it.title : 'Attempt')), ' ', pill(a.mode))); } for (const a of sub) { const it = itemTitleOf(a); sc.append(h('p', {}, (it ? it.title : 'Attempt'), ' ', pill('submitted, not graded yet'), h('button', { 'data-pg': 'openatt', onclick: e => openAttempt(a.id, e.currentTarget) }, 'Open'))); } root.append(sc); }
-  root.append(h('section', { id: 'ivSupported' }, h('h3', {}, 'Supported now'), h('ul', {}, h('li', {}, h('strong', {}, 'Staged system design interviews. '), 'Guided and independent high-level design with deterministic checks; AI grading is a restricted pilot (see above). ', h('button', { id: 'bDesign', onclick: () => { S.dsAtt = null; setPage('design'); } }, 'Open System design')), h('li', {}, h('strong', {}, 'Independent timed coding practice. '), 'Timed, no aids, graded only when you ask. ', h('button', { onclick: () => setPage('practice') }, 'Open Practice')), h('li', {}, h('strong', {}, 'Blind mixed assessment. '), 'One weekly question with hidden title and tags. ', h('button', { onclick: () => setPage('practice') }, 'Open the mixed assessment')), h('li', {}, h('strong', {}, 'Guided drills and recall checks. '), 'Learning only, recorded as aided. ', h('button', { onclick: () => setPage('roadmap') }, 'Open Roadmap')), h('li', {}, h('strong', {}, 'System design study material. '), 'Reading and recall checks only; graded design review exists only in the pilot above. ', h('button', { onclick: () => setPage('cat', 'System Design') }, 'Open System Design')))));
+  root.append(h('section', { id: 'ivSupported' }, h('h3', {}, 'Supported now'), h('ul', {}, h('li', {}, h('strong', {}, 'Staged system design interviews. '), 'Guided and independent high-level design with deterministic checks; AI grading is a restricted pilot: ', h('button', { class: 'lnk', id: 'bPilotInfo', onclick: () => { const x = $('ivPilot'); if (x) { x.tabIndex = -1; x.scrollIntoView({ block: 'start' }); x.focus(); } } }, 'what it covers'), '. ', h('button', { id: 'bDesign', onclick: () => { S.dsAtt = null; setPage('design'); } }, 'Open System design')), h('li', {}, h('strong', {}, 'Independent timed coding practice. '), 'Timed, no aids, graded only when you ask. ', h('button', { onclick: () => setPage('practice') }, 'Open Practice')), h('li', {}, h('strong', {}, 'Blind mixed assessment. '), 'One weekly question with hidden title and tags. ', h('button', { onclick: () => setPage('practice') }, 'Open the mixed assessment')), h('li', {}, h('strong', {}, 'Guided drills and recall checks. '), 'Learning only, recorded as aided. ', h('button', { onclick: () => setPage('roadmap') }, 'Open Roadmap')), h('li', {}, h('strong', {}, 'System design study material. '), 'Reading and recall checks only; graded design review exists only in the pilot above. ', h('button', { onclick: () => setPage('cat', 'System Design') }, 'Open System Design')))));
   const ev = evAttempts((a) => a.mode === 'timed' || a.mode === 'mock'), rows = ev.slice(0, 20);
   root.append(h('section', { id: 'ivRecord' }, h('h3', {}, 'Your timed attempts'), rows.length ? h('ul', {}, rows.map(x => { const bl = false; return h('li', {}, (bl ? 'Mixed question' : x.item.title) + ' \u00b7 ', pill(aidClass(x)), x.rv ? pill(vtext(x.rv.verdict) + ' (provisional)', VCLASS[x.rv.verdict]) : pill('not graded'), x.execution ? pill('execution: ' + execLabel(x.execution.provenance) + (x.execution.provenance === 'absent' ? '' : ', ' + x.execution.result)) : null); })) : h('p', { class: 'sub' }, 'No timed attempts yet.'), h('p', { class: 'sub' }, 'A graded timed attempt is graded exposure with the verdict actually received, including failures. It is not interview readiness.')));
-  root.append(h('section', { id: 'ivPilot' }, h('h3', {}, 'System design sessions (available)'), h('p', { class: 'sub' }, 'Staged high-level design sessions run on the System design page, guided or independent, with locked stages and submission pages you can review. AI grading is a restricted pilot: it covers only the two pilot design items, sends one request at a time only when you confirm it (Retry sends one new request directly, up to 3 tries), and produces a provisional review with no credit and no readiness claim. Nothing is graded automatically.')));
+  root.append(h('section', { id: 'ivPilot' }, h('h3', {}, 'System design sessions (available)'), h('p', { class: 'sub' }, 'Staged high-level design sessions run on the System design page, guided or independent, with locked stages and submission pages you can review. AI grading is a restricted pilot: it covers only the two pilot design items, sends one request at a time, and every request, including a retry, needs its own confirmation (up to 3 requests), and produces a provisional review with no credit and no readiness claim. Nothing is graded automatically.')));
   root.append(h('section', { id: 'ivSoon' }, h('h3', {}, 'Coming Soon'), h('p', { class: 'sub' }, 'Not available yet, and nothing here records progress or credit:'), h('ul', {}, ['Mock interview sessions', 'Free-form interviewing', 'Behavioral interviews', 'Python, SQL and Kafka interview tracks', 'Multi-file and repository exercises'].map(t => h('li', {}, t + ' ', pill('Coming Soon'))))));
 }
 function pHistory(root) {
@@ -808,7 +826,7 @@ function progressSummary() {
     const last = xs.filter(x => x.rv).sort((a, b) => b.rv.createdAt.localeCompare(a.rv.createdAt))[0];
     sec.append(h('div', { class: 'tcard' }, h('div', { class: 'tc-top' }, h('strong', {}, k), h('span', {}, b.length ? b.map(x => pill(x, 'st-prog')) : pill('no evidence badge'))), h('p', { class: 'sub' }, `${c.aided} aided, ${c.unaided} unaided, ${c.pending} pending, ${c.other} unclassified (attributed by each question\u2019s primary skill).`), last ? h('p', {}, 'Latest actual verdict: ', pill(vtext(last.rv.verdict) + ' (provisional)', VCLASS[last.rv.verdict]), pill('execution: ' + execLabel(last.execution.provenance) + (last.execution.provenance === 'absent' ? '' : ', ' + last.execution.result))) : h('p', { class: 'sub' }, 'No graded attempt yet.')));
   }
-  const ws = S.weaknesses.filter(w => w.status === 'active' && w.improvement === 'provisional' && w.verifiedClearance === 'pending'); if (ws.length) sec.append(h('p', {}, h('strong', {}, 'E4 (existing weakness records): '), ws.map(w => `${w.skill} / ${w.cause}`).join('; '), '. Provisional improvement only; clearance is pending and this app cannot record verified clearance.'));
+  const ws = S.weaknesses.filter(w => w.status === 'active' && w.improvement === 'provisional' && w.verifiedClearance === 'pending'); if (ws.length) sec.append(h('p', {}, h('strong', {}, 'E4 (existing weakness records): '), ws.map(wkName).join('; '), '. Provisional improvement only; clearance is pending and this app cannot record verified clearance.'));
   let tracked = 0, due = 0, next = null; for (const m of models.values()) { tracked += m.total ? 1 : 0; if (m.due) due++; if (m.nextDue && (!next || m.nextDue < next)) next = m.nextDue; }
   sec.append(h('p', { id: 'retention' }, h('strong', {}, 'Retention: '), `${S.checks.length} check answers recorded; ${due} topic${due === 1 ? '' : 's'} with a review due now; next scheduled review ${next || 'none yet'}. A correct delayed check shows recall only.`));
   const pend = all.filter(x => x.status === 'submitted'); if (pend.length) sec.append(h('p', {}, pill(`${pend.length} submitted attempt${pend.length > 1 ? 's' : ''} not graded yet`)));
@@ -821,9 +839,10 @@ function weaknessRemediation() {
   for (const w of act) {
     const own = S.tree ? S.tree.nodes.filter(n => (w.history || []).some(x => nodeItemIds(n).has(x.itemId))) : [], sh = S.tree ? S.tree.nodes.filter(n => !own.includes(n) && n.skills.includes(w.skill)).sort((a, b) => a.order - b.order).slice(0, 3) : [];
     const xs = evAttempts((a, it) => primarySkill(it) === w.skill), bd = LEARN.evidenceBadges({ attempts: xs.map(x => ({ itemId: x.itemId, mode: x.mode, status: x.status, aids: x.aids, review: x.review })), weakness: { status: w.status, improvement: w.improvement, verifiedClearance: w.verifiedClearance } });
-    const today = clock.today(), div = h('div', { class: 'tcard' }, h('div', { class: 'tc-top' }, h('strong', {}, `${w.skill} / ${w.cause}`), h('span', {}, pill('severity ' + w.severity), bd.includes('E4') ? pill('E4 provisional improvement, clearance pending', 'st-prog') : null)),
+    const today = clock.today(), div = h('div', { class: 'tcard' }, h('div', { class: 'tc-top' }, h('strong', {}, wkName(w)), h('span', {}, pill('severity ' + w.severity), bd.includes('E4') ? pill('E4 provisional improvement, clearance pending', 'st-prog') : null)),
       h('p', {}, w.dueDate ? (w.dueDate <= today ? h('strong', {}, `Practice due now (since ${w.dueDate}). `) : `Next scheduled practice ${w.dueDate}. `) : 'No practice scheduled. ', h('button', { onclick: () => setPage('practice') }, 'Open Practice')));
-    div.append(h('p', {}, h('strong', {}, 'Learn and fix: '), own.length ? own.map(n => h('button', { class: 'lnk', onclick: () => setPage('topic', n.id) }, n.title + ' (where it was identified)')) : h('span', { class: 'sub' }, 'no linked topic recorded. ')));
+    div.append(nextStep(weakOrigin(w)));
+    div.append(h('p', {}, h('strong', {}, 'Where it was identified: '), own.length ? own.map(n => h('button', { class: 'lnk', onclick: () => setPage('topic', n.id) }, n.title)) : h('span', { class: 'sub' }, 'no linked topic recorded. ')));
     if (sh.length) div.append(h('p', { class: 'sub' }, 'Topics sharing this skill: ', ...sh.map(n => h('button', { class: 'lnk', onclick: () => setPage('topic', n.id) }, n.title))));
     if (w.status === 'active' && (w.history || []).length) { const last = w.history[w.history.length - 1]; div.append(h('p', { class: 'sub' }, 'Latest result: ' + last.result + (last.why ? ' (' + last.why + ')' : ''))); }
     sec.append(div);
@@ -860,7 +879,7 @@ function pToday(root) {
   if (rec) root.append(h('section', {}, h('h3', {}, 'Suggested next question'), h('p', {}, h('strong', {}, rec.item.item.title), ' · ', rec.item.item.difficulty), h('p', { class: 'sub' }, rec.why), h('button', { class: 'go', onclick: () => setPage('practice') }, 'Choose a mode')));
   root.append(learnNextSection(), dsEvidenceBox(dsTodayView, d => d.weaknesses.length));
   const due = dueWeaknesses();
-  root.append(h('section', {}, h('h3', {}, `Weaknesses due (${due.length})`), due.length ? h('ul', {}, due.map(w => h('li', {}, `${w.skill} / ${w.cause} · severity ${w.severity} · due ${w.dueDate}${reduced(w) ? ' · reduced priority (provisionally improving)' : ''}`))) : h('p', { class: 'sub' }, 'Nothing due. Findings from graded reviews appear here.')));
+  root.append(h('section', {}, h('h3', {}, `Weaknesses due (${due.length})`), due.length ? h('ul', {}, due.map(w => h('li', {}, `${wkName(w)} · severity ${w.severity} · due ${w.dueDate}${reduced(w) ? ' · reduced priority (provisionally improving)' : ''}`))) : h('p', { class: 'sub' }, 'Nothing due. Findings from graded reviews appear here.')));
   const last = S.reviews[0];
   const nck = S.checks.length, okc = S.checks.filter(c => c.correct).length;
   root.append(h('section', {}, h('h3', {}, 'Progress'), h('p', {}, `${S.reviews.length} graded review${S.reviews.length === 1 ? '' : 's'} · ${S.weaknesses.filter(isActive).length} active weaknesses (${S.weaknesses.filter(w => w.improvement === 'provisional').length} provisionally improving, self-reported, not counted as mastery) · AI calls this month: ${S.aiMonth} · this page: ${aiCallsThisPage}`), last ? h('p', { class: 'sub' }, `Last: ${vtext(last.verdict)} (provisional) on ${fmtDate(last.createdAt)}`) : null, nck ? h('p', { class: 'sub', id: 'chkProg' }, `Knowledge checks: ${nck} answered, ${okc} correct. Learning only: checks never change weaknesses, clearance or mastery.`) : null));
@@ -916,7 +935,7 @@ async function pAttempt(root) {
   const snap = S.allItems.get(`${att.questionRef.itemId}@v${att.questionRef.itemVersion}`), it = snap.item;
   const SYS = isSystems(it); curSysItem = SYS ? it : null;
   const blind = S.blind && S.blind.has(att.id) && att.status === 'in_progress';
-  root.append(h('h2', {}, blind ? 'Mixed assessment question' : it.title), h('p', {}, blind ? null : pill(it.difficulty), pill(att.mode), verBadge(it), SYS ? pill(it.language === 'c' ? 'C' : 'C++') : null), h('section', {}, h('p', { class: 'prompt' }, it.prompt)), blind ? h('p', { class: 'sub' }, 'Title, topic, tags and difficulty are hidden until you submit. Starter code and the prompt are shown as authored.') : null);
+  root.append(h('h2', {}, blind ? 'Mixed assessment question' : it.title), h('p', {}, blind ? null : pill(it.difficulty), pill(att.mode), verBadge(it), SYS ? pill(it.language === 'c' ? 'C' : 'C++') : null), h('section', {}, h('p', { class: 'prompt' }, it.prompt)), blind ? h('p', { class: 'sub' }, 'Title, topic, tags and difficulty are hidden until you submit. Starter code and the prompt are shown as authored.') : '');
   if (SYS && it.toolchain) { const tc = it.toolchain; root.append(h('section', { id: 'toolchainBox' }, h('h3', {}, 'Toolchain'), h('p', { class: 'sub' }, `Standard ${tc.standard} · compilers ${tc.compilers.join(', ')} · sanitizer coverage across builds: ${tc.sanitizers.join(', ') || 'none'}. QA's reference runs are not your run. This app never runs code.`), h('p', { class: 'sub' }, 'Example build command (plain text, shown only; copy it into your own terminal):'), h('pre', { id: 'buildCmd' }, tc.build))); }
   if (att.mode === 'guided') root.append(guidePanel(att.questionRef.itemId, it));
   if (retired.has(att.id) && att.status === 'in_progress') { root.append(h('section', { id: 'roNote' }, h('p', {}, 'This attempt is read-only for now: its saved status could not be confirmed' + (authErr ? ' (' + authErr.message + ')' : '') + '. Nothing can be edited or saved until it is.'), h('button', { id: 'bRecheck', onclick: () => setPage('attempt') }, 'Check again'), h('button', { onclick: () => setPage('today') }, 'Back'))); return; }
@@ -991,20 +1010,20 @@ function attemptSubmitted(root, att) {
     if (!cur()) return; /* the page moved on: nothing is drawn */
     if (!subs.length) { const l0 = document.getElementById('subLoading'); if (l0) l0.remove(); box.append(h('p', { class: 'muted' }, 'The saved submission could not be read just now. It is stored; reload the page to see it.')); return; }
     const s = subs[subs.length - 1]; msg.dataset.sub = s.id;
-    box.append(h('details', { id: 'subAnswer', open: true }, h('summary', {}, 'Your submitted answer (read-only, ' + s.id + ')'), h('pre', { 'data-sub': s.id }, s.answer || '(no explanation)'), s.code ? h('pre', { 'data-sub': s.id }, s.code) : null));
+    box.append(h('details', { id: 'subAnswer', open: true }, h('summary', {}, 'Your submitted answer (read-only, ' + s.id + ')'), h('pre', { 'data-sub': s.id }, s.answer || '(no explanation)'), s.code ? h('pre', { 'data-sub': s.id }, s.code) : null), solutionBox(att, s));
     const l1 = document.getElementById('subLoading'); if (l1) l1.textContent = 'Loading grading status\u2026';
-    let job = null, jerr = null; try { job = await get('grading', gradingJobId(s.id, att.rubricRef.rubricId, att.rubricRef.rubricVersion)); } catch (x) { jerr = x; }
+    let job = null, jerr = null, unfinished = null; try { job = await get('grading', gradingJobId(s.id, att.rubricRef.rubricId, att.rubricRef.rubricVersion)); unfinished = await get('reviews', reviewId(s.id, att.rubricRef.rubricId, att.rubricRef.rubricVersion, 1)); } catch (x) { jerr = x; }
     if (!cur()) return; const l2 = document.getElementById('subLoading'); if (l2) l2.remove();
     if (jerr) { box.append(h('p', { class: 'sub', id: 'gradeStatusErr' }, 'Your answer is saved and shown above, but its grading status could not be read: ' + jerr.message + '. Grading is unavailable until it is read; nothing was changed.'), h('button', { id: 'bReread', onclick: () => setPage('attempt') }, 'Try reading again')); return; }
     const tries = job ? job.tries : [];
     /* R1-B3: feedback is shown only for the exact attempt, submission and grading try it came from */
     const fl = S.flash && typeof S.flash === 'object' ? S.flash : null; if (fl && fl.attId === att.id && fl.subId === s.id && fl.tries === tries.length) { S.flash = null; msg.textContent = fl.text; S.flashShown = fl.text; } else if (fl && fl.attId === att.id && fl.subId !== s.id) S.flash = null; else S.flashShown = ''; if (tries.length) box.append(h('p', { class: 'sub' }, `Grading tries so far: ${tries.length}. Last: ${tries[tries.length - 1].outcome}${tries[tries.length - 1].error ? ' (' + tries[tries.length - 1].error + ')' : ''}`));
-    box.append(h('p', { class: 'sub' }, `Execution on record: ${execLabel(s.execution.provenance)}. Time used: ${fmtT(s.durationSec)}.`), h('button', { class: 'go', id: 'bGrade', onclick: e => doGrade(s.id, msg, e.currentTarget) }, tries.length ? 'Retry grading (1 AI call)' : 'Grade now (1 AI call)'), lastRaw && tries.length ? h('details', {}, h('summary', {}, 'Last raw AI response'), h('pre', {}, String(lastRaw).slice(0, 6000))) : null);
+    box.append(h('p', { class: 'sub' }, `Execution on record: ${execLabel(s.execution.provenance)}. Time used: ${fmtT(s.durationSec)}.`), h('button', { class: 'go', id: 'bGrade', 'data-saved': unfinished ? '1' : null, onclick: e => doGrade(s.id, msg, e.currentTarget) }, unfinished ? 'Finish the saved review (no AI call)' : tries.length ? 'Retry grading (1 AI call)' : 'Grade now (1 AI call)'), lastRaw && tries.length ? h('details', {}, h('summary', {}, 'Last raw AI response'), h('pre', {}, String(lastRaw).slice(0, 6000))) : '');
     syncPend(); /* R1-B2: controls drawn after the awaits above also reflect any pending operation for this attempt */
   })();
 }
 function doGrade(subId, msg, el) { /* R1-B: one explicit AI request per click; pinned to subId; no automatic retry */
-  return pend('grade:' + subId, { group: 'attempt', rec: subId.replace(/-s\d+$/, ''), el, text: 'Grading\u2026 this can take a minute. One AI request was authorised by your click; nothing is retried automatically.', label: 'Grading', fn: async ({ stale }) => {
+  return pend('grade:' + subId, { group: 'attempt', rec: subId.replace(/-s\d+$/, ''), el, text: el && el.dataset.saved ? 'Finishing your saved review\u2026 no AI request is made.' : 'Grading\u2026 this can take a minute. One AI request was authorised by your click; nothing is retried automatically.', label: 'Grading', fn: async ({ stale }) => {
     const attId = subId.replace(/-s\d+$/, ''); if (!stale()) S.active = attId;
     const show = t => { if (msg && msg.isConnected && msg.dataset.sub === subId) msg.textContent = t; }, vis = () => { const v = $('view'), m = $('gradeMsg'); return !!(v && m && v.dataset.rec === attId && m.dataset.sub === subId); }, /* R1-B3: details only where this exact submission is displayed */
       to = fn => { if (stale()) toast(vis() && S.flash && S.flash.attId === attId && S.flash.subId === subId ? S.flash.text : 'Grading for another answer finished. Open that answer from History to see the result.'); else fn(); };
@@ -1015,7 +1034,8 @@ function doGrade(subId, msg, el) { /* R1-B: one explicit AI request per click; p
       if (r.failed) { S.flash = { attId, subId, tries: trN, text: 'The AI request failed (' + r.failed + '). Your answer is saved; you can retry.' }; return to(() => setPage('attempt')); }
       if (r.invalid) { S.flash = { attId, subId, tries: trN, text: 'The AI response was rejected and not used: ' + r.invalid.slice(0, 3).join(' | ') + (r.invalid.length > 3 ? ` (+${r.invalid.length - 3} more)` : '') + '. Your answer is saved; you can retry.' }; return to(() => setPage('attempt')); }
       to(() => setPage('review', r.review.id));
-    } catch (x) { show('Could not grade: ' + x.message); toast(vis() ? 'Could not grade the answer: ' + x.message : 'Grading for another answer did not complete. Open that answer from History for details.'); }
+    } catch (x) { if (x.deferred) { let n = 0; try { const at = await get('attempts', attId), j = await get('grading', gradingJobId(subId, at.rubricRef.rubricId, at.rubricRef.rubricVersion)); n = j ? j.tries.length : 0; } catch (_) { } S.flash = { attId, subId, tries: n, text: x.message }; return to(() => setPage('attempt')); }
+      show('Could not grade: ' + x.message); toast(vis() ? 'Could not grade the answer: ' + x.message : 'Grading for another answer did not complete. Open that answer from History for details.'); }
   } });
 }
 function pReview(root) {
@@ -1026,8 +1046,10 @@ function pReview(root) {
     h('p', { class: 'sub' }, `Execution: ${execLabel(rv.executionProvenance)}${rv.executionProvenance === 'self-reported' ? ', result ' + rv.executionResult : ''} · rubric ${rv.rubricRef.rubricId} v${rv.rubricRef.rubricVersion} · AI tier requested: ${rv.modelRequested.tier}; model ${rv.modelReported || 'not reported'}`)));
   root.append(h('section', {}, h('h3', {}, 'Highest risk'), h('p', {}, rv.highestRisk), h('h3', {}, 'Next drill'), h('p', {}, rv.nextDrill)));
   root.append(h('section', {}, h('h3', {}, 'Criteria'), ...rv.criteria.map(c => { const def = rub.criteria.find(x => x.id === c.id) || {}; return h('div', { class: 'crit' }, h('p', {}, h('strong', {}, def.name || c.id), ' ', pill(c.status === 'assessed' ? 'score ' + c.score + '/4' : c.status.replace('_', ' '), c.status === 'assessed' ? (c.score >= 3 ? 'ok' : 'warn') : 'warn'), pill('confidence ' + c.confidence), def.weight ? pill('weight ' + Math.round(def.weight * 100) + '%') : null), h('p', {}, c.rationale), ...(c.evidence || []).map(ev => h('p', { class: 'ev' }, ev.kind === 'quote' ? `Quote: “${ev.text}”` : ev.kind === 'code-lines' ? `Code lines ${ev.start}-${ev.end}: ${ev.excerpt}` : ev.kind === 'run-log' ? `Run log (${rv.executionProvenance}): ${ev.excerpt}` : `Missing: ${ev.expected} (asked in ${ev.promptRef})`))); })));
-  root.append(h('section', {}, h('h3', {}, 'What went well'), h('ul', {}, rv.strengths.map(s => h('li', {}, s))), h('h3', {}, 'Weaknesses found'), rv.weaknesses.length ? h('ul', {}, rv.weaknesses.map(w => h('li', {}, `${w.skill} / ${w.cause} · severity ${w.severity} · from ${w.criterionId}`))) : h('p', { class: 'sub' }, 'None recorded.')));
-  const q = S.weaknesses.filter(w => w.history.some(x => x.reviewId === rv.id)); if (q.length) root.append(h('section', {}, h('h3', {}, 'Queued for rehearsal'), h('ul', {}, q.map(w => h('li', {}, `${w.skill} / ${w.cause} · due ${w.dueDate || 'n/a'} · ${w.status}${w.improvement === 'provisional' ? ' · provisionally improving, verified clearance pending' : ''}`)))));
+  root.append(h('section', {}, h('h3', {}, 'What went well'), h('ul', {}, rv.strengths.map(s => h('li', {}, s))), h('h3', {}, 'Weaknesses found'), rv.weaknesses.length ? h('ul', {}, rv.weaknesses.map(w => h('li', {}, `${wkName(w)} · severity ${w.severity} · from ${(rub.criteria.find(c => c.id === w.criterionId) || {}).name || w.criterionId}`, nextStep({ skill: w.skill, cause: w.cause, itemId: rv.questionRef.itemId, drill: rv.nextDrill })))) : h('p', { class: 'sub' }, 'None recorded.')));
+  const q = S.weaknesses.filter(w => w.history.some(x => x.reviewId === rv.id)); if (q.length) root.append(h('section', {}, h('h3', {}, 'Queued for rehearsal'), h('ul', {}, q.map(w => h('li', {}, `${wkName(w)} · due ${w.dueDate || 'n/a'} · ${w.status}${w.improvement === 'provisional' ? ' · provisionally improving, verified clearance pending' : ''}`)))));
+  const ans = h('section', { id: 'rvAnswer' }), at = S.attempts.find(a => a.id === rv.attemptId); root.append(ans);
+  if (at) readSubs(at.id).then(subs => { const s = subs.find(x => x.id === rv.submissionId); if (s) ans.append(h('h3', {}, 'Your answer'), h('details', { id: 'subAnswer' }, h('summary', {}, 'Your submitted answer (read-only)'), h('pre', {}, s.answer || '(no explanation)'), s.code ? h('pre', {}, s.code) : null), solutionBox(at, s)); }).catch(x => ans.append(h('p', { class: 'sub' }, 'Your saved answer could not be read just now: ' + x.message + '. Nothing was changed.')));
   root.append(h('button', { class: 'go', onclick: () => setPage('practice') }, 'Next question'), h('button', { onclick: () => setPage('history') }, 'History'));
 }
 function weakDetail(w) {
@@ -1042,7 +1064,7 @@ function weakDetail(w) {
 function pQueue(root) {
   root.append(h('h2', {}, 'Weaknesses'), weaknessRemediation(), h('p', { class: 'sub' }, 'At most two new items per review. A weakness clears only after two distinct unaided passes on questions with no prior recorded attempt (coding passes need verified execution, which this version cannot record).'));
   if (!S.weaknesses.length) root.append(h('p', { class: 'sub' }, 'Empty.'));
-  for (const w of S.weaknesses.sort((a, b) => (a.status === 'deferred') - (b.status === 'deferred') || b.severity - a.severity)) root.append(h('section', { class: 'wk', 'data-weak': w.id }, h('p', { class: 'sub' }, `${human(w.skill)} \u00b7 ${human(w.cause)}`), h('p', {}, h('strong', {}, `${w.skill} / ${w.cause}`), ' ', pill('severity ' + w.severity), pill(w.status), w.dueDate ? pill('due ' + w.dueDate) : null, pill('verified qualifying passes ' + w.consecutivePasses + '/2'), w.selfReportedPasses ? pill('self-reported passes ' + w.selfReportedPasses + '/2') : null, w.improvement === 'provisional' ? pill('provisionally improving · verified clearance pending', 'warn') : null, w.learningPasses ? pill('learning-only passes ' + w.learningPasses) : null), h('p', { class: 'sub' }, `${w.history.length} history entr${w.history.length === 1 ? 'y' : 'ies'}; provisional until the grader is calibrated${w.improvement === 'provisional' ? '. Two self-reported passes lowered its rehearsal priority; it stays open until verified clearance is possible.' : ''}`), weakDetail(w)));
+  for (const w of S.weaknesses.sort((a, b) => (a.status === 'deferred') - (b.status === 'deferred') || b.severity - a.severity)) root.append(h('section', { class: 'wk', 'data-weak': w.id }, h('p', {}, h('strong', {}, wkName(w)), ' ', pill('severity ' + w.severity), pill(w.status), w.dueDate ? pill('due ' + w.dueDate) : null, pill('verified qualifying passes ' + w.consecutivePasses + '/2'), w.selfReportedPasses ? pill('self-reported passes ' + w.selfReportedPasses + '/2') : null, w.improvement === 'provisional' ? pill('provisionally improving · verified clearance pending', 'warn') : null, w.learningPasses ? pill('learning-only passes ' + w.learningPasses) : null), h('p', { class: 'sub' }, `${w.history.length} history entr${w.history.length === 1 ? 'y' : 'ies'}; provisional until the grader is calibrated${w.improvement === 'provisional' ? '. Two self-reported passes lowered its rehearsal priority; it stays open until verified clearance is possible.' : ''}`), weakDetail(w)));
   root.append(dsEvidenceBox(dsWeaknessView, d => d.weaknesses.length));
 }
 async function pLibrary(root) {
@@ -1055,7 +1077,7 @@ async function pLibrary(root) {
     h('button', { id: 'bRefresh', onclick: e => pend('data', { group: 'data', el: e.currentTarget, text: 'Checking your private database\u2026', label: 'Refresh', fn: async ({ stale }) => { try { await loadAll(); toast('Status refreshed'); } catch (x) { toast('Refresh failed: ' + x.message); } if (!stale()) render2(); } }) }, 'Refresh status'),
     h('p', { class: 'sub' }, 'Reads your private database again. Use it after an install, or if this table looks out of date. Installing is safe to repeat: identical items are skipped, and a pack record is written only after its items, so an interrupted install is finished by running it again.')); }
   renderStat();
-  root.append(h('section', {}, h('h3', {}, 'Install starter content'), h('p', { class: 'sub' }, 'The bundled QA files (vocabulary 1.0.0 to 1.7.0, rubrics coding-mid-java v1 and v2, coding-systems v1, coding-backend-java v1 and design-system v1, packs starter-java 0.1.0, design-hld-pilot 1.0.0 (two staged system design assessments, contract 1.4.0), java-foundations 1.24.0, java-recall 1.24.0 and java-structures-guided 1.19.0, which keep every earlier item version; the Foundations tree and the Systems learning paths are built into the app and validated at load). Each is validated against contract v1.3.0; each rubric runs its own fixtures first (41 for v1, 51 for v2, 85 for coding-systems, 80 for coding-backend-java) and is rejected if any fails. Rubric v2 applies to new attempts only; attempts and grading already started keep the rubric they were pinned to.'), h('button', { class: 'go', id: 'bBundle', onclick: e => pend('data', { group: 'data', el: e.currentTarget, text: 'Installing bundled content. Keep this page open.', label: 'Install', fn: async ({ stale }) => {
+  root.append(h('section', {}, h('h3', {}, 'Install starter content'), h('p', { class: 'sub' }, 'The bundled QA files (vocabulary 1.0.0 to ' + JSON.parse(BUNDLE.vocab17).vocabVersion + ', rubrics coding-mid-java v1 and v2, coding-systems v1, coding-backend-java v1 and design-system v1, packs ' + bundlePacks().map(b => b.packId + ' ' + b.version).join(', ') + '; item versions you already have are kept; the Foundations tree and the Systems learning paths are built into the app and validated at load). Each is validated against contract v1.3.0; each rubric runs its own fixtures first (41 for v1, 51 for v2, 85 for coding-systems, 80 for coding-backend-java) and is rejected if any fails. Rubric v2 applies to new attempts only; attempts and grading already started keep the rubric they were pinned to.'), h('button', { class: 'go', id: 'bBundle', onclick: e => pend('data', { group: 'data', el: e.currentTarget, text: 'Installing bundled content. Keep this page open.', label: 'Install', fn: async ({ stale }) => {
       const keys = ['vocab', 'vocab11', 'vocab12', 'vocab13', 'vocab14', 'vocab15', 'vocab16', 'vocab17', 'rubrics', 'rubricsV2', 'rubricsSys', 'rubricsBackend', 'rubricsDesign', 'pack', 'foundations', 'checks', 'drills', 'designPilot'];
       out.replaceChildren(); const old = $('instProg'); if (old) old.remove();
       const bar = h('progress', { id: 'instBar', max: keys.length, value: 0, 'aria-label': 'Install progress' }), lbl = h('p', { id: 'instLbl', class: 'sub', role: 'status' }, 'Starting\u2026');
@@ -1124,6 +1146,81 @@ function doRestore(src, out, el) { return pend('data', { group: 'data', el, text
 /* ---------- boot ---------- */
 const withTimeout = (p, ms, l) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(l + ' timed out')), ms))]);
 
+/* ===== LD increment 1 (LD-R3, LD-R4): worked solutions, next steps and the guided design review. Everything here is derived when a page is shown; nothing is written. ===== */
+const recorded = itemId => S.attempts.some(a => a.questionRef.itemId === itemId); /* any version, mode or status */
+const isHeld = id => LDI.RESERVED.includes(id), heldLast = ids => [...ids].sort((a, b) => isHeld(a) - isHeld(b));
+const heldNote = id => isHeld(id) ? h('p', { class: 'sub', 'data-held': id }, 'Held for timed practice later. If you start it now, it can\u2019t be used as an unseen question.') : null;
+/* LD-INT-2: ordinary UI protection. The solution text enters the page only after an explicit open and a strict re-read of the attempt, the submission and every installed version. */
+const SOL_WHY = { kept: 'This question is kept for timed practice, so its solution isn\u2019t shown.', unconfirmed: 'The installed versions of this question could not be read completely, so its solution isn\u2019t shown.', missing: 'The solution for the exact version you attempted isn\u2019t available.', 'not-submitted': 'Your submission could not be confirmed, so the solution isn\u2019t shown.' }; SOL_WHY.mode = SOL_WHY.kept;
+function solutionBox(att, sub) {
+  const note = code => h('p', { class: 'sub', id: 'solNote', 'data-code': code }, SOL_WHY[code]), first = LDI.solutionAccess(att, sub, S.stale || S.loadErr ? null : [...S.allItems.values()], LDI.RESERVED);
+  if (!first.show && first.code !== 'unconfirmed') return note(first.code);
+  const body = h('div', {}); let state = '';
+  const open = async () => { if (!d.open || state) return; state = 'busy'; body.replaceChildren(h('p', { class: 'sub', role: 'status' }, 'Loading the version you attempted\u2026')); let r;
+    try { const [a, s, v] = await Promise.all([authAtt(att.id), get('submissions', sub.id, { strict: true }), list('items', { strict: true })]); r = LDI.solutionAccess(a, s, v, LDI.RESERVED); } catch (_) { r = { show: false, code: 'unconfirmed' }; }
+    state = r.show ? 'shown' : ''; body.replaceChildren(...(r.show ? [h('p', {}, 'One tested solution. Others can be equally correct.'), h('pre', { id: 'solText' }, r.solution)] : [note(r.code)])); };
+  const d = h('details', { id: 'solution', ontoggle: open }, h('summary', {}, 'Compare with a worked solution'), body); return d;
+}
+/* LD-R4 7.2: study and next exercise for a coding weakness, chosen by cause; original = the exercise where it was found */
+function codingNext(w) {
+  const rec = S.items.get(w.itemId), it = rec && rec.item, lang = it ? it.language || 'java' : '', ns = S.tree ? S.tree.nodes : [], owners = ns.filter(n => n.drillIds.includes(w.itemId));
+  const origin = owners.find(n => n.skills.includes(w.skill)) || owners[0] || ns.filter(n => n.skills.includes(w.skill)).sort((a, b) => a.order - b.order)[0], o = origin ? origin.id : null, more = origin ? origin.drillIds : [], own = id => (nodeById(id) || { drillIds: [] }).drillIds, C = lang === 'c' || lang === 'cpp';
+  const pick = { 'boundary-search-error': [['binary-search'], ['java-34a-summit', 'java-34a-expiry']], 'wrong-complexity': [['complexity'], more], 'incorrect-algorithm': [[o, 'algorithm-selection'], more], 'unjustified-correctness': [[o], more], 'input-mutated': [[o], more], 'duplicate-handling': [[o], more],
+    'integer-overflow': lang === 'java' ? [['bit-manipulation'], ['java-34d-tariff']] : lang === 'c' ? [['c-programming-memory'], ['sys-c-register']] : null, 'data-race-or-sync-error': C ? [['concurrency-sync'], ['sys-conc-counter']] : [['java-concurrency'], ['backend-java-registry']],
+    'resource-leak': lang === 'java' ? [['java-jvm'], ['backend-java-close']] : lang === 'cpp' ? [['cpp-modern-raii'], ['sys-cpp-guard']] : null }; pick['no-testing'] = pick['missed-edge-case'] = pick['unverified-ai-output'] = C ? null : [['testing'], ['backend-java-quota', 'backend-java-window']]; pick['lifetime-ownership-error'] = pick['undefined-behavior'] = C ? [[lang === 'c' ? 'c-programming-memory' : 'cpp-modern-raii'], own(lang === 'c' ? 'c-programming-memory' : 'cpp-modern-raii')] : null;
+  const [study, next] = pick[w.cause] || [[o], null];
+  const ok = id => { const x = itemOf(id); return !!x && id !== w.itemId && (x.language || 'java') === lang && !x.modes.some(m => m === 'timed' || m === 'mock') && !isHeld(id) && !LDI.SUBSTITUTES.includes(id) && !recorded(id); };
+  return { study: [...new Set(study)].map(nodeById).filter(Boolean), listed: !!next && !!it, next: next && it ? next.find(ok) || null : null, original: it && !isHeld(w.itemId) ? it : null };
+}
+const topicLinks = ns => ns.length ? ns.flatMap((n, i) => [i ? ', ' : '', h('button', { class: 'lnk', 'data-topic': n.id, onclick: () => setPage('topic', n.id) }, n.title)]) : [h('span', { class: 'sub' }, 'no linked topic.')];
+function nextStep(w) { /* w: {skill, cause, itemId, drill} */
+  const x = codingNext(w), start = (it, mode, label) => h('button', { 'data-pg': 'begin', 'data-next': it.id, onclick: e => begin(it.id, mode, e.currentTarget) }, label), div = h('div', { class: 'nextStep', 'data-cause': w.cause }, h('p', {}, h('strong', {}, 'Study: '), ...topicLinks(x.study)));
+  if (x.next) { const it = itemOf(x.next); div.append(h('p', {}, h('strong', {}, 'Try next: '), it.title + ' ', start(it, 'guided', 'Start guided'))); }
+  else if (x.listed) { const it = x.original, m = it && (it.modes.includes('guided') ? 'guided' : it.modes.includes('learn') ? 'learn' : null); div.append(h('p', {}, h('strong', {}, 'Try next: '), 'No new exercise is left here. Repeating this one is practice, not new evidence. ', m ? start(it, m, 'Repeat \u201c' + it.title + '\u201d') : null)); }
+  else if (w.drill) div.append(h('p', { class: 'drill' }, h('strong', {}, 'From your review: '), w.drill));
+  return div;
+}
+/* the record's most recent failure says where a weakness was found */
+function weakOrigin(w) { const H = w.history || [], f = [...H].reverse().find(x => x.result === 'fail') || H[H.length - 1], rv = f && S.reviews.find(r => r.id === f.reviewId); return { skill: w.skill, cause: w.cause, itemId: f && f.itemId, drill: rv && rv.nextDrill }; }
+/* LD-R4 7.3: study topics for a design weakness, by skill and cause */
+function dsStudy(skill, cause) {
+  const ids = skill === 'sd-estimation' && cause === 'estimate-error' ? ['sd-estimation'] : cause === 'missing-failure-handling' ? [skill === 'sd-data-modeling' || skill === 'sd-messaging-async' ? 'sd-delivery-ordering' : 'sd-reliability-patterns'] : ['unclear-requirements', 'inconsistent-design', 'missing-tradeoff'].includes(cause) ? ['sd-framework'] : cause === 'weak-data-model' ? ['sd-data-store-selection'] : cause === 'scaling-bottleneck-missed' ? ['sd-retries-backpressure', 'sd-rate-limiting'] : [];
+  const ns = ids.map(nodeById).filter(Boolean); return ns.length || !S.tree ? ns : S.tree.nodes.filter(n => n.skills.includes(skill)).sort((a, b) => a.order - b.order).slice(0, 1);
+}
+/* LD-R4 7.4: fixed guidance per criterion [how, why, study topic when the reviewer named no weakness for it] */
+const DS_HELP = {
+  requirements: ['List who and what takes part, such as users, services and workers. **You may have named some already: now say what each one decides.** Then write one thing that must never happen and one that should eventually happen.', 'Later choices are judged against these promises.', 'sd-framework'],
+  estimation: ['Write the units. Divide the daily total by 86,400, multiply by the peak, then by the seconds each job takes. That is average **demand**. Choose capacity separately, with room for bursts and failures.', 'Buying exactly the average leaves no room, so waits grow.', 'sd-estimation'],
+  'api-data': ['Start from the records you have. Add the missing ones: a key that makes a repeated request safe, and a record for each attempt. Say what the client gets if its first reply was lost.', 'Networks repeat requests, and the system must not repeat the effect.', 'sd-delivery-ordering'],
+  architecture: ['Name the one place that decides the winner. State the exact condition it checks. Walk through both orders of the race, including an old worker returning late.', '\u201cUse a lock\u201d is a start. The condition is what makes it correct.', 'sd-quorums-consensus'],
+  tradeoffs: ['Name one other workable design. Compare both against the same promise, then say what would make you switch.', 'It shows a choice, not a habit.', 'sd-framework'],
+  scale: ['Recalculate demand after the change. Name the first part to run out. Say who waits, who is refused and how small customers keep a share.', 'Average numbers hide one customer using everything.', 'sd-retries-backpressure'],
+  reliability: ['Take one failure and write each step: what was saved, who retries, what a late worker may do, and what is safe to clean up.', 'Recovery depends on what was saved before the failure.', 'sd-reliability-patterns'],
+  'ops-security': ['Separate four questions: who may read, who may change, what a worker may touch, and which signal should alert someone.', 'A read check does not protect cancel or publish.', 'api-design'],
+  communication: ['When a requirement changes, go back and update the API, the records, the diagram and the failure steps.', 'One good idea must reach every part it affects.', 'sd-framework'] };
+/* at most three: the review's weaknesses, then criteria not demonstrated, then those scoring 1 or 2, each group in rubric order, no criterion twice */
+function dsSteps(r, rubric) {
+  const order = rubric.criteria.map(c => c.id), crit = [...(r.criteria || [])].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)), out = [], add = (id, why, topics) => { if (out.length < 3 && DS_HELP[id] && !out.some(x => x.id === id)) out.push({ id, name: (crit.find(c => c.id === id) || {}).name || id, why, topics }); }, own = id => [nodeById(DS_HELP[id] && DS_HELP[id][2])].filter(Boolean);
+  for (const w of r.weaknesses || []) add(w.criterionId, w.why, dsStudy(w.skill, w.cause));
+  for (const c of crit) if (c.status === 'not_demonstrated') add(c.id, c.rationale, own(c.id));
+  for (const c of crit) if (c.status === 'assessed' && c.score <= 2) add(c.id, c.rationale, own(c.id));
+  return out;
+}
+function mdInline(t) { const out = []; let at = 0; for (const m of t.matchAll(/\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*/g)) { out.push(t.slice(at, m.index), m[1] ? h('strong', {}, m[1]) : m[2] ? h('code', {}, m[2]) : h('em', {}, m[3])); at = m.index + m[0].length; } out.push(t.slice(at)); return out; }
+function mdBody(text) { const box = h('div', { class: 'body' }); text.split(/```\w*\n([\s\S]*?)```/).forEach((t, i) => { if (i % 2) { box.append(h('pre', {}, t.replace(/\n$/, ''))); return; } let li = null; for (const line of t.split('\n')) { const m = /^(?:(\d+)\.|-) (.*)$/.exec(line.trim()); if (!line.trim()) li = null; else if (m) { const tag = m[1] ? 'ol' : 'ul'; if (!li || li.localName !== tag) { li = h(tag, m[1] ? { start: m[1] } : {}); box.append(li); } li.append(h('li', {}, ...mdInline(m[2]))); } else { li = null; box.append(h('p', {}, ...mdInline(line.trim()))); } } }); return box; }
+/* LD-R3 3.5: a separate asset, never part of an item or a grading request; offered only for a final guided submission of the exact item version */
+function dsModelAnswer(att) {
+  const b = att.bind, A = JSON.parse(BUNDLE.modelAnswers)[b.itemId + '@v' + b.itemVersion]; if (!A || A.mode !== b.mode || A.contentHash !== b.contentHash || !att.finalId || !['submitted', 'graded'].includes(att.status)) return null;
+  const body = h('div', {}), fill = () => { if (d.open && !body.firstChild) body.append(mdBody(A.intro), ...A.parts.map(x => h('section', { id: 'dsModel' + x.n, tabindex: '-1' }, h('h4', {}, x.n + '. ' + x.title), mdBody(x.text)))); };
+  const d = h('details', { id: 'dsModel', ontoggle: fill }, h('summary', {}, 'Compare with a model answer'), body); d.goTo = n => { d.open = true; fill(); const e = body.querySelector('#dsModel' + n); if (e) { e.scrollIntoView({ block: 'start' }); e.focus({ preventScroll: true }); } }; return d;
+}
+function dsGuidedTop(r, rubric) {
+  const good = (r.strengths || []).slice(0, 3), steps = dsSteps(r, rubric), t = x => x && typeof x === 'object' ? x.text : x;
+  return h('section', { id: 'dsTop' }, h('h3', {}, 'What you did well'), good.length ? h('ul', { id: 'dsGood' }, good.map(x => h('li', {}, t(x)))) : h('p', { class: 'sub', id: 'dsGood' }, 'The reviewer listed no strengths for this session.'),
+    h('h3', {}, 'Your next steps'), steps.length ? h('div', { id: 'dsSteps' }, steps.map((x, i) => h('div', { class: 'tcard', 'data-step': x.id }, h('strong', {}, (i + 1) + '. ' + x.name), h('p', {}, h('strong', {}, 'What the reviewer saw: '), x.why), h('p', {}, h('strong', {}, 'How to improve: '), ...mdInline(DS_HELP[x.id][0])), h('p', {}, h('strong', {}, 'Why it matters: '), DS_HELP[x.id][1]),
+      h('p', {}, h('strong', {}, 'Study: '), ...topicLinks(x.topics), x.id === 'estimation' ? h('button', { class: 'lnk', id: 'dsModelLnk', onclick: () => { const m = document.getElementById('dsModel'); if (m) m.goTo(2); } }, 'Part 2 of the model answer') : null)))) : h('p', { class: 'sub', id: 'dsSteps' }, 'The review names nothing specific to improve.'));
+}
+
 /* ====================== Phase 2: Foundations (contract 1.2.0) ====================== */
 let _bids = null;
 function bundleIds() { if (!_bids) { _bids = new Set(); for (const k of ['pack', 'foundations', 'checks', 'drills']) JSON.parse(BUNDLE[k]).items.forEach(i => _bids.add(i.id)); } return _bids; }
@@ -1154,12 +1251,12 @@ function learnNextSection() {
   const rs = recs();
   if (!rs.length) { sec.append(h('p', { class: 'sub' }, 'Nothing to suggest right now.')); return sec; }
   sec.append(h('p', { class: 'sub' }, 'Suggestions only, from your weaknesses and knowledge checks. Nothing here is locked or required, and none of it counts as mastery.'));
-  for (const r of rs) sec.append(h('p', {}, h('button', { onclick: () => setPage('topic', r.nodeId) }, r.title), ' ', h('span', { class: 'sub' }, r.reason)));
+  for (const r of rs) sec.append(h('p', {}, h('button', { onclick: () => setPage('topic', r.nodeId) }, r.title), ' ', h('span', { class: 'sub' }, recReason(r))));
   return sec;
 }
 /* Body text is inert: fenced code is shown with textContent, never executed. */
 function renderBody(text, opt) {
-  const box = h('div', { class: 'body' }), parts = String(text).replace(/```(?:text|sql)\n?/g, '```\u0001').split(/```(?:java|cpp|text|c)?\n?/);
+  const lk = !(opt && opt.links === false), box = h('div', { class: 'body' }), parts = String(text).replace(/```(?:text|sql)\n?/g, '```\u0001').split(/```(?:java|cpp|text|c)?\n?/);
   const lbl = line => { const m = /^([^\u2022\u00b7\n.?!]{2,44}?) [\u2022\u00b7] /.exec(line); return m ? m[1].length + 2 : 0; };
   parts.forEach((t, i) => {
     if (!t.trim()) return;
@@ -1172,9 +1269,9 @@ function renderBody(text, opt) {
       if (fig && /\u2192|->/.test(line)) { fig.append(fig.textContent ? '\n' + line : line); return; }
       fig = null;
       const b = /^([-*\u2022]|\d+[.)])\s+(.*)$/.exec(line);
-      if (b) { if (!ul) { ul = h('ul', {}); box.append(ul); } ul.append(h('li', {}, b[2])); return; }
+      if (b) { if (!ul) { ul = h('ul', {}); box.append(ul); } ul.append(h('li', {}, idText(b[2], lk))); return; }
       ul = null; const k = lbl(line), cls = /^If /.test(line) ? 'prompt rule' : 'prompt';
-      box.append(k ? h('p', { class: cls }, h('span', { class: 'lbl' }, line.slice(0, k - 1)), line.slice(k - 1)) : h('p', { class: cls }, line));
+      box.append(k ? h('p', { class: cls }, h('span', { class: 'lbl' }, idText(line.slice(0, k - 1), lk)), idText(line.slice(k - 1), lk)) : h('p', { class: cls }, idText(line, lk)));
     });
   });
   [...box.children].forEach(c => c.after('\n')); // keeps one line per block in the text content
@@ -1182,9 +1279,9 @@ function renderBody(text, opt) {
 }
 function extLink(item) { const u = item.source.url; return u ? h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, 'Open ' + (item.source.attribution || 'source') + ' (external, opens only when you click)') : null; }
 function guidePanel(itemId, it) {
-  const n = S.tree && S.tree.nodes.find(x => x.drillIds.includes(itemId) || x.skills.some(k => it.skills.includes(k)) && x.cheatSheetId), sheet = n && n.cheatSheetId ? itemOf(n.cheatSheetId) : null;
+  const own = S.tree && S.tree.nodes.find(x => x.drillIds.includes(itemId)), n = own || (S.tree && S.tree.nodes.find(x => x.skills.some(k => it.skills.includes(k)) && x.cheatSheetId)) /* LD-R1: the topic that owns the exercise; a shared skill only when none does */, sheet = n && n.cheatSheetId ? itemOf(n.cheatSheetId) : null;
   const sec = h('section', { id: 'guidePanel' }, h('h3', {}, 'Guided mode'), h('p', { class: 'sub' }, 'You may use the cheat sheet below. This attempt is recorded as aided, so even a good result is learning only and cannot clear a weakness.'));
-  if (sheet) sec.append(h('details', {}, h('summary', {}, sheet.title), renderBody(sheet.body)));
+  if (sheet) sec.append(h('details', {}, h('summary', {}, sheet.title), renderBody(sheet.body, { links: false })));
   return sec;
 }
 const SYS_PLANNED = [['c-programming-memory', 'C programming, pointers and memory'], ['cpp-modern-raii', 'Modern C++, STL, RAII, lifetime and smart pointers'], ['linux-os', 'Linux and operating systems'], ['computer-architecture', 'Computer architecture, CPU caches and the memory hierarchy'], ['concurrency-sync', 'Concurrency, synchronization and race conditions'], ['networking-sockets', 'Networking, TCP/IP and sockets'], ['debugging-build-profiling', 'Debugging, build tools and profiling'], ['gpu-parallel', 'GPU and parallel computing fundamentals']];
@@ -1234,9 +1331,15 @@ function scenInfo(n, it) {
   }
   if (!n.id.startsWith('sd-scenario-')) return null; const m = it.id.match(/^(card|sheet)-sds-[a-z]+-([a-z]+)$/); return m ? (m[1] === 'card' ? SCEN_STEP : SCEN_SHEET)[m[2]] || null : null;
 }
+/* LD-R2 transfer rule: the stage label, its link and section 5 promise only what exists for this topic */
+function transferOf(n) {
+  if (n.drillIds.some(id => { const s = S.items.get(id); return s && selectable(s.item, 'timed'); })) return { text: 'Try a timed question from Practice', label: 'Go to Practice', go: () => setPage('practice') };
+  if (homeOf(n.id).label === 'System Design') return { text: 'Try a staged design interview', label: 'Open system design interviews', go: () => { S.dsAtt = null; setPage('design'); } };
+  return { text: 'No timed question for this topic yet. Explain your approach aloud instead.', label: '', go: null };
+}
 function pTopic(root) {
   const n = nodeById(S.arg); if (!n) { root.append(h('p', {}, 'Topic not found.'), h('button', { onclick: () => setPage('foundations') }, 'Back')); return; }
-  const hm = homeOf(n.id);
+  const hm = homeOf(n.id), tr = transferOf(n);
   root.append(h('button', { id: 'topicBack', onclick: () => goHome(hm) }, '← ' + hm.label), crumbs(['Learn', () => setPage('foundations')], [hm.label, () => goHome(hm)], [n.title]), h('h2', {}, n.title), h('p', {}, ...n.skills.map(k => skillPill(k))));
   const pre = n.prereqs.map(nodeById).filter(Boolean);
   if (pre.length) root.append(h('p', { class: 'sub' }, 'Suggested first (not required): ', ...pre.map(q => h('button', { onclick: () => setPage('topic', q.id) }, q.title))));
@@ -1249,22 +1352,22 @@ function pTopic(root) {
   for (const x of n.resources.map(id => itemOf(id)).filter(i => i && i.id.startsWith('sheet-') && (!sh || i.id !== sh.id))) root.append(h('section', { class: 'extra-sheet', 'data-kind': 'sheet', 'data-label': (scenInfo(n, x) || [])[1] || null }, h('p', { class: 'kicker' }, (scenInfo(n, x) || [])[0] || (/interview/i.test(x.id) ? 'Interview ladder' : 'Trade-offs and decision guide')), h('h3', {}, 'Cheat sheet · ' + x.title.replace(/^Cheat sheet · /, '')), renderBody(x.body, { figures: n.id.startsWith('sd-scenario-') })));
   if (refs.length) root.append(h('section', { 'data-kind': 'resources' }, h('p', { class: 'kicker' }, 'Resources'), h('h3', {}, '2. Visualize and read'), h('p', { class: 'sub' }, 'External sites. Links open only when you click. This app sends nothing to them.'), ...refs.map(r => h('div', {}, h('p', {}, h('strong', {}, r.title), ' · ', r.body), h('p', { class: 'sub' }, extLink(r))))));
   if (n.checkIds.length) root.append(h('section', { 'data-kind': 'recall' }, h('p', { class: 'kicker' }, 'Recall'), h('h3', {}, '3. Recall: knowledge checks'), h('p', { class: 'sub' }, 'Fixed answers, no AI call. Results are learning only.'), ...n.checkIds.map((id, i) => { const it = itemOf(id), st = checkState(id); return it ? h('p', {}, h('button', { id: 'chk-' + id, onclick: () => openCheck(id, n.id) }, `Question ${i + 1}`), ' ', pill(st === 'passed' ? 'last answer correct' : st === 'missed' ? 'last answer wrong' : 'not tried', st === 'passed' ? 'ok' : st === 'missed' ? 'warn' : ''), h('span', { class: 'sub' }, ' ' + it.difficulty)) : null; })));
-  if (n.drillIds.length) root.append(h('section', { 'data-kind': 'practice' }, h('p', { class: 'kicker' }, 'Practice'), h('h3', {}, '4. Guided apply'), h('p', { class: 'sub' }, 'Verified starter drills. Guided attempts are recorded as aided.'), ...n.drillIds.map(id => { const it = itemOf(id); return it ? h('p', {}, h('strong', {}, it.title), ' ', pill(it.difficulty), h('button', { 'data-pg': 'begin', onclick: e => begin(id, 'guided', e.currentTarget) }, 'Start guided')) : null; })));
+  if (n.drillIds.length) root.append(h('section', { 'data-kind': 'practice' }, h('p', { class: 'kicker' }, 'Practice'), h('h3', {}, '4. Guided apply'), h('p', { class: 'sub' }, 'Verified starter drills. Guided attempts are recorded as aided.'), ...heldLast(n.drillIds).flatMap(id => { const it = itemOf(id); return it ? [h('p', {}, h('strong', {}, it.title), ' ', pill(it.difficulty), h('button', { 'data-pg': 'begin', onclick: e => begin(id, 'guided', e.currentTarget) }, 'Start guided')), heldNote(id)] : []; })));
   if (probs.length) root.append(h('section', { 'data-kind': 'practice' }, h('p', { class: 'kicker' }, 'Practice'), h('h3', {}, 'Practice problems on other sites'), h('p', { class: 'sub' }, 'Title and link only. Correctness depends on that site\'s judge. Nothing here is execution-verified.'), ...probs.map(r => h('p', {}, h('strong', {}, r.title), ' ', pill(r.difficulty), pill('judge-dependent correctness', 'warn'), ' ', extLink(r)))));
-  root.append(h('section', { 'data-kind': 'practice' }, h('p', { class: 'kicker' }, 'Independent practice'), h('h3', {}, '5. Independent timed question'), h('p', { class: 'sub' }, 'When you are ready, a timed question from Practice is the real test.'), h('button', { onclick: () => setPage('practice') }, 'Go to Practice')));
+  root.append(h('section', { 'data-kind': 'practice' }, h('p', { class: 'kicker' }, 'Independent practice'), h('h3', {}, '5. Independent practice'), h('p', { class: 'sub', id: 'transferText' }, tr.text), tr.go ? h('button', { id: 'transferGo', onclick: tr.go }, tr.label) : null));
   const secs = [...root.querySelectorAll(':scope > section')].filter(x => x.querySelector('h3')); secs.forEach((x, i) => { x.id = 'ts' + i; x.tabIndex = -1; });
   const mm = S.tree ? nodeModels().get(n.id) : null;
   if (mm) {
     const lead = S.tree.nodes.filter(q => q.prereqs.includes(n.id)).sort((a, b) => a.order - b.order);
     const panel = h('section', { id: 'whereYouAre' }, h('h3', {}, 'Where you are'), h('p', {}, stBadge(mm), ' ', ...badges(mm)), evLine(n, mm), mm.weak ? h('p', {}, h('button', { onclick: () => setPage('queue') }, 'See the remediation plan for this topic\u2019s weakness')) : null, h('p', { class: 'sub' }, 'Status comes only from recorded checks, drills, weaknesses and reviews. Reading a card or opening a link is never recorded and never counts as mastery.'),
-      h('details', { open: true, id: 'stageBox' }, h('summary', {}, 'Seven stages for this topic'), h('ol', { class: 'stages' }, LEARN.stageLabels(nodeEvidence(n, { nextDue: new Map([[n.id, mm.nextDue]]) })).map(s => { const k = STAGE_SECTION[s.stage], tgt = k && secs.find(x => x.dataset.kind === k); return h('li', {}, h('strong', {}, s.stage), s.recorded ? h('span', { class: 'rec' }, ' (recorded)') : null, h('span', { class: 'sub' }, s.note), tgt ? h('button', { class: 'lnk', onclick: () => { tgt.scrollIntoView({ block: 'start' }); tgt.focus(); } }, 'Go to section') : null); }))),
+      h('details', { open: true, id: 'stageBox' }, h('summary', {}, 'Seven stages for this topic'), h('ol', { class: 'stages' }, LEARN.stageLabels(nodeEvidence(n, { nextDue: new Map([[n.id, mm.nextDue]]) })).map(s => { const k = STAGE_SECTION[s.stage], tgt = k && secs.find(x => x.dataset.kind === k); return h('li', {}, h('strong', {}, s.stage), s.recorded ? h('span', { class: 'rec' }, ' (recorded)') : null, h('span', { class: 'sub' }, s.stage === 'Transfer' && !s.recorded ? tr.text : s.note), s.stage === 'Transfer' ? (tr.go ? h('button', { class: 'lnk', id: 'transferLnk', onclick: tr.go }, tr.label) : null) : tgt ? h('button', { class: 'lnk', onclick: () => { tgt.scrollIntoView({ block: 'start' }); tgt.focus(); } }, 'Go to section') : null); }))),
       lead.length ? h('p', { class: 'sub' }, 'Leads to (suggested next, not locked): ', ...lead.map(q => h('button', { class: 'lnk', onclick: () => setPage('topic', q.id) }, q.title))) : null);
     const toc = h('div', { class: 'toc', role: 'group', 'aria-label': 'On this page' }, h('strong', {}, 'On this page: '), ...secs.map(x => h('button', { class: 'lnk', onclick: () => { x.scrollIntoView({ block: 'start' }); x.focus(); } }, x.dataset.label || x.querySelector('h3').textContent.replace(/^\d+\. /, ''))));
     if (n.id.startsWith('sd-scenario-') || n.id.startsWith('lld-scenario-')) root.insertBefore(h('p', { class: 'sub', id: 'scenIntro' }, 'A complete design in six steps, then four study sheets. Follow the steps in order, or jump from "On this page". Components are linked from earlier topics rather than repeated. Nothing on this page is scored, timed or recorded; only the knowledge checks record learning results.'), secs[0] || null);
     if (secs[0]) { root.insertBefore(toc, secs[0]); root.insertBefore(panel, secs[0]); } else root.append(panel);
   }
 }
-const STAGE_SECTION = { Diagnose: 'recall', Understand: 'lesson', Compare: 'sheet', Apply: 'practice', Transfer: 'sheet', Defend: 'sheet', Retain: 'recall' };
+const STAGE_SECTION = { Diagnose: 'recall', Understand: 'lesson', Compare: 'sheet', Apply: 'practice', Defend: 'sheet', Retain: 'recall' };
 const chkLock = new Set();
 function openCheck(itemId, nodeId) { return pend('open:' + itemId, { text: 'Opening the check\u2026', label: 'Open check', fn: async ({ stale }) => {
   try {
@@ -1294,7 +1397,7 @@ function answerCheck(d, el) { /* R1-B: bound to the check shown at click time; R
 function pCheck(root) {
   const c = S.chk, snap = c && S.items.get(c.itemId); if (c) $('view').dataset.rec = c.checkId; if (!snap) { root.append(h('p', {}, 'No check selected.'), h('button', { onclick: () => setPage('foundations') }, 'Back')); return; }
   const it = snap.item, rec = S.checks.find(x => x.id === c.checkId), order = rec ? rec.order : shuffleOrder(it.options.length, c.checkId);
-  root.append(h('button', { onclick: () => c.nodeId ? setPage('topic', c.nodeId) : setPage('foundations') }, '← Back to ' + (c.nodeId && nodeById(c.nodeId) ? nodeById(c.nodeId).title : 'topic')), crumbs(['Learn', () => setPage('foundations')], [homeOf(c.nodeId).label, () => goHome(homeOf(c.nodeId))], [c.nodeId && nodeById(c.nodeId) ? nodeById(c.nodeId).title : 'Topic', () => c.nodeId ? setPage('topic', c.nodeId) : setPage('foundations')], ['Check']), h('h2', {}, it.title), h('section', {}, h('p', { class: 'prompt', id: 'chkPrompt' }, it.prompt)));
+  root.append(h('button', { onclick: () => c.nodeId ? setPage('topic', c.nodeId) : setPage('foundations') }, '← Back to ' + (c.nodeId && nodeById(c.nodeId) ? nodeById(c.nodeId).title : 'topic')), crumbs(['Learn', () => setPage('foundations')], [homeOf(c.nodeId).label, () => goHome(homeOf(c.nodeId))], [c.nodeId && nodeById(c.nodeId) ? nodeById(c.nodeId).title : 'Topic', () => c.nodeId ? setPage('topic', c.nodeId) : setPage('foundations')], ['Check']), h('h2', {}, it.title), h('section', {}, h('p', { class: 'prompt', id: 'chkPrompt' }, idText(it.prompt, false))));
   const box = h('div', { role: 'group', 'aria-label': 'Answer options' });
   order.forEach((orig, d) => {
     const label = String.fromCharCode(65 + d) + '. ' + it.options[orig], right = rec && orig === it.private.answerIndex, mine = rec && orig === rec.selectedIndex;
@@ -1302,7 +1405,7 @@ function pCheck(root) {
   });
   root.append(box);
   if (rec) {
-    root.append(h('section', { id: 'chkResult' }, h('h3', { class: rec.correct ? 'okc' : 'bad' }, rec.correct ? 'Correct' : 'Not quite'), h('p', {}, it.private.rationale), h('p', { class: 'sub' }, extLink(it)), h('p', { class: 'sub' }, 'Learning only. This result does not change your weaknesses, clearance or mastery.')),
+    root.append(h('section', { id: 'chkResult' }, h('h3', { class: rec.correct ? 'okc' : 'bad' }, rec.correct ? 'Correct' : 'Not quite'), h('p', {}, idText(it.private.rationale, false)), h('p', { class: 'sub' }, extLink(it)), h('p', { class: 'sub' }, 'Learning only. This result does not change your weaknesses, clearance or mastery.')),
       h('button', { class: 'go', onclick: () => openCheck(c.itemId, c.nodeId) }, 'Try again (new attempt)'));
   }
 }
@@ -1372,10 +1475,10 @@ const dsTitle = r => r.item ? r.item.title : r.att.bind.itemId;
 const dsOpenBtn = (id, label) => h('button', { class: 'lnk', 'data-dsatt': id, onclick: () => { S.dsAtt = id; setPage('design'); } }, label);
 const dsHomeBtn = () => h('button', { class: 'dsGoHome', onclick: () => { S.dsAtt = null; setPage('design'); } }, 'Open system design interviews');
 const dsWkReduced = w => w.groups.length > 0 && w.groups.every(g => g.rehearsalPriority === 'reduced');
-/* one existing recommendation per design weakness, normal priority first, at most three topics */
+/* one topic per design weakness from the study table, normal priority first, at most three topics */
 function dsRecs(ws) { const out = []; if (!S.tree) return out;
-  for (const w of [...ws].sort((a, b) => dsWkReduced(a) - dsWkReduced(b))) { const x = recommendLearning({ nodes: S.tree.nodes, weaknesses: [{ skill: w.skill, cause: w.cause, status: 'active', severity: 0, rehearsalPriority: dsWkReduced(w) ? 'reduced' : 'normal' }], checks: [], itemsById: itemsById(), today: clock.today(), max: 1 })[0]; if (!x || ![0, 2].includes(x.tier)) continue;
-    const same = out.find(o => o.nodeId === x.nodeId); if (same) same.ws.push(w); else if (out.length < 3) out.push({ nodeId: x.nodeId, title: x.title, ws: [w] }); }
+  for (const w of [...ws].sort((a, b) => dsWkReduced(a) - dsWkReduced(b))) { const x = dsStudy(w.skill, w.cause)[0]; if (!x) continue;
+    const same = out.find(o => o.nodeId === x.id); if (same) same.ws.push(w); else if (out.length < 3) out.push({ nodeId: x.id, title: x.title, ws: [w] }); }
   return out; }
 function dsProgressView(d) { const sec = h('section', { id: 'dsProgress' }, h('h3', {}, 'System design reviews'), h('p', { class: 'sub' }, 'Provisional, uncalibrated practice feedback. It is not a hiring judgment or a measure of interview readiness, and it is not part of the coding evidence on this page.'));
   for (const [name, note, rs] of [['Independent sessions', '', d.rows.filter(r => !dsGuided(r))], ['Guided sessions', 'Guided practice never counts as independent evidence, improvement or clearance.', d.rows.filter(dsGuided)]]) { if (!rs.length) continue;
@@ -1386,10 +1489,10 @@ function dsProgressView(d) { const sec = h('section', { id: 'dsProgress' }, h('h
   return sec; }
 function dsWeaknessView(d) { const by = new Map(d.rows.map(r => [r.review.id, r])), sec = h('section', { id: 'dsWeaknesses' }, h('h3', {}, 'System design weaknesses (provisional)'), h('p', { class: 'sub' }, 'From AI reviews of your design sessions, which have not been calibrated. They are separate from the coding weaknesses above and are not in their counts. Guided sessions can add a weakness but never improve or clear one.'));
   for (const w of d.weaknesses) { const src = w.evidence.map(e => ({ e, r: by.get(e.reviewId) })).filter(x => x.r), last = [...src].reverse().find(x => (x.r.review.weaknesses || []).some(z => z.skill === w.skill && z.cause === w.cause)), why = last && last.r.review.weaknesses.find(z => z.skill === w.skill && z.cause === w.cause).why;
-    const topics = S.tree ? S.tree.nodes.filter(n => n.skills.includes(w.skill)).sort((a, b) => a.order - b.order) : [], uniq = [...new Map(src.map(x => [x.r.att.id, x.r])).values()];
+    const topics = dsStudy(w.skill, w.cause), uniq = [...new Map(src.map(x => [x.r.att.id, x.r])).values()];
     sec.append(h('div', { class: 'tcard', 'data-dsweak': w.id }, h('div', { class: 'tc-top' }, h('strong', {}, human(w.skill.replace(/^sd-/, '')) + ' / ' + human(w.cause)), pill(src.every(x => dsGuided(x.r)) ? 'guided evidence only' : 'provisional', 'warn')),
       why ? h('p', {}, why) : '', ...w.groups.filter(g => g.qualifyingCount).map(g => h('p', { class: 'sub' }, (DS_LEVEL[g.level] || g.level) + ': ' + g.qualifyingCount + ' of 2 qualifying independent sessions' + (g.improvement === 'provisional' ? '; provisionally improving, clearance pending' : '') + (g.dueDate ? '; review due ' + g.dueDate : '') + '.')),
-      h('p', {}, h('strong', {}, 'Study: '), topics.length ? topics.map(n => h('button', { class: 'lnk', 'data-topic': n.id, onclick: () => setPage('topic', n.id) }, n.title)) : h('span', { class: 'sub' }, 'no linked topic.')),
+      h('p', {}, h('strong', {}, 'Study: '), ...topicLinks(topics)),
       h('p', {}, h('strong', {}, 'Found in: '), uniq.map(r => dsOpenBtn(r.att.id, dsTitle(r) + (dsGuided(r) ? ' (guided)' : ' (independent)')))))); }
   sec.append(h('p', {}, dsHomeBtn())); return sec; }
 function dsTodayView(d) { const rs = dsRecs(d.weaknesses); if (!rs.length) return null;
@@ -1506,7 +1609,7 @@ function dsCheckSummary(item, ck) { const L = [], c = ck || {}, n = item.stages.
   if (c.completeness) L.push(c.completeness === 'passed' ? 'All ' + n + ' stages were completed.' : 'Some stages were not completed, so those areas have no evidence.');
   if (c['size-limits']) L.push(c['size-limits'] === 'passed' ? 'Your answer and diagram were within the size limits.' : 'Your diagram exceeded the size limits.');
   const ea = c['essentials-asked']; if (ea && typeof ea === 'object') L.push('You asked ' + ea.essentialAsked + ' of ' + ea.essentialTotal + ' essential clarifying questions (' + ea.asked + ' questions asked in total).');
-  if (c['estimate-consistency']) L.push(c['estimate-consistency'] === 'passed' ? 'Your estimates were internally consistent.' : c['estimate-consistency'] === 'failed' ? 'Some of your estimates contradicted each other.' : 'Your estimates were incomplete, so consistency could not be fully checked.');
+  if (c['estimate-consistency']) L.push(c['estimate-consistency'] === 'passed' ? 'Your estimates were internally consistent.' : c['estimate-consistency'] === 'failed' ? 'One or more estimates don\u2019t follow from the figures in the question.' : 'Your estimates were incomplete, so consistency could not be fully checked.');
   return L; }
 const dsPend = { busy: false };
 async function dsReload() { /* rebuild the attempt view off-screen and swap it in one step; keep scroll, focus, selection, open sections and unsaved text */
@@ -1525,7 +1628,8 @@ async function dsAct(fn, opt) { /* one action at a time: controls are disabled a
   box = document.getElementById('dsBox'); const dis = []; if (box) { box.querySelectorAll('button').forEach(b => { if (!b.disabled) { b.disabled = true; dis.push(b); } }); let w = document.getElementById('dsWorking'); if (!w) { w = h('p', { class: 'sub', id: 'dsWorking', role: 'status' }, h('span', { class: 'spin', 'aria-hidden': 'true' }), h('span', { id: 'dsWorkingText' }, grade ? (opt.label || 'Working') + '\u2026' : lock ? (opt.label || 'Locking stage') + '\u2026' : 'Working\u2026')); const at = grade ? box.querySelector('#dsGState') : box.querySelector('#dsBar'); if (at) at.after(w); else box.prepend(w); } } /* C17: the status shows next to the control that was used */
   let failed = false; try { await fn(snap); } catch (e) { failed = true; const m = e.message + (e.errs && !e.errs.every(x => e.message.includes(x)) ? ' (' + e.errs.join('; ') + ')' : ''); if (grade) dsSt.gMsg = { attId, text: m }; else dsSt.msg = m; } finally { if (!lock) dsPend.busy = false; }
   if (grade && (page !== 'design' || S.dsAtt !== attId)) { toast(failed ? 'Grading action not completed: ' + dsSt.gMsg.text : 'The grading action finished. Open the design attempt to see it.'); return; } /* a late grading result never re-renders another page */
-  try { await dsReload(); } catch (e) { render(); }
+  const had = !!document.getElementById('dsTop'); try { await dsReload(); } catch (e) { render(); }
+  if (grade && !failed && !had) { const t = document.getElementById('dsTop'); if (t) t.scrollIntoView({ block: 'start' }); } /* new guided feedback opens at the top */
   if (failed) { const m = document.getElementById(grade ? 'dsGMsg' : 'dsMsg'); if (m) m.scrollIntoView({ block: 'nearest' }); }
   if (lock) { dsSt.locking = false; dsPend.busy = false; if (failed && vals) { const nb = document.getElementById('dsBox'); if (nb) for (const [k, v] of Object.entries(vals)) { const e = nb.querySelector('#dsStage #' + CSS.escape(k)); if (e && 'value' in e && !e.disabled && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input')); } } } } } /* on failure the captured answer is put back and editing is enabled */
 /* C17: in-page confirmation (the artifact sandbox does not support confirm()/prompt()); nothing happens until one of the given buttons is pressed */
@@ -1557,8 +1661,8 @@ async function dsRun(root, id, detached) {
     box.replaceChildren(h('h2', {}, item.title), h('p', { class: 'sub' }, att.bind.mode + ' \u00b7 ' + att.status.replace('_', ' ') + ' \u00b7 ' + att.locks.length + ' of ' + N + ' stages locked'), ...(open ? [h('p', {}, item.prompt)] : []));
     if (conflict) box.append(h('section', { id: 'dsConflict', class: 'row' }, h('div', {}, h('strong', {}, 'Read-only: '), conflict, h('p', { class: 'sub' }, 'Nothing is graded or advanced while this is unresolved. You can keep the committed state, or discard anything on an unreferenced branch (nothing is deleted).')), h('div', {}, h('button', { id: 'dsReconcile', onclick: () => redo(async () => { await P.reconcile(id, 'keep committed state'); }) }, 'Reconcile: keep committed state'), h('button', { id: 'dsRetryOpen', onclick: () => { if (P.soft) { P.readOnly = null; P.soft = false; } render(); } }, 'Retry'))));
     const cur = v.stages.find(s => !s.locked), msgEl = dsSt.msg ? h('p', { class: 'dsNotice', id: 'dsMsg', role: 'alert' }, dsSt.msg) : null; dsSt.msg = ''; if (msgEl && !(open && cur)) box.append(msgEl); /* C17: in a stage the message goes beside the stage buttons */
-    let usedCP = 0, usedB = 0; const cards = [];
-    for (const s of v.stages.filter(s => s.locked || !open)) { const lk = att.locks.find(l => l.stageId === s.id), sub = lk ? await dsStore.get('submissions/' + lk.subId) : null; if (sub && sub.meta) { usedCP += sub.meta.content || 0; usedB += sub.meta.bytes || 0; } cards.push(dsStageCard(s, sub && sub.payload && sub.payload.sections && sub.payload.sections[0], item, open)); }
+    let usedCP = 0, usedB = 0, badLines = 0; const cards = [];
+    for (const s of v.stages.filter(s => s.locked || !open)) { const lk = att.locks.find(l => l.stageId === s.id), sub = lk ? await dsStore.get('submissions/' + lk.subId) : null; if (sub && sub.meta) { usedCP += sub.meta.content || 0; usedB += sub.meta.bytes || 0; } if (!open && s.ordinal === 4 && sub && sub.payload && sub.payload.sections && sub.payload.sections[0]) { const f = DS.feedback(item, att.bind.mode, {}, DS.splitDiagram(sub.payload.sections[0].text || '')[0], DC).diagram; badLines = f && f.malformed || 0; } cards.push(dsStageCard(s, sub && sub.payload && sub.payload.sections && sub.payload.sections[0], item, open)); }
     if (open) box.append(...cards);
     box.dataset.att = id; box.dataset.open = open ? '1' : '0'; box.dataset.stage = cur ? cur.id : '';
     if (open && cur) {
@@ -1594,8 +1698,10 @@ async function dsRun(root, id, detached) {
       sec.append(...(msgEl ? [msgEl] : []), bar, ask);
     }
     if (open && !cur && att.locks.length === N) box.append(h('p', {}, h('button', { class: 'go', id: 'dsSubmit', disabled: ro, onclick: () => redo(async () => { await P.submit(id); }) }, 'Submit final')));
-    if (!open) { const tech = await dsFinalView(box, id, att, item, R); if (att.finalId && !conflict) await dsGradePanel(box, att, tech);
-      box.append(h('section', { id: 'dsReplay' }, h('h3', {}, 'Your interview, stage by stage'), h('p', { class: 'dsPrompt' }, item.prompt), ...cards)); if (tech) box.append(tech); }
+    if (!open) { const tech = await dsFinalView(box, id, att, item, R); const g = att.finalId && !conflict ? await dsGradePanel(box, att, tech) : null, model = dsModelAnswer(att);
+      const replay = h('section', { id: 'dsReplay' }, h('h3', {}, 'Your interview, stage by stage'), h('p', { class: 'dsPrompt' }, item.prompt), ...cards, badLines ? h('p', { class: 'sub', id: 'dsDiagramNote' }, 'Some diagram lines didn\u2019t match the required format. This is about notation, not your design.') : null), fin0 = box.querySelector('#dsFinal');
+      /* LD-R4: a finished guided review opens with feedback; the summary, the grading status and the closed scores follow the answers */
+      if (g && g.top) fin0.before(g.top); if (g && g.top && g.done) { if (model) fin0.before(model); fin0.before(replay); } else box.append(...[model, replay].filter(Boolean)); if (tech) box.append(tech); }
     box.append(h('p', {}, h('button', { id: 'dsBack', onclick: () => { S.dsAtt = null; render(); } }, 'Back to list')));
   } catch (e) { box.replaceChildren(h('p', {}, 'Could not open this attempt: ' + e.message), h('button', { onclick: () => { S.dsAtt = null; render(); } }, 'Back')); }
 }
@@ -1627,7 +1733,7 @@ async function dsGradeState(att) { // strict reads of everything a confirmation 
   return { att: a, fin: DS.withChecks(item, fin, DC), item, rub, J, base, jobs, key: [a.id, a.rev, fin.id, jobs.map(j => j.id + ':' + j.rev).join(',')].join('|') };
 }
 async function dsGradePanel(box, att0, tech) { /* C17: exactly one visible state (awaiting, progress, insufficient, failed, complete, blocked, unavailable), one confirmation per request, and every message shown here */
-  const sec = h('section', { id: 'dsGrade' }, h('h3', {}, 'AI grading')); box.append(sec);
+  const sec = h('section', { id: 'dsGrade' }, h('h3', {}, 'AI grading')), guided = att0.bind.mode === 'guided'; let top = null, done = false; box.append(sec);
   const redo = (fn, label) => dsAct(fn, { grade: true, label });
   const state = (k, title, text) => { sec.append(h('div', { id: 'dsGState', class: 'dsState', 'data-state': k, role: 'status' }, h('strong', {}, title), text || '')); const m = dsSt.gMsg; dsSt.gMsg = null; if (m && m.attId === att0.id) sec.append(h('p', { class: 'dsNotice', id: 'dsGMsg', role: 'alert' }, m.text)); };
   try {
@@ -1662,7 +1768,7 @@ async function dsGradePanel(box, att0, tech) { /* C17: exactly one visible state
     const blockWhy = await dsGradeBlock(att, jobs, J), notPilot = !dsGrade.send && !dsPilotItem(att.bind), off = !dsGrade.send && !dsLiveOk(), pf = DG.preflight(item, rub, fin.payload.prefix), canSend = !blockWhy && !notPilot && !off && !pf.resolved && (!jobs.length || !!open);
     const lastJob = open || jobs[jobs.length - 1], lastBad = lastJob && [...lastJob.tries].reverse().find(bad);
     if (blockWhy) state('blocked', 'Grading is paused', 'Reason: ' + blockWhy + '. Nothing can be sent until this is resolved.');
-    else if (headReview && !open && lastJob.status !== 'failed') state('complete', 'Grading complete', 'The review is below. It is provisional.');
+    else if (headReview && !open && lastJob.status !== 'failed') { done = true; state('complete', 'Grading complete', guided ? 'Your feedback is at the top of this page. Scores and evidence are below.' : 'The review is below. It is provisional.'); }
     else if (pf.resolved) { state('insufficient', 'Insufficient evidence to grade', 'Grading needs parts of the interview that you were not shown. No request can be sent, and no try is used.'); sec.append(h('ul', { id: 'dsGLost' }, dsLost(item, fin.payload.prefix).map(x => h('li', {}, ((rub.criteria.find(c => c.id === x.id) || {}).name || x.id) + ': ' + x.why + '.'))), h('p', { class: 'sub' }, 'Your answers are kept. To get a graded interview, complete all stages and reveal every interviewer message.')); }
     else if (notPilot) state('unavailable', 'Grading is not available for this interview', 'AI grading covers only the two pilot design interviews for now.');
     else if (off) state('unavailable', 'AI grading is switched off on this device', 'The automatic checks still apply.');
@@ -1680,14 +1786,16 @@ async function dsGradePanel(box, att0, tech) { /* C17: exactly one visible state
       const why = h('input', { type: 'text', placeholder: 'reason (required to exclude a review)', 'data-job': j.id }), act = (d, label) => h('button', { class: 'ghost', 'data-job': j.id, 'data-dec': d, onclick: () => redo(async () => { if (d !== 'keep') await hold(); const r = await dsJobs().reconcile(j.id, { decision: d, authorized: true, rubric: rub.rubric || rub, reason: why.value, inputs: dsGradingInputs({}) }); dsSt.gMsg = { attId: att.id, text: d === 'keep' || !r.changed ? 'Nothing was changed.' : 'Recovery recorded. Nothing was deleted.' }; }) }, label);
       sec.append(h('div', { class: 'row', id: 'dsRecover', 'data-job': j.id, 'data-state': ins.state }, h('div', {}, h('strong', {}, ins.state === 'interrupted' ? 'An earlier grading request never came back.' : ins.state === 'conflict' ? 'This grading job is in an integrity conflict: it is read-only.' : 'An unfinished or conflicting review was found for this job.'), h('p', { class: 'sub' }, 'Nothing is deleted. Reviews already written stay as they are; an excluded review is only recorded as excluded and its correction slot is used up.')), h('div', {}, ...(ins.state === 'interrupted' ? [act('retire', 'Recover: mark the request timed out')] : []), ...(ins.state === 'residue' && ins.orphans.length === 1 ? [act('adopt', 'Adopt the written review')] : []), ...(['residue', 'orphan-conflict'].includes(ins.state) ? [why, act('discard', 'Exclude it')] : []), act('keep', 'Keep as is'))));
     }
-    if (headReview) { const hj = jobs.find(j => j.reviewId === headReview.id), gate = DG.creditGate({ review: headReview, job: hj, headId: head.id, attempt: att }); dsReviewView(sec, headReview, gate, ck); }
+    if (headReview) { const hj = jobs.find(j => j.reviewId === headReview.id), gate = DG.creditGate({ review: headReview, job: hj, headId: head.id, attempt: att });
+      if (!guided) dsReviewView(sec, headReview, gate, ck, true); else { top = dsGuidedTop(headReview, rub.rubric || rub); const sc = h('details', { id: 'dsScores' }, h('summary', {}, 'Scores and evidence')); sec.append(h('p', { id: 'dsProv' }, 'Provisional practice feedback. It never counts as independent evidence.'), sc); dsReviewView(sc, headReview, gate, ck, false); } }
     const old = revs.filter(r => !head || r.id !== head.id);
     if (old.length) { sec.append(h('p', { class: 'sub', id: 'dsGOld' }, 'Superseded or unverified reviews are kept unchanged but never count.')); for (const r of old) sec.append(h('details', { class: 'dsOldReview', 'data-k': r.k }, h('summary', {}, 'Review ' + r.k + ' \u00b7 ' + r.verdict + ' \u00b7 finalized ' + r.finalizedAt + (r.supersedes ? ' \u00b7 supersedes ' + r.supersedes : '') + ' \u00b7 superseded or not verified'), h('p', { class: 'sub' }, 'Position ' + r.position.at + ' ' + r.position.id), h('ul', {}, r.criteria.map(c => h('li', {}, c.name + ': ' + (c.status === 'assessed' ? c.score + ' of 4' : c.status.replace('_', ' '))))))); }
     if (headReview && revs.length > 1 && tech) tech.append(h('p', { class: 'sub', id: 'dsChron' }, 'History (oldest first): ' + revs.map(r => 'k' + r.k + ' ' + r.verdict + ' ' + r.finalizedAt).join(' \u2192 ') + (headReview.reason ? ' \u00b7 correction reason: ' + headReview.reason : '')));
-    const dp = await dsDesignProgress(); if (dp.weaknesses.length) sec.append(h('details', { id: 'dsWeak11' }, h('summary', {}, 'Design weaknesses (derived, provisional; never maintenance or cleared)'), h('ul', {}, ...dp.weaknesses.map(w => h('li', { 'data-w': w.id }, w.skill + ' / ' + w.cause + ': ' + (w.groups.length ? w.groups.map(g => g.level + ' ' + g.qualifyingCount + ' qualifying' + (g.improvement === 'provisional' ? ' (provisional improvement, clearance pending)' : '') + (g.dueDate ? ', review due ' + g.dueDate : '')).join('; ') : 'queued'))))));
+    const dp = await dsDesignProgress(); if (dp.weaknesses.length) sec.append(h('details', { id: 'dsWeak11' }, h('summary', {}, 'Design weaknesses (derived, provisional; never maintenance or cleared)'), h('ul', {}, ...dp.weaknesses.map(w => h('li', { 'data-w': w.id }, wkName(w) + ': ' + (w.groups.length ? w.groups.map(g => (DS_LEVEL[g.level] || g.level) + ' ' + g.qualifyingCount + ' qualifying' + (g.improvement === 'provisional' ? ' (provisional improvement, clearance pending)' : '') + (g.dueDate ? ', review due ' + g.dueDate : '')).join('; ') : 'waiting for practice'))))));
   } catch (e) { sec.append(h('p', { class: 'dsNotice', id: 'dsGErr', role: 'alert' }, 'Grading is unavailable: ' + dsErr(e))); }
+  return { top, done };
 }
-function dsReviewView(sec, r, gate, ck) {
+function dsReviewView(sec, r, gate, ck, study) { /* study: an independent review links topics here; a guided one does so in its next steps */
   const t = (s, n) => String(s == null ? '' : s).slice(0, n || 400), crit = r.criteria || [], tr = crit.filter(c => /trade/i.test(c.id + ' ' + c.name)), claims = crit.flatMap(c => (c.topClaims || []).map(x => ({ c, x })));
   const show = e => { const z = e.resolved || {}; return e.kind === 'quote' ? 'quote ' + e.stageId + ': \u201c' + t(z.text, 240) + '\u201d' : e.kind === 'field' ? 'field ' + e.stageId + ' ' + e.fieldId + ' = ' + t(z.value, 80) : e.kind === 'check' ? 'check ' + e.checkId + ': ' + t(z.status, 120) : e.kind === 'absence' ? 'absence: expected ' + t(e.expected, 200) : e.kind + ' ' + e.stageId + ' lines ' + e.from + '-' + e.to + ': ' + t(z.excerpt, 240); };
   sec.append(h('div', { id: 'dsReview', class: 'row' }, h('div', {},
@@ -1697,7 +1805,7 @@ function dsReviewView(sec, r, gate, ck) {
     h('details', {}, h('summary', {}, 'Supporting evidence (resolved by the app from your stored submission and checks)'), ...crit.map(c => h('div', {}, h('strong', {}, c.name), h('ul', {}, (c.evidence || []).map(e => h('li', { class: 'dsEv' }, show(e))))))),
     h('h4', {}, 'Architectural trade-offs'), h('ul', { id: 'dsTrade' }, ...tr.map(c => h('li', {}, t(c.rationale, 300))), ...claims.map(({ c, x }) => h('li', {}, c.name + ': ' + t(x.claim, 320)))),
     h('h4', {}, 'Strengths'), h('ul', { id: 'dsStr' }, ...(r.strengths || []).map(s => h('li', {}, s && typeof s === 'object' ? ((crit.find(c => c.id === s.criterionId) || {}).name || s.criterionId) + ': ' + t(s.text, 320) : t(s, 320)))),
-    h('h4', {}, 'What to improve'), h('ul', { id: 'dsWeak' }, ...(r.weaknesses || []).map(w => h('li', {}, w.skill + ' (' + w.cause + '): ' + t(w.why, 400))), ...crit.filter(c => c.status === 'assessed' && c.score <= 2 && !(r.weaknesses || []).some(w => w.criterionId === c.id)).map(c => h('li', {}, c.name + ': strengthen the answer toward the next anchor; see the rationale above.'))),
+    h('h4', {}, 'What to improve'), h('ul', { id: 'dsWeak' }, ...(r.weaknesses || []).map(w => h('li', {}, wkName(w) + ': ' + t(w.why, 400), ...(study ? [h('span', { class: 'dsStudy' }, h('strong', {}, ' Study: '), ...topicLinks(dsStudy(w.skill, w.cause)))] : []))), ...crit.filter(c => c.status === 'assessed' && c.score <= 2 && !(r.weaknesses || []).some(w => w.criterionId === c.id)).map(c => h('li', {}, c.name + ': See the reason above.'))),
     ...(r.violations && r.violations.length ? [h('p', { id: 'dsViol' }, 'Hard-requirement violations flagged: ' + r.violations.map(v => v.kind).join(', '))] : []))));
 }
 async function dsFinalView(box, id, att, item, R) { /* C17: a short summary for the learner; every raw check and identifier is kept in the one collapsed technical section returned to the caller */
@@ -1708,4 +1816,4 @@ async function dsFinalView(box, id, att, item, R) { /* C17: a short summary for 
   return h('details', { id: 'dsTech' }, h('summary', {}, 'Technical details'), h('h4', {}, 'Automatic checks (none are grades)'), h('ul', {}, fin.checks.map(r => h('li', { class: 'dsCk' }, r.id + ': ' + r.status + (r.detail ? ' \u00b7 ' + r.detail : '')))),
     h('h4', {}, 'Record'), h('ul', {}, row('Attempt', att.id), row('Final submission', fin.id), row('Submission key', fin.key), row('Item', b.itemId + ' v' + b.itemVersion + ', ' + b.contentHash), row('Rubric', b.rubricId + ' v' + b.rubricVersion + ', level ' + b.targetLevel), row('Engines', Object.entries(b.engines || {}).map(([k, v]) => k + ' ' + v).join(', '))));
 }
-if (location.protocol === 'file:') window.__t = { openAttempt, gradingJobId, saveDraft, submit, beginMixed, WC, BUNDLE, importAny, dsReload, dsReloadNow: dsReload, dsGradeNote, dsInstallInstructions2, dsInstrFor, DS_INSTRUCTIONS2_SHA, dsPlain, dsCheckSummary, setPage, DG, dsGradePanel, dsGrade, dsSt, dsAct, DSW, DS, DC, dsStore, dsDeps, dsStart, dsMigrate, isDA, S, planModel, mixedModel, timedPool, LEARN, readStats, put, get, list, loadAll, importAny, importVocab, importRubric, importPack, startAttempt, submit, gradeSubmission, reconcile, buildBackup, restoreBackup, dsInstallInstructions, DS_INSTRUCTIONS_SHA, dsExposureErrors, dsDesignProgress, dsGradingBackupErrors, dsGradingInputs, faults, clock, setPage, render, recommend, dueWeaknesses, recs, openCheck, answerCheck, loadTree, saveDraft, getAI: () => aiCallsThisPage, gradingContext, buildPrompt, selectable, canonJSON, vResponse, updateQueue, classifyRun, vRubric, runFixtures, computeVerdict };
+if (location.protocol === 'file:') window.__t = { guidePanel, transferOf, LDI, codingNext, dsStudy, dsSteps, dsModelAnswer, heldLast, openAttempt, gradingJobId, saveDraft, submit, beginMixed, WC, BUNDLE, importAny, dsReload, dsReloadNow: dsReload, dsGradeNote, dsInstallInstructions2, dsInstrFor, DS_INSTRUCTIONS2_SHA, dsPlain, dsCheckSummary, setPage, DG, dsGradePanel, dsGrade, dsSt, dsAct, DSW, DS, DC, dsStore, dsDeps, dsStart, dsMigrate, isDA, S, planModel, mixedModel, timedPool, LEARN, readStats, put, get, list, loadAll, importAny, importVocab, importRubric, importPack, startAttempt, submit, gradeSubmission, reconcile, buildBackup, restoreBackup, dsInstallInstructions, DS_INSTRUCTIONS_SHA, dsExposureErrors, dsDesignProgress, dsGradingBackupErrors, dsGradingInputs, faults, clock, setPage, render, recommend, dueWeaknesses, recs, openCheck, answerCheck, loadTree, saveDraft, getAI: () => aiCallsThisPage, gradingContext, buildPrompt, selectable, canonJSON, vResponse, updateQueue, classifyRun, vRubric, runFixtures, computeVerdict };

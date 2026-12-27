@@ -522,7 +522,7 @@ function updateQueue(st, inp) {
     else if (passed) {
       const why = [];
       if (!inp.unaided) why.push('aided');
-      if (!inp.unseen) why.push('repeated or previously seen question');
+      if (!inp.unseen) why.push(inp.exposure === 'unknown' ? 'Prior exposure could not be verified.' : 'repeated or previously seen question');
       const passRan = inp.executionResult === undefined || inp.executionResult === 'passed'; // a coding pass needs a run that actually passed
       const verifiedRun = inp.execution === 'verified' && passRan;
       const selfRun = inp.execution === 'self-reported' && inp.executionResult === 'passed';

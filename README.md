@@ -1,2 +1,66 @@
 # Tamp
-A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system
+
+A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
+
+> **Status:** the MVP is complete (27 December 2026, build `sim-p4dlg-g5-c19`).
+> This repository currently holds only this README. The source code and curriculum are not published here yet.
+
+## What it is
+
+Tamp is a single-user app for learning software engineering and preparing for SWE II, SWE III and senior interviews. It connects studying a topic, practicing it, getting graded and finding out what to work on next.
+
+One rule shapes the whole app: reading, guided work and unverified code runs are never presented as mastery.
+
+## What it does
+
+| Area | What you get |
+|---|---|
+| **Today** | A daily plan that fits your study time, reviews that are due, and suggested next topics |
+| **Roadmap** | All 98 topics and how they build on each other |
+| **Learn** | Foundations, data structures, algorithms, engineering, systems and system design, with lessons, reference sheets, external links and knowledge checks |
+| **Practice** | Guided and timed coding exercises in Java, C and C++, with AI grading when you ask for it |
+| **System design interviews** | Two seven-stage sessions, one guided and one independent, with clarifying questions, changing requirements, automatic checks and an optional AI review |
+| **Progress** | Evidence by skill, plus coding and design review history |
+| **Weaknesses** | Problems found by grading, with links to the topics that address them |
+| **Settings** | Study time, interview timing, backup and restore |
+
+## Curriculum
+
+| Content | Count |
+|---|---:|
+| Topics | 98 |
+| Learning cards | 307 |
+| Sheets | 209 |
+| Knowledge checks | 660 |
+| Guided coding exercises | 102 |
+| Timed coding questions | 5 |
+| System design sessions | 2 |
+| External resource links | 345 |
+| External practice problems (title and link only) | 361 |
+
+## How it works
+
+- **One page:** the app is a single self-contained HTML file of about 10 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
+- **Runs as a Claude artifact:** learner records are kept in the artifact's private database, separate from the page.
+- **AI only on request:** AI is used to grade a submission, and only after you ask for it.
+- **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
+- **Guided and independent work stay separate:** a guided design session can reveal a weakness, but it can never count as independent evidence or clear one.
+
+## Known limitations
+
+- **Design grading is provisional.** It has not been calibrated, and its explanations can contain mistakes. It is not a hiring judgment or a measure of interview readiness.
+- The app cannot run code. You run it elsewhere and enter the test results.
+- Coding weaknesses can improve provisionally but cannot be fully cleared yet.
+- System design practice is limited to two sessions, with pre-written interviewer answers.
+- It is meant for one person, on one device, in one tab. Other setups are untested.
+
+## After the MVP
+
+Nothing below has started, and the order is not decided.
+
+- Learning design improvements
+- Better grading accuracy, and calibration
+- More system design scenarios, including low-level design
+- SQL and Kafka; containers, build tools and CI/CD; Python and AI/ML
+- An end-to-end project and repository exercises
+- Behavioral and company-specific interview preparation

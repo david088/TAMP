@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "treeVersion": "1.2.0",
+  "nodes": [
+    {
+      "id": "complexity",
+      "title": "Big-O and tight bounds",
+      "group": "dsa-core",
+      "order": 1,
+      "prereqs": [],
+      "skills": [
+        "complexity"
+      ],
+      "resources": [
+        "card-complexity",
+        "resource-mit",
+        "resource-search"
+      ],
+      "cheatSheetId": "sheet-cost",
+      "checkIds": [
+        "check-complexity-01",
+        "check-complexity-02",
+        "check-complexity-03",
+        "check-complexity-04"
+      ],
+      "drillIds": [
+        "java-repeat-checkin-001"
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays and prefix sums",
+      "group": "dsa-core",
+      "order": 2,
+      "prereqs": [
+        "complexity"
+      ],
+      "skills": [
+        "arrays"
+      ],
+      "resources": [
+        "card-arrays",
+        "resource-pre",
+        "resource-search",
+        "practice-running-sum-of-1d-array",
+        "practice-move-zeroes"
+      ],
+      "cheatSheetId": "sheet-index",
+      "checkIds": [
+        "check-arrays-01",
+        "check-arrays-02",
+        "check-arrays-03",
+        "check-arrays-04"
+      ],
+      "drillIds": [
+        "java-prior-balance-001"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings and Unicode",
+      "group": "dsa-core",
+      "order": 3,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "strings"
+      ],
+      "resources": [
+        "card-strings",
+        "resource-str",
+        "practice-reverse-string",
+        "practice-first-unique-character-in-a-string"
+      ],
+      "cheatSheetId": "sheet-text",
+      "checkIds": [
+        "check-strings-01",
+        "check-strings-02",
+        "check-strings-03",
+        "check-strings-04"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "hash-map",
+      "title": "Hash maps",
+      "group": "dsa-core",
+      "order": 4,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "hash-map"
+      ],
+      "resources": [
+        "card-hash-map",
+        "resource-vish",
+        "practice-two-sum"
+      ],
+      "cheatSheetId": "sheet-lookup",
+      "checkIds": [
+        "check-hash-map-01",
+        "check-hash-map-02",
+        "check-hash-map-03",
+        "check-hash-map-04"
+      ],
+      "drillIds": [
+        "java-repeat-checkin-001",
+        "java-prior-balance-001"
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stacks",
+      "group": "dsa-core",
+      "order": 5,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "stack"
+      ],
+      "resources": [
+        "card-stack",
+        "resource-usfa",
+        "practice-valid-parentheses"
+      ],
+      "cheatSheetId": "sheet-deque",
+      "checkIds": [
+        "check-stack-01",
+        "check-stack-02",
+        "check-stack-03",
+        "check-stack-04"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "queue",
+      "title": "Queues",
+      "group": "dsa-core",
+      "order": 6,
+      "prereqs": [
+        "stack"
+      ],
+      "skills": [
+        "queue"
+      ],
+      "resources": [
+        "card-queue",
+        "resource-usfq",
+        "practice-implement-queue-using-stacks"
+      ],
+      "cheatSheetId": "sheet-deque",
+      "checkIds": [
+        "check-queue-01",
+        "check-queue-02",
+        "check-queue-03",
+        "check-queue-04"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two pointers",
+      "group": "dsa-core",
+      "order": 7,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "two-pointers"
+      ],
+      "resources": [
+        "card-two-pointers",
+        "resource-two",
+        "practice-two-sum-ii-input-array-is-sorted"
+      ],
+      "cheatSheetId": "sheet-patterns",
+      "checkIds": [
+        "check-two-pointers-01",
+        "check-two-pointers-02",
+        "check-two-pointers-03",
+        "check-two-pointers-04"
+      ],
+      "drillIds": [
+        "java-shared-slots-001"
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding windows",
+      "group": "dsa-core",
+      "order": 8,
+      "prereqs": [
+        "two-pointers"
+      ],
+      "skills": [
+        "sliding-window"
+      ],
+      "resources": [
+        "card-sliding-window",
+        "resource-win",
+        "practice-minimum-size-subarray-sum"
+      ],
+      "cheatSheetId": "sheet-patterns",
+      "checkIds": [
+        "check-sliding-window-01",
+        "check-sliding-window-02",
+        "check-sliding-window-03",
+        "check-sliding-window-04"
+      ],
+      "drillIds": [
+        "java-budget-window-001"
+      ]
+    },
+    {
+      "id": "prefix-sum",
+      "title": "Prefix sums",
+      "group": "dsa-core",
+      "order": 9,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "prefix-sum"
+      ],
+      "resources": [
+        "resource-pre",
+        "practice-range-sum-query-immutable"
+      ],
+      "cheatSheetId": "sheet-index",
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary search",
+      "group": "dsa-core",
+      "order": 10,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "binary-search"
+      ],
+      "resources": [
+        "resource-bs",
+        "resource-search"
+      ],
+      "cheatSheetId": "sheet-index",
+      "checkIds": [],
+      "drillIds": [
+        "java-reading-range-001"
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked lists",
+      "group": "dsa-core",
+      "order": 11,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "linked-list"
+      ],
+      "resources": [
+        "resource-visl",
+        "card-linked-list",
+        "resource-31-list",
+        "practice-reverse-linked-list",
+        "practice-middle-of-the-linked-list",
+        "practice-linked-list-cycle",
+        "practice-merge-two-sorted-lists",
+        "practice-remove-nth-node-from-end-of-list",
+        "practice-reorder-list",
+        "practice-sort-list",
+        "practice-reverse-nodes-in-k-group"
+      ],
+      "cheatSheetId": "sheet-list-links",
+      "checkIds": [
+        "check-linked-list-01",
+        "check-linked-list-02",
+        "check-linked-list-03"
+      ],
+      "drillIds": [
+        "java-31-run-tails"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "group": "dsa-core",
+      "order": 12,
+      "prereqs": [
+        "linked-list"
+      ],
+      "skills": [
+        "trees",
+        "bfs-dfs"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-trees",
+        "resource-31-tree",
+        "resource-31-vt",
+        "practice-maximum-depth-of-binary-tree",
+        "practice-invert-binary-tree",
+        "practice-binary-tree-inorder-traversal",
+        "practice-binary-tree-level-order-traversal",
+        "practice-binary-tree-right-side-view",
+        "practice-lowest-common-ancestor-of-a-binary-tree",
+        "practice-build-tree-preorder-inorder",
+        "practice-binary-tree-maximum-path-sum"
+      ],
+      "cheatSheetId": "sheet-tree-orders",
+      "checkIds": [
+        "check-trees-01",
+        "check-trees-02",
+        "check-trees-03",
+        "check-trees-04"
+      ],
+      "drillIds": [
+        "java-31-level-load"
+      ]
+    },
+    {
+      "id": "heap",
+      "title": "Heaps",
+      "group": "dsa-core",
+      "order": 13,
+      "prereqs": [
+        "trees"
+      ],
+      "skills": [
+        "heap"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-heap",
+        "resource-31-pq",
+        "resource-31-vheap",
+        "practice-last-stone-weight",
+        "practice-kth-largest-element-in-a-stream",
+        "practice-kth-largest-element-in-an-array",
+        "practice-top-k-frequent-elements",
+        "practice-k-closest-points-to-origin",
+        "practice-task-scheduler",
+        "practice-merge-k-sorted-lists",
+        "practice-find-median-from-data-stream"
+      ],
+      "cheatSheetId": "sheet-heap-selection",
+      "checkIds": [
+        "check-heap-01",
+        "check-heap-02",
+        "check-heap-03",
+        "check-heap-04"
+      ],
+      "drillIds": [
+        "java-31-lowest-total"
+      ]
+    },
+    {
+      "id": "trie",
+      "title": "Tries",
+      "group": "dsa-core",
+      "order": 14,
+      "prereqs": [
+        "trees",
+        "strings"
+      ],
+      "skills": [
+        "trie"
+      ],
+      "resources": [
+        "resource-usfl",
+        "card-trie",
+        "resource-32-vi",
+        "resource-32-tr",
+        "practice-longest-common-prefix",
+        "practice-implement-trie-prefix-tree",
+        "practice-design-add-and-search-words-data-structure",
+        "practice-replace-words",
+        "practice-map-sum-pairs",
+        "practice-search-suggestions-system",
+        "practice-word-search-ii",
+        "practice-sum-of-prefix-scores-of-strings"
+      ],
+      "cheatSheetId": "sheet-prefix-index",
+      "checkIds": [
+        "check-trie-01",
+        "check-trie-02",
+        "check-trie-03",
+        "check-trie-04"
+      ],
+      "drillIds": [
+        "java-32-routing-prefix"
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "group": "dsa-core",
+      "order": 15,
+      "prereqs": [
+        "queue",
+        "stack"
+      ],
+      "skills": [
+        "graphs",
+        "bfs-dfs"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-graphs",
+        "resource-32-vg",
+        "resource-32-g",
+        "practice-flood-fill",
+        "practice-island-perimeter",
+        "practice-number-of-islands",
+        "practice-max-area-of-island",
+        "practice-clone-graph",
+        "practice-rotting-oranges",
+        "practice-shortest-path-in-binary-matrix",
+        "practice-is-graph-bipartite",
+        "practice-shortest-bridge",
+        "practice-word-ladder"
+      ],
+      "cheatSheetId": "sheet-graph-walks",
+      "checkIds": [
+        "check-graphs-01",
+        "check-graphs-02",
+        "check-graphs-03",
+        "check-graphs-04"
+      ],
+      "drillIds": [
+        "java-32-relay-wave"
+      ]
+    },
+    {
+      "id": "union-find",
+      "title": "Union-find",
+      "group": "dsa-core",
+      "order": 16,
+      "prereqs": [
+        "graphs"
+      ],
+      "skills": [
+        "union-find"
+      ],
+      "resources": [
+        "resource-usfl",
+        "resource-nista",
+        "card-union-find",
+        "resource-32-vu",
+        "resource-32-uf",
+        "practice-find-if-path-exists-in-graph",
+        "practice-number-of-provinces",
+        "practice-redundant-connection",
+        "practice-accounts-merge",
+        "practice-satisfiability-of-equality-equations",
+        "practice-most-stones-removed-with-same-row-or-column",
+        "practice-similar-string-groups",
+        "practice-making-a-large-island"
+      ],
+      "cheatSheetId": "sheet-merge-groups",
+      "checkIds": [
+        "check-union-find-01",
+        "check-union-find-02",
+        "check-union-find-03",
+        "check-union-find-04"
+      ],
+      "drillIds": [
+        "java-32-pair-gain"
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "group": "dsa-core",
+      "order": 17,
+      "prereqs": [
+        "stack"
+      ],
+      "skills": [
+        "recursion"
+      ],
+      "resources": [
+        "resource-nista"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "group": "dsa-core",
+      "order": 18,
+      "prereqs": [
+        "complexity",
+        "arrays"
+      ],
+      "skills": [
+        "sorting"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy algorithms",
+      "group": "dsa-core",
+      "order": 19,
+      "prereqs": [
+        "sorting"
+      ],
+      "skills": [
+        "greedy"
+      ],
+      "resources": [
+        "resource-nista"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "group": "dsa-core",
+      "order": 20,
+      "prereqs": [
+        "recursion"
+      ],
+      "skills": [
+        "backtracking"
+      ],
+      "resources": [
+        "resource-nista"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic programming",
+      "group": "dsa-core",
+      "order": 21,
+      "prereqs": [
+        "recursion"
+      ],
+      "skills": [
+        "dynamic-programming"
+      ],
+      "resources": [
+        "resource-mit"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "group": "dsa-core",
+      "order": 22,
+      "prereqs": [
+        "sorting"
+      ],
+      "skills": [
+        "intervals"
+      ],
+      "resources": [
+        "resource-nista"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "java-jvm",
+      "title": "Java and the JVM",
+      "group": "swe",
+      "order": 23,
+      "prereqs": [],
+      "skills": [
+        "java-jvm"
+      ],
+      "resources": [
+        "resource-jdk"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "java-concurrency",
+      "title": "Java concurrency",
+      "group": "swe",
+      "order": 24,
+      "prereqs": [],
+      "skills": [
+        "java-concurrency"
+      ],
+      "resources": [
+        "resource-jdk"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "group": "swe",
+      "order": 25,
+      "prereqs": [],
+      "skills": [
+        "spring"
+      ],
+      "resources": [
+        "resource-sp"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "group": "swe",
+      "order": 26,
+      "prereqs": [],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "resource-pgd"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "group": "swe",
+      "order": 27,
+      "prereqs": [],
+      "skills": [
+        "kafka"
+      ],
+      "resources": [
+        "resource-ka"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "containers",
+      "title": "Containers and Kubernetes",
+      "group": "swe",
+      "order": 28,
+      "prereqs": [],
+      "skills": [
+        "containers"
+      ],
+      "resources": [
+        "resource-kud"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "embeddings",
+      "title": "Embeddings for AI backends",
+      "group": "ai-backend",
+      "order": 29,
+      "prereqs": [],
+      "skills": [
+        "embeddings"
+      ],
+      "resources": [
+        "resource-ai"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "bst",
+      "title": "Binary search trees",
+      "group": "dsa-core",
+      "order": 30,
+      "prereqs": [
+        "trees"
+      ],
+      "skills": [
+        "bst"
+      ],
+      "resources": [
+        "card-bst",
+        "resource-31-bst",
+        "resource-31-vbst",
+        "practice-search-in-a-binary-search-tree",
+        "practice-minimum-absolute-difference-in-bst",
+        "practice-range-sum-of-bst",
+        "practice-validate-binary-search-tree",
+        "practice-kth-smallest-element-in-a-bst",
+        "practice-lowest-common-ancestor-of-a-binary-search-tree",
+        "practice-delete-node-in-a-bst",
+        "practice-maximum-sum-bst-in-binary-tree"
+      ],
+      "cheatSheetId": "sheet-tree-orders",
+      "checkIds": [
+        "check-bst-01",
+        "check-bst-02",
+        "check-bst-03",
+        "check-bst-04"
+      ],
+      "drillIds": [
+        "java-31-floor-key"
+      ]
+    },
+    {
+      "id": "topological-sort",
+      "title": "Topological sorting",
+      "order": 31,
+      "prereqs": [
+        "graphs"
+      ],
+      "resources": [
+        "card-topological-sort",
+        "resource-32-vo",
+        "resource-32-top",
+        "practice-destination-city",
+        "practice-course-schedule",
+        "practice-course-schedule-ii",
+        "practice-find-eventual-safe-states",
+        "practice-course-schedule-iv",
+        "practice-minimum-height-trees",
+        "practice-sort-items-by-groups-respecting-dependencies",
+        "practice-build-a-matrix-with-conditions"
+      ],
+      "checkIds": [
+        "check-topological-sort-01",
+        "check-topological-sort-02",
+        "check-topological-sort-03"
+      ],
+      "drillIds": [
+        "java-32-release-rounds"
+      ],
+      "skills": [
+        "topological-sort"
+      ],
+      "group": "dsa-core",
+      "cheatSheetId": "sheet-graph-walks"
+    }
+  ]
+}

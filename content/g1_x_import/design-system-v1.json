@@ -1,0 +1,5877 @@
+{
+  "schemaVersion": 1,
+  "requiresContract": "1.4.0",
+  "rubricId": "design-system",
+  "rubricVersion": 1,
+  "round": "system-design",
+  "roles": [
+    "backend"
+  ],
+  "levels": [
+    "swe2",
+    "swe3",
+    "senior"
+  ],
+  "needsPrivate": false,
+  "criteria": [
+    {
+      "id": "requirements",
+      "name": "Scope and guarantees",
+      "weight": 0.1,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "sd-requirements"
+      ],
+      "stageIds": [
+        "s1",
+        "s6"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits",
+        "essentials-asked"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Promises immediate success everywhere while allowing conflicting final states.",
+        "2": "Names a correctness goal but leaves competing actors or the stale-read boundary unspecified.",
+        "3": "Prioritizes a safety rule over a latency goal and specifies actors, freshness and permissible degraded behavior.",
+        "4": "Uses a concurrent counterexample to revise the promise and explains the availability cost of the revision."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Treats a successful screen refresh as a binding decision.",
+          "2": "Identifies the user but leaves success ambiguous when the response disappears.",
+          "3": "Separates a request from a committed outcome and names one measurable goal and one exclusion.",
+          "4": "Walks a lost reply through both interpretations and shows which promise a user could disprove."
+        },
+        "swe3": {
+          "1": "Promises immediate success everywhere while allowing conflicting final states.",
+          "2": "Names a correctness goal but leaves competing actors or the stale-read boundary unspecified.",
+          "3": "Prioritizes a safety rule over a latency goal and specifies actors, freshness and permissible degraded behavior.",
+          "4": "Uses a concurrent counterexample to revise the promise and explains the availability cost of the revision."
+        },
+        "senior": {
+          "1": "Assumes all parties accept the same risk even when obligations conflict.",
+          "2": "Lists service targets without deciding which survives a failure-domain loss.",
+          "3": "Negotiates a measurable contract for normal and impaired service, identifies who bears the loss and states a decision-changing assumption.",
+          "4": "Tests the contract against correlated demand and outage, giving a precise trigger for renegotiating the promise."
+        }
+      }
+    },
+    {
+      "id": "estimation",
+      "name": "Capacity and units",
+      "weight": 0.08,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "sd-estimation"
+      ],
+      "stageIds": [
+        "s2",
+        "s6"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits",
+        "estimate-consistency",
+        "estimate-range"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check",
+        "field"
+      ],
+      "anchors": {
+        "1": "Multiplies two peak factors for the same burst or counts the same work twice.",
+        "2": "Computes the headline rate but leaves the bottleneck assumption implicit.",
+        "3": "Links peak demand to service time or write volume and separates offered load from actual capacity.",
+        "4": "Tests a plausible skew or retry factor and quantifies when the original capacity plan fails."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Uses the daily count as a per-second rate or cancels incompatible units.",
+          "2": "Obtains one useful number but conflates peak with the mean or omits a conversion.",
+          "3": "Shows interval, units and peak multiplier and derives the requested capacity consequence with an explicit exclusion.",
+          "4": "Repeats the calculation under a changed input and identifies which resource estimate actually changes."
+        },
+        "swe3": {
+          "1": "Multiplies two peak factors for the same burst or counts the same work twice.",
+          "2": "Computes the headline rate but leaves the bottleneck assumption implicit.",
+          "3": "Links peak demand to service time or write volume and separates offered load from actual capacity.",
+          "4": "Tests a plausible skew or retry factor and quantifies when the original capacity plan fails."
+        },
+        "senior": {
+          "1": "Claims a percentile guarantee from averages alone.",
+          "2": "Provides a headroom factor without a workload or uncertainty model.",
+          "3": "Bounds demand with explicit assumptions and identifies how skew, variance or wasted work changes a sizing decision.",
+          "4": "Derives a break-even value or adverse bound and names the observation that would justify switching plans."
+        }
+      }
+    },
+    {
+      "id": "api-data",
+      "name": "API and data model",
+      "weight": 0.14,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "api-design",
+        "sd-data-modeling"
+      ],
+      "stageIds": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Lets an ambiguous retry apply the same business effect twice.",
+        "2": "Supplies a request key but omits its scope, parameter mismatch or retention window.",
+        "3": "Specifies scoped identity, replay outcome, conflict response and records supporting authorization and lookup.",
+        "4": "Tests changed payload and lost reply interleavings against key retention and identifies a limitation."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Uses one identifier for distinct intents and silently replaces the first outcome.",
+          "2": "Defines an endpoint but no durable identity or actionable error for the caller.",
+          "3": "Gives a concrete request, success and failure response, stable record key and corresponding read path.",
+          "4": "Uses duplicate and deliberate second requests to show that record identity preserves the intended difference."
+        },
+        "swe3": {
+          "1": "Lets an ambiguous retry apply the same business effect twice.",
+          "2": "Supplies a request key but omits its scope, parameter mismatch or retention window.",
+          "3": "Specifies scoped identity, replay outcome, conflict response and records supporting authorization and lookup.",
+          "4": "Tests changed payload and lost reply interleavings against key retention and identifies a limitation."
+        },
+        "senior": {
+          "1": "Splits a business invariant across independent writes and asserts unconditional success.",
+          "2": "Lists entities and partitions without a rule for cross-boundary conflicts.",
+          "3": "Locates ownership of invariant, receipt and version. Defines contract behavior for partial reads and competing mutations.",
+          "4": "Shows a migration or repartition example with incompatible old clients and explains how authority stays unique."
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "name": "Authority and correctness",
+      "weight": 0.16,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "sd-data-modeling",
+        "sd-storage-partitioning-replication",
+        "sd-messaging-async",
+        "system-design-caching",
+        "sd-scaling-bottlenecks"
+      ],
+      "stageIds": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits",
+        "diagram-valid"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Lets independent contenders both win an exclusive decision.",
+        "2": "Names a lock or transaction without specifying its scope or protected predicate.",
+        "3": "Places competing actions at one enforceable decision boundary and traces durable acknowledgement and read visibility.",
+        "4": "Walks both orders of a race and demonstrates why an obsolete actor cannot change the winner."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Acknowledges a guaranteed operation while its only record remains volatile.",
+          "2": "Draws components but leaves the deciding operation or acknowledgement step unclear.",
+          "3": "Traces one write and one read to a named authority and explains when the client may rely on the result.",
+          "4": "Contrasts a crash before and after the decision and identifies the surviving witness in each case."
+        },
+        "swe3": {
+          "1": "Lets independent contenders both win an exclusive decision.",
+          "2": "Names a lock or transaction without specifying its scope or protected predicate.",
+          "3": "Places competing actions at one enforceable decision boundary and traces durable acknowledgement and read visibility.",
+          "4": "Walks both orders of a race and demonstrates why an obsolete actor cannot change the winner."
+        },
+        "senior": {
+          "1": "Allows incompatible owners to acknowledge during authority transfer.",
+          "2": "Handles ordinary contention but gives no authority transition during partition or failover.",
+          "3": "Defines ownership, durability domain, handoff and refusal conditions. Explains which work can continue safely.",
+          "4": "Challenges the handoff with a returning owner or stale route and names the condition that would force a redesign."
+        }
+      }
+    },
+    {
+      "id": "tradeoffs",
+      "name": "Trade-off defense",
+      "weight": 0.14,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "api-design",
+        "communication",
+        "sd-data-modeling",
+        "sd-estimation",
+        "sd-messaging-async",
+        "sd-reliability-failure",
+        "sd-requirements",
+        "sd-scaling-bottlenecks",
+        "sd-storage-partitioning-replication",
+        "system-design-caching"
+      ],
+      "stageIds": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Compares different guarantees as though they were equivalent.",
+        "2": "Mentions latency and cost but omits the failure behavior of one option.",
+        "3": "Holds the promise fixed, contrasts normal path and recovery complexity, then identifies a reversal condition.",
+        "4": "Uses the same adverse trace for both options and derives a measurable reason to switch."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Claims a named product makes correctness unconditional.",
+          "2": "Names a second design without tying its drawback to a user requirement.",
+          "3": "Compares two viable choices on one shared constraint and names a specific cost of the preferred choice.",
+          "4": "Changes one workload assumption and demonstrates why the alternative could win."
+        },
+        "swe3": {
+          "1": "Compares different guarantees as though they were equivalent.",
+          "2": "Mentions latency and cost but omits the failure behavior of one option.",
+          "3": "Holds the promise fixed, contrasts normal path and recovery complexity, then identifies a reversal condition.",
+          "4": "Uses the same adverse trace for both options and derives a measurable reason to switch."
+        },
+        "senior": {
+          "1": "Eliminates a required safety property for throughput without acknowledging the breach.",
+          "2": "Weighs steady-state costs while omitting migration or incident ownership.",
+          "3": "Balances operability, failure scope and change cost against a stated constraint and identifies a reversible first step.",
+          "4": "Quantifies a reversal threshold and defends a safe transition with rollback evidence."
+        }
+      }
+    },
+    {
+      "id": "scale",
+      "name": "Scaling and bottlenecks",
+      "weight": 0.12,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "sd-scaling-bottlenecks"
+      ],
+      "stageIds": [
+        "s5",
+        "s6"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits",
+        "estimate-consistency",
+        "estimate-range"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check",
+        "field"
+      ],
+      "anchors": {
+        "1": "Divides total load evenly despite stated concentration on one owner.",
+        "2": "Names partitioning or concurrency without bounding the hot path.",
+        "3": "Quantifies hot demand, identifies a constrained operation and protects accepted work while limiting admission.",
+        "4": "Compares two admission policies under skew and gives a falsifiable capacity test."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Adds frontends to fix a saturated serial resource without changing its demand.",
+          "2": "Recognizes the surge but cannot name which queue or resource fills first.",
+          "3": "Recomputes the peak and names a concrete bottleneck and an overload response consistent with the promise.",
+          "4": "Works a concentrated-load example and shows where the bottleneck moves after mitigation."
+        },
+        "swe3": {
+          "1": "Divides total load evenly despite stated concentration on one owner.",
+          "2": "Names partitioning or concurrency without bounding the hot path.",
+          "3": "Quantifies hot demand, identifies a constrained operation and protects accepted work while limiting admission.",
+          "4": "Compares two admission policies under skew and gives a falsifiable capacity test."
+        },
+        "senior": {
+          "1": "Promises unlimited buffering with finite service and a bounded deadline.",
+          "2": "Scales the common path but leaves overload feedback or tenant impact unresolved.",
+          "3": "Connects skew, recovery capacity and fairness to measurable admission and degradation thresholds.",
+          "4": "Models a surge during partial recovery and states a trigger to reverse the policy or shed more work."
+        }
+      }
+    },
+    {
+      "id": "reliability",
+      "name": "Failure and recovery",
+      "weight": 0.14,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "sd-reliability-failure",
+        "sd-messaging-async",
+        "sd-storage-partitioning-replication"
+      ],
+      "stageIds": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Lets a delayed actor overwrite a final decision after recovery.",
+        "2": "Names retries but omits a stale actor, replay scope or bounded stop condition.",
+        "3": "Traces partial effects through durable recovery, including a delayed contender and bounded reconciliation.",
+        "4": "Supplies a fault-injection sequence and an independent observation that would expose a second winner."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Treats a missing response as proof the operation failed.",
+          "2": "Retries a request without checking whether the prior effect survived.",
+          "3": "Traces one uncertain outcome and explains how to recover or refuse without silently duplicating a visible effect.",
+          "4": "Moves the crash across the decision point and predicts the observable outcome on each side."
+        },
+        "swe3": {
+          "1": "Lets a delayed actor overwrite a final decision after recovery.",
+          "2": "Names retries but omits a stale actor, replay scope or bounded stop condition.",
+          "3": "Traces partial effects through durable recovery, including a delayed contender and bounded reconciliation.",
+          "4": "Supplies a fault-injection sequence and an independent observation that would expose a second winner."
+        },
+        "senior": {
+          "1": "Resumes conflicting writes on both sides of an unresolved partition.",
+          "2": "Describes failover but leaves authority, repair order or recovery exit criteria implicit.",
+          "3": "States the failure domain and safety boundary, orders recovery and verifies restored invariants before reopening.",
+          "4": "Tests the recovery plan under another failure and explains when to remain unavailable or revert."
+        }
+      }
+    },
+    {
+      "id": "ops-security",
+      "name": "Operations and security",
+      "weight": 0.06,
+      "required": false,
+      "applicability": "always",
+      "skills": [
+        "sd-reliability-failure"
+      ],
+      "stageIds": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Uses a shared cache or result route that exposes another tenant's data.",
+        "2": "Adds an access check only on create or reports undifferentiated errors.",
+        "3": "Checks reads and writes at trust boundaries, limits worker or service privileges and links a scoped alarm to mitigation.",
+        "4": "Tests permission loss during a retry or read and identifies how to audit it without leaking content."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Accepts a caller-provided tenant ID alone as authority.",
+          "2": "Mentions login but omits object scope or an actionable operational signal.",
+          "3": "Checks actor access to the requested object and names a symptom plus a containment action.",
+          "4": "Demonstrates a denied cross-boundary request and how an operator would distinguish it from a service outage."
+        },
+        "swe3": {
+          "1": "Uses a shared cache or result route that exposes another tenant's data.",
+          "2": "Adds an access check only on create or reports undifferentiated errors.",
+          "3": "Checks reads and writes at trust boundaries, limits worker or service privileges and links a scoped alarm to mitigation.",
+          "4": "Tests permission loss during a retry or read and identifies how to audit it without leaking content."
+        },
+        "senior": {
+          "1": "Allows incident recovery to bypass isolation or publish unverified state.",
+          "2": "Lists dashboards and roles but leaves the incident control path unowned.",
+          "3": "Bounds blast radius, specifies control-plane access, chooses a meaningful alarm threshold and defines safe recovery evidence.",
+          "4": "Tests a compromised or stale actor during failover and justifies the signal and stop condition for reopening."
+        }
+      }
+    },
+    {
+      "id": "communication",
+      "name": "Communication and adaptation",
+      "weight": 0.06,
+      "required": false,
+      "applicability": "always",
+      "skills": [
+        "communication"
+      ],
+      "stageIds": [
+        "s6",
+        "s7"
+      ],
+      "checks": [
+        "completeness",
+        "size-limits",
+        "prompt-echo",
+        "padding"
+      ],
+      "evidenceKinds": [
+        "quote",
+        "section-lines",
+        "absence",
+        "check"
+      ],
+      "anchors": {
+        "1": "Defends a diagram that contradicts the revised response contract.",
+        "2": "Patches one component without updating the affected caller or recovery path.",
+        "3": "Carries the change through interfaces, state and failure behavior while acknowledging a cost.",
+        "4": "Resolves an explicit counterexample by revising a prior claim and retesting the affected sequence."
+      },
+      "anchorsByLevel": {
+        "swe2": {
+          "1": "Asserts incompatible outcomes as the same final promise.",
+          "2": "Acknowledges the change but leaves the earlier flow uncorrected.",
+          "3": "Names the changed assumption and updates an earlier step with a clear user-visible consequence.",
+          "4": "Replays the original example under the revision and calls out a remaining limit."
+        },
+        "swe3": {
+          "1": "Defends a diagram that contradicts the revised response contract.",
+          "2": "Patches one component without updating the affected caller or recovery path.",
+          "3": "Carries the change through interfaces, state and failure behavior while acknowledging a cost.",
+          "4": "Resolves an explicit counterexample by revising a prior claim and retesting the affected sequence."
+        },
+        "senior": {
+          "1": "Suppresses a known breach in the final recommendation.",
+          "2": "Presents alternatives without making the residual risk legible to a decision maker.",
+          "3": "Summarizes the decision, displaced risk, operating constraint and the observation that could reverse the recommendation.",
+          "4": "Handles a hostile change by preserving the invariant, identifying a conceded goal and justifying a reversible rollout."
+        }
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "cap-requirements-score",
+      "when": "criterion:requirements<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-requirements-absent",
+      "when": "criterion:requirements=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-estimation-score",
+      "when": "criterion:estimation<=2",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "cap-estimation-absent",
+      "when": "criterion:estimation=not_demonstrated",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "cap-api-data-score",
+      "when": "criterion:api-data<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-api-data-absent",
+      "when": "criterion:api-data=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-architecture-score",
+      "when": "criterion:architecture<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "cap-architecture-absent",
+      "when": "criterion:architecture=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "cap-tradeoffs-score",
+      "when": "criterion:tradeoffs<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-tradeoffs-absent",
+      "when": "criterion:tradeoffs=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-scale-score",
+      "when": "criterion:scale<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-scale-absent",
+      "when": "criterion:scale=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-reliability-score",
+      "when": "criterion:reliability<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-reliability-absent",
+      "when": "criterion:reliability=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-ops-security-score",
+      "when": "criterion:ops-security<=1",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-ops-security-absent",
+      "when": "criterion:ops-security=not_demonstrated",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "cap-architecture-two",
+      "when": "criterion:architecture<=2",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "cap-reliability-two",
+      "when": "criterion:reliability<=2",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "cap-estimate-failure",
+      "when": "check:estimate-consistency=failed",
+      "maxVerdict": "LEAN_HIRE"
+    }
+  ],
+  "verdictMapping": {
+    "method": "weighted-mean-v1",
+    "minAssessedWeight": 0.88,
+    "thresholds": [
+      {
+        "min": 3.5,
+        "verdict": "STRONG_HIRE"
+      },
+      {
+        "min": 3,
+        "verdict": "HIRE"
+      },
+      {
+        "min": 2.5,
+        "verdict": "LEAN_HIRE"
+      },
+      {
+        "min": 2,
+        "verdict": "LEAN_NO_HIRE"
+      },
+      {
+        "min": 0,
+        "verdict": "NO_HIRE"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "test-1-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-1-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-1-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-1-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": false,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-1-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-2-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-2-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-2-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-2-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": false,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-2-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-3-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-3-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-3-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-3-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": false,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-3-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-4-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "test-4-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "test-4-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-4-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": false,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-4-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-5-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-5-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-5-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-5-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": false,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-5-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-6-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-6-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-6-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-6-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": false,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-6-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-7-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-7-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-7-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-7-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": false,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-7-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-8-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-8-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-8-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-8-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": false,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-8-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "abstained",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-9-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-9-d",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "not_demonstrated",
+          "score": null
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-9-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-9-gap",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": false
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-9-a",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "abstained",
+          "score": null
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-both-optional",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": false,
+        "communication": false
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-joint",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "failed"
+      },
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "test-priority",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": false,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "failed"
+      },
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "test-bad-math",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "failed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-reweight",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "ops-security",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": false,
+        "communication": false
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "test-minimum",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "test-one-optional",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "ops-security",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": false,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "test-perfect-0",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-perfect-1",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-perfect-2",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-boundary-198",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "test-boundary-200",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-boundary-202",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-boundary-248",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "test-boundary-250",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-boundary-252",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-boundary-298",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "test-boundary-300",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "test-boundary-302",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "test-boundary-352",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-boundary-350",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "test-boundary-348",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "test-na",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "not_applicable",
+          "score": null
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-zero",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 0
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-high",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 5
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-missing",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-dup",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "senior",
+      "criteria": [
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-opportunity",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe2",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": false,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    },
+    {
+      "id": "test-type",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "level": "swe3",
+      "criteria": [
+        {
+          "id": "requirements",
+          "status": "assessed",
+          "score": true
+        },
+        {
+          "id": "estimation",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "api-data",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "architecture",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "tradeoffs",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "scale",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "ops-security",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "communication",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "opportunities": {
+        "requirements": true,
+        "estimation": true,
+        "api-data": true,
+        "architecture": true,
+        "tradeoffs": true,
+        "scale": true,
+        "reliability": true,
+        "ops-security": true,
+        "communication": true
+      },
+      "checkResults": {
+        "estimate-consistency": "passed"
+      },
+      "expectError": true
+    }
+  ]
+}

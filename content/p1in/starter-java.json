@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "packId": "starter-java",
+  "packVersion": "0.1.0",
+  "title": "Starter Java DSA: original verified drills",
+  "createdAt": "2026-12-19T05:10:41Z",
+  "author": {
+    "kind": "ai",
+    "id": "chatgpt-qa"
+  },
+  "visibility": "shareable",
+  "items": [
+    {
+      "id": "java-repeat-checkin-001",
+      "itemVersion": 1,
+      "type": "coding",
+      "title": "First repeated check-in",
+      "skills": [
+        "hash-map",
+        "arrays"
+      ],
+      "difficulty": "easy",
+      "roles": [
+        "backend"
+      ],
+      "levels": [
+        "mid"
+      ],
+      "modes": [
+        "learn",
+        "guided",
+        "timed",
+        "mock"
+      ],
+      "prompt": "A building collects badge check-ins as an ordered non-null int[] badges. Each integer identifies a badge and may be any signed 32-bit value. Return the zero-based position of the earliest check-in whose badge has already appeared at an earlier position, or -1 if there is no repeat. The array may be empty, and length is at most 200,000. Example: [41, 13, 9, 13, 41] returns 3, not 4. Implement int firstRepeat(int[] badges). Aim for expected linear time.\nAfter writing your code, explain the algorithm and why it is correct, state time and auxiliary-space complexity (excluding returned output), and give at least three concrete test inputs with expected results, including a boundary case. Use Java standard library only; no I/O. Do not modify the input arrays.",
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-19",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "execution"
+        ],
+        "method": "Java 21 source-launcher; fixed cases plus seeded independent-oracle cross-checks; compare input arrays before and after",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "run-log",
+            "command": "java Harness.java",
+            "runtime": "openjdk version \"21.0.13.1\" 2026-11-17",
+            "casesPassed": 312,
+            "casesTotal": 312,
+            "outputHash": "sha256:9580c631158000d52a177499900f825f0317cb9e759d563f3fb98e137ee7a48a",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "rubricId": "coding-mid-java",
+      "language": "java",
+      "starterCode": "class Solution {\n    int firstRepeat(int[] badges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "private": {
+        "referenceSolution": "class Solution {\n    int firstRepeat(int[] badges) {\n        java.util.Set<Integer> seen = new java.util.HashSet<>();\n        for (int i = 0; i < badges.length; i++) {\n            if (!seen.add(badges[i])) return i;\n        }\n        return -1;\n    }\n}",
+        "tests": {
+          "harness": "import java.util.*;\nclass Harness {\n    static int count;\n    static void report(int fixed,int random) {\n        System.out.println(\"question=java-repeat-checkin-001\");\n        System.out.println(\"fixed=\"+fixed+\" randomized=\"+random);\n        System.out.println(\"PASS \"+count+\"/\"+(fixed+random));\n    }\n    static int oracle(int[] a) {\n        for (int i=0;i<a.length;i++) for (int j=0;j<i;j++) if(a[j]==a[i]) return i;\n        return -1;\n    }\n    static void check(String label, int[] a, int expected) {\n        int[] before=a.clone();\n        int actual=new Solution().firstRepeat(a);\n        if(actual!=expected || !Arrays.equals(a,before)) throw new AssertionError(label+\" expected=\"+expected+\" actual=\"+actual);\n        count++;\n    }\n    public static void main(String[] args) {\n        check(\"empty\",new int[]{},-1);\n        check(\"single\",new int[]{0},-1);\n        check(\"all unique\",new int[]{1,2,3,4},-1);\n        check(\"adjacent repeat\",new int[]{8,8},1);\n        check(\"nonadjacent repeat\",new int[]{41,13,9,13,41},3);\n        check(\"first versus later repeat\",new int[]{2,3,3,2},2);\n        check(\"negative\",new int[]{-7,1,-7},2);\n        check(\"all same\",new int[]{5,5,5,5},1);\n        check(\"zero\",new int[]{1,0,2,0},3);\n        check(\"extremes\",new int[]{Integer.MIN_VALUE,Integer.MAX_VALUE,Integer.MIN_VALUE},2);\n        check(\"last\",new int[]{10,11,12,13,10},4);\n        int[] large=new int[200000]; for(int i=0;i<large.length;i++)large[i]=i;large[large.length-1]=0;\n        check(\"max size repeat at end\",large,199999);\n        int fixed=count;\n        Random random=new Random(41801);\n        for(int t=0;t<300;t++){\n            int[] a=new int[random.nextInt(70)];\n            for(int i=0;i<a.length;i++)a[i]=random.nextInt(40)-20;\n            check(\"random \"+t,a,oracle(a));\n        }\n        report(fixed,300);\n    }\n}\n",
+          "cases": 312
+        }
+      }
+    },
+    {
+      "id": "java-prior-balance-001",
+      "itemVersion": 1,
+      "type": "coding",
+      "title": "Balance before each event",
+      "skills": [
+        "hash-map",
+        "arrays",
+        "integer-arithmetic"
+      ],
+      "difficulty": "medium",
+      "roles": [
+        "backend"
+      ],
+      "levels": [
+        "mid"
+      ],
+      "modes": [
+        "learn",
+        "guided",
+        "timed",
+        "mock"
+      ],
+      "prompt": "A service processes account adjustments in sequence. Given non-null int[] accounts and int[] deltas of equal length n (0 <= n <= 200,000), return long[] before of length n. before[i] is the sum of deltas[j] for all j < i with accounts[j] == accounts[i]; accounts start at zero. Both account IDs and deltas may be any signed 32-bit integers. Values can exceed the int range. Example: accounts=[8,4,8,8,4], deltas=[5,7,-3,2,1] returns [0,0,5,2,7]. Implement long[] priorBalances(int[] accounts, int[] deltas). Aim for expected linear time.\nAfter writing your code, explain the algorithm and why it is correct, state time and auxiliary-space complexity (excluding returned output), and give at least three concrete test inputs with expected results, including a boundary case. Use Java standard library only; no I/O. Do not modify the input arrays.",
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-19",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "execution"
+        ],
+        "method": "Java 21 source-launcher; fixed cases plus seeded independent-oracle cross-checks; compare input arrays before and after",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "run-log",
+            "command": "java Harness.java",
+            "runtime": "openjdk version \"21.0.13.1\" 2026-11-17",
+            "casesPassed": 312,
+            "casesTotal": 312,
+            "outputHash": "sha256:bb8b2191ba3675e0ab2b5756683f97c6777c6563ed188754a66d1df60f434cea",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "rubricId": "coding-mid-java",
+      "language": "java",
+      "starterCode": "class Solution {\n    long[] priorBalances(int[] accounts, int[] deltas) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "private": {
+        "referenceSolution": "class Solution {\n    long[] priorBalances(int[] accounts, int[] deltas) {\n        java.util.Map<Integer,Long> balances = new java.util.HashMap<>();\n        long[] before = new long[accounts.length];\n        for (int i = 0; i < accounts.length; i++) {\n            long prior = balances.getOrDefault(accounts[i], 0L);\n            before[i] = prior;\n            balances.put(accounts[i], prior + deltas[i]);\n        }\n        return before;\n    }\n}",
+        "tests": {
+          "harness": "import java.util.*;\nclass Harness {\n    static int count;\n    static void report(int fixed,int random) {\n        System.out.println(\"question=java-prior-balance-001\");\n        System.out.println(\"fixed=\"+fixed+\" randomized=\"+random);\n        System.out.println(\"PASS \"+count+\"/\"+(fixed+random));\n    }\n    static long[] oracle(int[] a,int[] d){\n        long[] out=new long[a.length];\n        for(int i=0;i<a.length;i++)for(int j=0;j<i;j++)if(a[i]==a[j])out[i]+=(long)d[j];\n        return out;\n    }\n    static void check(String label,int[] a,int[] d,long[] expected){\n        int[] ac=a.clone(),dc=d.clone();\n        long[] actual=new Solution().priorBalances(a,d);\n        if(!Arrays.equals(actual,expected)||!Arrays.equals(a,ac)||!Arrays.equals(d,dc))throw new AssertionError(label+\" expected=\"+Arrays.toString(expected)+\" actual=\"+Arrays.toString(actual));\n        count++;\n    }\n    public static void main(String[] args){\n        check(\"empty\",new int[]{},new int[]{},new long[]{});\n        check(\"single\",new int[]{1},new int[]{23},new long[]{0});\n        check(\"distinct\",new int[]{1,2,3},new int[]{2,3,4},new long[]{0,0,0});\n        check(\"same\",new int[]{1,1,1},new int[]{2,3,4},new long[]{0,2,5});\n        check(\"interleaved\",new int[]{8,4,8,8,4},new int[]{5,7,-3,2,1},new long[]{0,0,5,2,7});\n        check(\"negative\",new int[]{2,2,2},new int[]{-10,-20,5},new long[]{0,-10,-30});\n        check(\"cancels\",new int[]{0,0,0},new int[]{1,-1,7},new long[]{0,1,0});\n        check(\"zero delta\",new int[]{9,9,9},new int[]{0,0,0},new long[]{0,0,0});\n        check(\"positive overflow\",new int[]{1,1,1},new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE,0},new long[]{0,2147483647L,4294967294L});\n        check(\"negative overflow\",new int[]{Integer.MIN_VALUE,Integer.MIN_VALUE,Integer.MIN_VALUE},new int[]{Integer.MIN_VALUE,Integer.MIN_VALUE,0},new long[]{0,-2147483648L,-4294967296L});\n        check(\"extreme account IDs\",new int[]{Integer.MAX_VALUE,Integer.MIN_VALUE,Integer.MAX_VALUE},new int[]{17,-4,0},new long[]{0,0,17});\n        int[] ids=new int[200000],delta=new int[200000];long[] exp=new long[200000];Arrays.fill(delta,Integer.MAX_VALUE);for(int i=0;i<exp.length;i++)exp[i]=(long)i*Integer.MAX_VALUE;\n        check(\"maximum size and wide sums\",ids,delta,exp);\n        int fixed=count;Random r=new Random(41802);\n        for(int t=0;t<300;t++){int n=r.nextInt(65);int[] a=new int[n],d=new int[n];for(int i=0;i<n;i++){a[i]=r.nextInt(11)-5;d[i]=r.nextInt();}check(\"random \"+t,a,d,oracle(a,d));}\n        report(fixed,300);\n    }\n}\n",
+          "cases": 312
+        }
+      }
+    },
+    {
+      "id": "java-shared-slots-001",
+      "itemVersion": 1,
+      "type": "coding",
+      "title": "Distinct shared delivery slots",
+      "skills": [
+        "two-pointers",
+        "arrays"
+      ],
+      "difficulty": "easy",
+      "roles": [
+        "backend"
+      ],
+      "levels": [
+        "mid"
+      ],
+      "modes": [
+        "learn",
+        "guided",
+        "timed",
+        "mock"
+      ],
+      "prompt": "Two carriers provide their available delivery slot IDs as non-null int[] a and int[] b, each sorted in nondecreasing order, potentially containing duplicates and any signed 32-bit value. Count the number of distinct slot IDs present in both arrays. Each length may be 0 to 200,000. Example: a=[1,1,3,5,5,8], b=[1,3,3,5,7] returns 3. Implement int sharedSlots(int[] a, int[] b). Aim for a single forward pass through the sorted inputs and constant auxiliary space.\nAfter writing your code, explain the algorithm and why it is correct, state time and auxiliary-space complexity (excluding returned output), and give at least three concrete test inputs with expected results, including a boundary case. Use Java standard library only; no I/O. Do not modify the input arrays.",
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-19",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "execution"
+        ],
+        "method": "Java 21 source-launcher; fixed cases plus seeded independent-oracle cross-checks; compare input arrays before and after",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "run-log",
+            "command": "java Harness.java",
+            "runtime": "openjdk version \"21.0.13.1\" 2026-11-17",
+            "casesPassed": 312,
+            "casesTotal": 312,
+            "outputHash": "sha256:33f38756242e1438f9d5a97776a8096ca88c7f9351ccc17a4d95f5147041e228",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "rubricId": "coding-mid-java",
+      "language": "java",
+      "starterCode": "class Solution {\n    int sharedSlots(int[] a, int[] b) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "private": {
+        "referenceSolution": "class Solution {\n    int sharedSlots(int[] a, int[] b) {\n        int i = 0, j = 0, count = 0;\n        while (i < a.length && j < b.length) {\n            if (a[i] < b[j]) i++;\n            else if (a[i] > b[j]) j++;\n            else {\n                int value = a[i];\n                count++;\n                while (i < a.length && a[i] == value) i++;\n                while (j < b.length && b[j] == value) j++;\n            }\n        }\n        return count;\n    }\n}",
+        "tests": {
+          "harness": "import java.util.*;\nclass Harness {\n    static int count;\n    static void report(int fixed,int random) {\n        System.out.println(\"question=java-shared-slots-001\");\n        System.out.println(\"fixed=\"+fixed+\" randomized=\"+random);\n        System.out.println(\"PASS \"+count+\"/\"+(fixed+random));\n    }\n    static int oracle(int[] a,int[] b){\n        Set<Integer> x=new HashSet<>(),y=new HashSet<>();\n        for(int v:a)x.add(v);for(int v:b)y.add(v);x.retainAll(y);return x.size();\n    }\n    static void check(String label,int[] a,int[] b,int expected){\n        int[] aa=a.clone(),bb=b.clone();int actual=new Solution().sharedSlots(a,b);\n        if(actual!=expected||!Arrays.equals(a,aa)||!Arrays.equals(b,bb))throw new AssertionError(label+\" expected=\"+expected+\" actual=\"+actual);\n        count++;\n    }\n    public static void main(String[] args){\n        check(\"both empty\",new int[]{},new int[]{},0);\n        check(\"left empty\",new int[]{},new int[]{1,1},0);\n        check(\"right empty\",new int[]{1},new int[]{},0);\n        check(\"disjoint\",new int[]{1,2},new int[]{3,4},0);\n        check(\"single common\",new int[]{4},new int[]{4},1);\n        check(\"duplicates both sides\",new int[]{1,1,3,5,5,8},new int[]{1,3,3,5,7},3);\n        check(\"duplicate single\",new int[]{2,2,2},new int[]{2,2},1);\n        check(\"all shared\",new int[]{-2,0,3},new int[]{-2,0,3},3);\n        check(\"only ends\",new int[]{-5,0,10},new int[]{-5,2,10},2);\n        check(\"extremes\",new int[]{Integer.MIN_VALUE,0,Integer.MAX_VALUE},new int[]{Integer.MIN_VALUE,Integer.MAX_VALUE},2);\n        check(\"unbalanced\",new int[]{1},new int[]{-9,-3,0,1,1,2,4,6},1);\n        int[] a=new int[200000],b=new int[200000];for(int i=0;i<a.length;i++){a[i]=i;b[i]=i+100000;}check(\"maximum size\",a,b,100000);\n        int fixed=count;Random r=new Random(41803);\n        for(int t=0;t<300;t++){int[] x=new int[r.nextInt(80)],y=new int[r.nextInt(80)];for(int i=0;i<x.length;i++)x[i]=r.nextInt(65)-32;for(int i=0;i<y.length;i++)y[i]=r.nextInt(65)-32;Arrays.sort(x);Arrays.sort(y);check(\"random \"+t,x,y,oracle(x,y));}\n        report(fixed,300);\n    }\n}\n",
+          "cases": 312
+        }
+      }
+    },
+    {
+      "id": "java-budget-window-001",
+      "itemVersion": 1,
+      "type": "coding",
+      "title": "Longest affordable request window",
+      "skills": [
+        "sliding-window",
+        "arrays",
+        "integer-arithmetic"
+      ],
+      "difficulty": "medium",
+      "roles": [
+        "backend"
+      ],
+      "levels": [
+        "mid"
+      ],
+      "modes": [
+        "learn",
+        "guided",
+        "timed",
+        "mock"
+      ],
+      "prompt": "A monitoring tool receives an ordered non-null int[] costs of nonnegative request costs. Given a nonnegative long budget, return the length of the longest contiguous segment of requests whose total cost is at most budget. The empty segment is always valid, so return 0 if no nonempty segment qualifies. The array length is 0 to 200,000, each cost is 0 to Integer.MAX_VALUE, and budget may be as large as Long.MAX_VALUE. Example: costs=[4,2,1,0,3,6], budget=6 returns 4 (the segment [2,1,0,3]). Implement int longestAffordable(int[] costs, long budget). Aim for linear time and constant auxiliary space.\nAfter writing your code, explain the algorithm and why it is correct, state time and auxiliary-space complexity (excluding returned output), and give at least three concrete test inputs with expected results, including a boundary case. Use Java standard library only; no I/O. Do not modify the input arrays.",
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-19",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "execution"
+        ],
+        "method": "Java 21 source-launcher; fixed cases plus seeded independent-oracle cross-checks; compare input arrays before and after",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "run-log",
+            "command": "java Harness.java",
+            "runtime": "openjdk version \"21.0.13.1\" 2026-11-17",
+            "casesPassed": 313,
+            "casesTotal": 313,
+            "outputHash": "sha256:5fe3e07745c9861ba5ff12013c89f93412815b9501f283c18feb23f4e098de3b",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "rubricId": "coding-mid-java",
+      "language": "java",
+      "starterCode": "class Solution {\n    int longestAffordable(int[] costs, long budget) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "private": {
+        "referenceSolution": "class Solution {\n    int longestAffordable(int[] costs, long budget) {\n        int left = 0, best = 0;\n        long sum = 0;\n        for (int right = 0; right < costs.length; right++) {\n            sum += costs[right];\n            while (sum > budget) sum -= costs[left++];\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}",
+        "tests": {
+          "harness": "import java.util.*;\nclass Harness {\n    static int count;\n    static void report(int fixed,int random) {\n        System.out.println(\"question=java-budget-window-001\");\n        System.out.println(\"fixed=\"+fixed+\" randomized=\"+random);\n        System.out.println(\"PASS \"+count+\"/\"+(fixed+random));\n    }\n    static int oracle(int[] a,long b){int best=0;for(int i=0;i<a.length;i++){long s=0;for(int j=i;j<a.length;j++){s+=a[j];if(s<=b)best=Math.max(best,j-i+1);}}return best;}\n    static void check(String label,int[] a,long b,int expected){\n        int[] before=a.clone();int actual=new Solution().longestAffordable(a,b);\n        if(actual!=expected||!Arrays.equals(a,before))throw new AssertionError(label+\" expected=\"+expected+\" actual=\"+actual);count++;\n    }\n    public static void main(String[] args){\n        check(\"empty\",new int[]{},1,0);\n        check(\"single fits\",new int[]{1},1,1);\n        check(\"single exceeds\",new int[]{8},1,0);\n        check(\"zero budget zeros\",new int[]{0,0,0},0,3);\n        check(\"zero budget split\",new int[]{0,0,2,0,0,0},0,3);\n        check(\"all expensive\",new int[]{4,3,2},1,0);\n        check(\"all fit\",new int[]{1,2,3},6,3);\n        check(\"middle best\",new int[]{4,2,1,0,3,6},6,4);\n        check(\"end best\",new int[]{8,1,1,1},3,3);\n        check(\"oversized then zeros\",new int[]{5,0,0},0,2);\n        check(\"wide sum exceeds int\",new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE,1},4294967294L,2);\n        check(\"max budget\",new int[]{Integer.MAX_VALUE,1,Integer.MAX_VALUE},Long.MAX_VALUE,3);\n        int[] big=new int[200000];Arrays.fill(big,Integer.MAX_VALUE);check(\"max size\",big,(long)123456*Integer.MAX_VALUE,123456);\n        int fixed=count;Random r=new Random(41804);\n        for(int t=0;t<300;t++){int[] a=new int[r.nextInt(60)];for(int i=0;i<a.length;i++)a[i]=r.nextInt(8)==0?Integer.MAX_VALUE:r.nextInt(20);long b=t%9==0?Long.MAX_VALUE:t%7==0?4294967294L:r.nextInt(100);check(\"random \"+t,a,b,oracle(a,b));}\n        report(fixed,300);\n    }\n}\n",
+          "cases": 313
+        }
+      }
+    },
+    {
+      "id": "java-reading-range-001",
+      "itemVersion": 1,
+      "type": "coding",
+      "title": "Count readings in a closed range",
+      "skills": [
+        "binary-search",
+        "arrays",
+        "integer-arithmetic"
+      ],
+      "difficulty": "medium",
+      "roles": [
+        "backend"
+      ],
+      "levels": [
+        "mid"
+      ],
+      "modes": [
+        "learn",
+        "guided",
+        "timed",
+        "mock"
+      ],
+      "prompt": "A telemetry index contains a non-null long[] readings sorted in nondecreasing order, length 0 to 200,000. Given long low and long high with low <= high, count readings whose value is in the inclusive range [low, high], counting duplicates individually. Any long value is permitted, including Long.MIN_VALUE and Long.MAX_VALUE. Example: readings=[-2,0,0,4,7,7,9], low=0, high=7 returns 5. Implement int countInRange(long[] readings, long low, long high) in O(log n) time and O(1) auxiliary space.\nAfter writing your code, explain the algorithm and why it is correct, state time and auxiliary-space complexity (excluding returned output), and give at least three concrete test inputs with expected results, including a boundary case. Use Java standard library only; no I/O. Do not modify the input arrays.",
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-19",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "execution"
+        ],
+        "method": "Java 21 source-launcher; fixed cases plus seeded independent-oracle cross-checks; compare input arrays before and after",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "run-log",
+            "command": "java Harness.java",
+            "runtime": "openjdk version \"21.0.13.1\" 2026-11-17",
+            "casesPassed": 313,
+            "casesTotal": 313,
+            "outputHash": "sha256:4e336b4d509032efaa618a3a781040b44ed78936c39c96f67ae6ec53faab03e2",
+            "checkedAt": "2026-12-19"
+          }
+        ]
+      },
+      "rubricId": "coding-mid-java",
+      "language": "java",
+      "starterCode": "class Solution {\n    int countInRange(long[] readings, long low, long high) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "private": {
+        "referenceSolution": "class Solution {\n    int countInRange(long[] readings, long low, long high) {\n        return boundary(readings, high, true) - boundary(readings, low, false);\n    }\n    private int boundary(long[] a, long target, boolean strict) {\n        int left = 0, right = a.length;\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            if (a[mid] < target || (strict && a[mid] == target)) left = mid + 1;\n            else right = mid;\n        }\n        return left;\n    }\n}",
+        "tests": {
+          "harness": "import java.util.*;\nclass Harness {\n    static int count;\n    static void report(int fixed,int random) {\n        System.out.println(\"question=java-reading-range-001\");\n        System.out.println(\"fixed=\"+fixed+\" randomized=\"+random);\n        System.out.println(\"PASS \"+count+\"/\"+(fixed+random));\n    }\n    static int oracle(long[] a,long low,long high){int n=0;for(long x:a)if(x>=low&&x<=high)n++;return n;}\n    static void check(String label,long[] a,long low,long high,int expected){\n        long[] before=a.clone();int actual=new Solution().countInRange(a,low,high);\n        if(actual!=expected||!Arrays.equals(a,before))throw new AssertionError(label+\" expected=\"+expected+\" actual=\"+actual);count++;\n    }\n    public static void main(String[] args){\n        check(\"empty\",new long[]{},-5,5,0);\n        check(\"single included\",new long[]{4},4,4,1);\n        check(\"single excluded\",new long[]{4},5,9,0);\n        check(\"duplicates boundaries\",new long[]{-2,0,0,4,7,7,9},0,7,5);\n        check(\"equal range\",new long[]{2,2,2,3},2,2,3);\n        check(\"range in gap\",new long[]{0,5,10},1,4,0);\n        check(\"above all\",new long[]{1,2,3},4,6,0);\n        check(\"below all\",new long[]{1,2,3},-8,0,0);\n        check(\"min bound\",new long[]{Long.MIN_VALUE,Long.MIN_VALUE,0,Long.MAX_VALUE},Long.MIN_VALUE,Long.MIN_VALUE,2);\n        check(\"max bound\",new long[]{Long.MIN_VALUE,0,Long.MAX_VALUE,Long.MAX_VALUE},Long.MAX_VALUE,Long.MAX_VALUE,2);\n        check(\"full long range\",new long[]{Long.MIN_VALUE,0,Long.MAX_VALUE},Long.MIN_VALUE,Long.MAX_VALUE,3);\n        check(\"all equal\",new long[]{1,1,1,1},0,1,4);\n        long[] big=new long[200000];for(int i=0;i<big.length;i++)big[i]=i/2;check(\"max size\",big,123,456,668);\n        int fixed=count;Random r=new Random(41805);\n        for(int t=0;t<300;t++){long[] a=new long[r.nextInt(100)];for(int i=0;i<a.length;i++)a[i]=r.nextInt(12)==0?Long.MAX_VALUE:r.nextInt(12)==0?Long.MIN_VALUE:r.nextInt(100)-50;Arrays.sort(a);long x=r.nextInt(120)-60,y=r.nextInt(120)-60;long low=t%8==0?Long.MIN_VALUE:Math.min(x,y),high=t%6==0?Long.MAX_VALUE:Math.max(x,y);check(\"random \"+t,a,low,high,oracle(a,low,high));}\n        report(fixed,300);\n    }\n}\n",
+          "cases": 313
+        }
+      }
+    }
+  ]
+}

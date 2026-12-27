@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pathsVersion": "1.4.0",
+  "paths": [
+    {
+      "id": "systems-crash-course-internship",
+      "title": "Systems crash course · Graduate internship",
+      "summary": "Trace object lifetimes and explain a boundary case before coding.",
+      "steps": [
+        {
+          "nodeId": "c-programming-memory",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "cpp-modern-raii",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "linux-os",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "computer-architecture",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "concurrency-sync",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "networking-sockets",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "debugging-build-profiling",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        },
+        {
+          "nodeId": "gpu-parallel",
+          "tier": "core",
+          "audience": [
+            "internship"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-crash-course-fulltime",
+      "title": "Systems crash course · Full-time",
+      "summary": "Define ownership, handle failures and defend the tests for a systems change.",
+      "steps": [
+        {
+          "nodeId": "c-programming-memory",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "cpp-modern-raii",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "linux-os",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "computer-architecture",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "concurrency-sync",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "networking-sockets",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "debugging-build-profiling",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        },
+        {
+          "nodeId": "gpu-parallel",
+          "tier": "core",
+          "audience": [
+            "fulltime"
+          ]
+        }
+      ]
+    }
+  ]
+}

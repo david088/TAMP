@@ -1,0 +1,41 @@
+// G5: design evidence in Progress, Weaknesses, Today. Synthetic fixtures, mocked storage and sender only.
+require('./c17head')('c19a', async ({ p, T, play, txt, waitState, sent, click }) => {
+  const raw = () => p.evaluate(() => __t.canonJSON(JSON.parse(window.__rawget()))), go = async pg => { await p.evaluate(x => __t.setPage(x), pg); await p.waitForFunction(() => { const b = document.querySelector('[data-dsbox]'); return b && b.dataset.dsbox === 'done'; }, null, { timeout: 15000 }); };
+  const begin = (id, mode) => p.evaluate(async ([id, mode]) => { __t.setPage('design'); await __t.dsStart(__t.S.allItems.get(id + '@v1'), mode); return __t.S.dsAtt; }, [id, mode]), shot = async n => process.env.SHOT && p.screenshot({ path: process.env.SHOT + '/' + n + '.png', fullPage: true });
+  const plan = () => p.evaluate(() => JSON.stringify([__t.planModel(), __t.S.weaknesses, __t.S.reviews, __t.S.attempts], (k, v) => v instanceof Map ? [...v] : v));
+  /* scores: null = not demonstrated; ws: [skill, cause, criterion] */
+  const reply = (scores, ws) => p.evaluate(([scores, ws]) => { const base = window.__base || (window.__base = window.__good); window.__good = pr => { const r = JSON.parse(base(pr)), ctx = JSON.parse(pr.split('\n').filter(x => x.startsWith('GRADING-CONTEXT ')).pop().slice(16));
+    r.criteria.forEach((c, i) => { const s = scores[i]; if (s === null) { delete c.anchorJustification; Object.assign(c, { status: 'not_demonstrated', score: null, evidence: [{ kind: 'absence', expected: 'A trace.', promptRef: ctx[i].absenceRefs[0] }] }); } else c.score = s; });
+    if (scores[0] === null) r.strengths = []; r.weaknesses = ws.map(([skill, cause, criterionId]) => ({ skill, cause, criterionId, evidenceIdx: 0, why: 'Reason for ' + skill })); return JSON.stringify(r); }; }, [scores, ws]);
+  const grade = async () => { await waitState('awaiting'); await click('#dsGSend'); return waitState('complete'); };
+  const live = (id, x) => p.evaluate(async ([id, x]) => { for (const j of (await __t.list('grading')).filter(j => j.attemptId === id)) { j.tries.forEach(t => { t.provenance = 'live'; }); await __t.put('grading', j); const r = await __t.get('reviews', j.reviewId); await __t.put('reviews', { ...r, synthetic: false, ...x }); } }, [id, x || {}]);
+  for (const g of ['today', 'queue', 'history']) await go(g); T('1 without design reviews nothing is added', !(await p.$('#dsToday,#dsWeaknesses,#dsProgress,.dsEvErr')));
+  const plan0 = await plan();
+  /* guided fixture shaped like the accepted live review */
+  const OWN = [['sd-estimation', 'estimate-error', 'estimation'], ['sd-data-modeling', 'missing-failure-handling', 'api-data'], ['sd-reliability-failure', 'missing-failure-handling', 'reliability']];
+  await reply([1, 1, 1, 2, null, 1, null, 2, 2], OWN); const g1 = await begin('hld-pilot-compute', 'guided'); await play(7, true); const ok = await grade();
+  await go('queue'); const noW = !(await p.$('#dsWeaknesses')); await go('history'); T('2 a synthetic review is listed as not counting and creates no weakness', ok && noW && /does not count/.test(await txt('#dsProgress')) && /No progression credit: synthetic/.test(await txt('#dsProgress')), [ok, noW, await txt('#dsProgress'), await txt('#dsGrade')]);
+  await live(g1); const r0 = await raw();
+  await go('queue'); const W = await txt('#dsWeaknesses'); await shot('weaknesses'); T('3 Weaknesses: the three guided weaknesses, once each, provisional', await p.$$eval('[data-dsweak]', e => e.length) === 3 && (W.match(/guided evidence only/g) || []).length === 3 && /Reason for sd-estimation/.test(W) && !/qualifying|improving|cleared/.test(W), W);
+  const nodes = await p.$$eval('#dsWeaknesses [data-topic]', e => e.map(x => [x.dataset.topic, x.textContent])); let bad = []; for (const [id, t] of nodes) { await go('queue'); await click('[data-topic="' + id + '"]'); const h2 = await txt('#view h2'); if (h2 !== t) bad.push([id, t, h2]); } T('4 every study link opens its topic (' + nodes.length + ')', nodes.length >= 6 && !bad.length, bad);
+  await go('queue'); await click('#dsWeaknesses [data-dsatt]'); T('5 the source link opens the reviewed session', await waitState('complete') && await p.evaluate(() => __t.S.dsAtt) === g1 && /The simulation desk/.test(await txt('#dsBox h2')));
+  await go('queue'); await click('#dsWeaknesses .dsGoHome'); await p.waitForSelector('#dsItems button'); T('6 the design interviews link opens the list', /The traveling collection/.test(await txt('#dsItems')) && /The simulation desk/.test(await txt('#dsItems')));
+  await go('history'); const P = await txt('#dsProgress'); await shot('progress'); T('7 Progress: guided review shown separately, no verdict label or readiness claim', /Guided sessions/.test(P) && !/Independent sessions/.test(P) && /guided, provisional/.test(P) && /SWE III/.test(P) && /provisional average [\d.]+ of 4/.test(P) && !/HIRE/.test(P) && /not a hiring judgment/.test(P), P);
+  await click('#dsProgress [data-dsatt]'); T('8 Progress link opens the review', await waitState('complete'));
+  await go('today'); await shot('today'); const rec = await p.$$eval('[data-dsrec]', e => e.map(x => x.dataset.dsrec)); T('9 Today: one existing recommendation per weakness, relevant and unique', rec.length === 3 && new Set(rec).size === 3 && await p.evaluate(rec => rec.every(id => __t.S.tree.nodes.find(n => n.id === id).skills.some(s => ['sd-estimation', 'sd-data-modeling', 'sd-reliability-failure'].includes(s))), rec), rec);
+  bad = []; for (const id of rec) { await go('today'); const t = await txt('[data-dsrec="' + id + '"] button'); await click('[data-dsrec="' + id + '"] button'); if (await txt('#view h2') !== t) bad.push(id); } T('10 Today links open their topics', !bad.length, bad);
+  for (const g of ['today', 'queue', 'history', 'today', 'queue']) await go(g); await p.evaluate(() => __t.loadAll()); await go('queue');
+  T('11 viewing and refreshing writes nothing and duplicates nothing', await raw() === r0 && await p.$$eval('[data-dsweak]', e => e.length) === 3 && await p.$$eval('#dsWeaknesses', e => e.length) === 1);
+  T('12 the coding plan, weaknesses, reviews and attempts are unchanged', await plan() === plan0);
+  /* a better guided session must not improve anything */
+  await reply([3, 3, 3, 3, 3, 3, 3, 3, 3], []); const g2 = await begin('hld-pilot-compute', 'guided'); await play(7, true); await grade(); await live(g2, { capsTriggered: [], verdict: 'HIRE' }); await go('queue'); const W2 = await txt('#dsWeaknesses');
+  T('13 a strong guided session gives no improvement, due date or clearance', await p.$$eval('[data-dsweak]', e => e.length) === 3 && !/qualifying|improving|review due/.test(W2), W2);
+  /* one qualifying independent session: engine rules unchanged, shown apart from guided */
+  await reply([3, 3, 3, 3, 3, 3, 3, 3, 3], []); const i1 = await begin('hld-pilot-custody', 'mock'); await play(7, true); await grade(); await live(i1, { capsTriggered: [], verdict: 'HIRE' }); await go('queue'); const W3 = await txt('#dsWeaknesses');
+  T('14 one independent session counts 1 of 2, never cleared', (W3.match(/1 of 2 qualifying independent sessions/g) || []).length === 3 && !/provisionally improving/.test(W3), W3);
+  await go('history'); T('15 Progress keeps independent and guided apart, one row per session', await p.$$eval('[data-dsrow]', e => e.length) === 3 && /Independent sessions[\s\S]*The traveling collection[\s\S]*Guided sessions[\s\S]*The simulation desk/.test(await txt('#dsProgress')), await txt('#dsProgress'));
+  /* page reload */
+  await p.evaluate(() => { window.name = window.__rawget(); }); await p.reload(); await p.waitForFunction(() => window.__t && window.__rawset); await p.evaluate(async () => { window.__rawset(window.name); await __t.loadAll(); }); await p.waitForFunction(() => __t.S.ready);
+  const n = []; for (const [g, q] of [['today', '[data-dsrec]'], ['queue', '[data-dsweak]'], ['history', '[data-dsrow]']]) { await go(g); n.push(await p.$$eval(q, e => e.length)); } T('16 after a browser reload: same counts', n.join() === '3,3,3', n);
+  await p.evaluate(() => { window.__cache = true; }); await go('queue'); T('17 an unreliable read is reported, not shown as empty', /could not be read/.test(await txt('.dsEvErr') || '')); await p.evaluate(() => { window.__cache = false; });
+});

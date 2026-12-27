@@ -1,0 +1,41 @@
+{
+  "blocks": [
+    [
+      5000,
+      6000
+    ],
+    [
+      20000,
+      30000
+    ],
+    [
+      15800,
+      24000
+    ],
+    [
+      26000,
+      36000
+    ],
+    [
+      3000,
+      4000
+    ],
+    [
+      1500,
+      2000
+    ],
+    [
+      6000,
+      9000
+    ]
+  ],
+  "packet": [
+    80000,
+    120000
+  ],
+  "response": [
+    40000,
+    60000
+  ],
+  "test": "For each pair generate exact simultaneous maxima, separate one-over code point and one-over byte controls, plus mixed ASCII, CJK and astral payloads. These are size probes, not dispatchable requests."
+}

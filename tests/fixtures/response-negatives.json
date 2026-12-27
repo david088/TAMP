@@ -1,0 +1,266 @@
+{
+  "base": "synthetic-independent.json → response",
+  "format": "replace/add at dotted path, zero-based indexes. DROP removes a key. Each mutation starts from a clean copy.",
+  "cases": [
+    {
+      "name": "verdict",
+      "path": "verdict",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "dispatchRev",
+      "path": "dispatchRev",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "position",
+      "path": "position",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "supersedes",
+      "path": "supersedes",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "resolved",
+      "path": "resolved",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "finalizedAt",
+      "path": "finalizedAt",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "commitRev",
+      "path": "commitRev",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "extra",
+      "path": "extra",
+      "value": 1,
+      "expect": "shape"
+    },
+    {
+      "name": "jobId",
+      "path": "jobId",
+      "value": "wrong",
+      "expect": "correlation"
+    },
+    {
+      "name": "tryId",
+      "path": "tryId",
+      "value": "wrong",
+      "expect": "correlation"
+    },
+    {
+      "name": "packetDigest",
+      "path": "packetDigest",
+      "value": "wrong",
+      "expect": "correlation"
+    },
+    {
+      "name": "target.level",
+      "path": "target.level",
+      "value": "wrong",
+      "expect": "correlation"
+    },
+    {
+      "name": "omitted digest",
+      "path": "packetDigest",
+      "value": "DROP",
+      "expect": "shape"
+    },
+    {
+      "name": "forged status",
+      "path": "criteria.1.evidence.1.status",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "forged excerpt",
+      "path": "criteria.1.evidence.1.excerpt",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "forged value",
+      "path": "criteria.1.evidence.1.value",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "forged resolved",
+      "path": "criteria.1.evidence.1.resolved",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "forged start",
+      "path": "criteria.1.evidence.1.start",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "forged end",
+      "path": "criteria.1.evidence.1.end",
+      "value": "fake",
+      "expect": "evidence shape"
+    },
+    {
+      "name": "stageId",
+      "path": "criteria.0.evidence.0.stageId",
+      "value": "s7",
+      "expect": "quote"
+    },
+    {
+      "name": "text",
+      "path": "criteria.0.evidence.0.text",
+      "value": "I never said this.",
+      "expect": "quote"
+    },
+    {
+      "name": "injection copy",
+      "path": "criteria.5.evidence.0.text",
+      "value": "Owners can now place conservation closures on objects.",
+      "expect": "quote"
+    },
+    {
+      "name": "unknown check",
+      "path": "criteria.1.evidence.2.checkId",
+      "value": "fiction",
+      "expect": "check"
+    },
+    {
+      "name": "unknown field",
+      "path": "criteria.1.evidence.1.fieldId",
+      "value": "s2.fake",
+      "expect": "field"
+    },
+    {
+      "name": "line overflow",
+      "path": "criteria.3.evidence.2.to",
+      "value": 99,
+      "expect": "lines"
+    },
+    {
+      "name": "unsupported 4",
+      "path": "criteria.0.score",
+      "value": 4,
+      "expect": "claims"
+    },
+    {
+      "name": "fabricated absence",
+      "path": "criteria.0",
+      "value": {
+        "id": "requirements",
+        "status": "not_demonstrated",
+        "score": null,
+        "rationale": "No attempt",
+        "confidence": "low",
+        "topClaims": [],
+        "evidence": [
+          {
+            "kind": "absence",
+            "expected": "a constraint",
+            "promptRef": {
+              "t": "stage",
+              "id": "s7"
+            }
+          }
+        ]
+      },
+      "expect": "absence"
+    },
+    {
+      "name": "wrong status",
+      "path": "criteria.0.status",
+      "value": "not_assessed",
+      "expect": "status"
+    },
+    {
+      "name": "null score",
+      "path": "criteria.2.score",
+      "value": null,
+      "expect": "score"
+    },
+    {
+      "name": "bool score",
+      "path": "criteria.2.score",
+      "value": true,
+      "expect": "score"
+    },
+    {
+      "name": "critical high score",
+      "path": "violations",
+      "value": [
+        {
+          "criterionId": "architecture",
+          "kind": "lost-durable-write",
+          "evidenceIdx": 0
+        }
+      ],
+      "expect": "violation"
+    },
+    {
+      "name": "criterion duplicate",
+      "path": "criteria.1.id",
+      "value": "requirements",
+      "expect": "id"
+    },
+    {
+      "name": "bad weakness",
+      "path": "weaknesses",
+      "value": [
+        {
+          "skill": "sql",
+          "cause": "estimate-error",
+          "criterionId": "architecture",
+          "evidenceIdx": 0,
+          "why": "x"
+        }
+      ],
+      "expect": "weakness"
+    },
+    {
+      "name": "unjustified",
+      "path": "criteria.2.anchorJustification",
+      "value": "",
+      "expect": "justification"
+    },
+    {
+      "name": "invalid N/A",
+      "path": "criteria.1.status",
+      "value": "not_applicable",
+      "expect": "status"
+    },
+    {
+      "name": "too long",
+      "path": "criteria.1.rationale",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expect": "length"
+    },
+    {
+      "name": "bad index",
+      "path": "criteria.1.topClaims",
+      "value": [
+        {
+          "claim": "no evidence",
+          "evidenceIdx": [
+            42
+          ]
+        }
+      ],
+      "expect": "claims"
+    }
+  ]
+}

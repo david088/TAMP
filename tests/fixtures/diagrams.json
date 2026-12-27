@@ -1,0 +1,328 @@
+{
+  "columns": [
+    "components",
+    "edges",
+    "malformed",
+    "duplicate",
+    "dangling",
+    "isolated"
+  ],
+  "cases": [
+    {
+      "input": "",
+      "expect": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "# annotation",
+      "expect": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "  \n  # hidden\n",
+      "expect": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> B",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\r\n[B] store\r\nA -> B",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> B : lookup",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA <-> B",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[ B ] store\nA -> B",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "B -> A\n[A] client\n[B] store",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store - durable\nA -> B",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "broken",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[X] db",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[X]",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "A=>B",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\u0001",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] service",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[X]  storee",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] other",
+      "expect": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client",
+      "expect": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store",
+      "expect": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "input": "[A] client\nA -> A",
+      "expect": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> B\n[A] service",
+      "expect": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> B\n[a] service",
+      "expect": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "A -> C",
+      "expect": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> b",
+      "expect": [
+        2,
+        1,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "input": "[A] client\n[B] store\nA -> B\nX -> B",
+      "expect": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "input": "[A0] cache\n[A1] cache\n[A2] cache\n[A3] cache\n[A4] cache\n[A5] cache\n[A6] cache\n[A7] cache\n[A8] cache\n[A9] cache\n[A10] cache\n[A11] cache\n[A12] cache\n[A13] cache\n[A14] cache\n[A15] cache\n[A16] cache\n[A17] cache\n[A18] cache\n[A19] cache\n[A20] cache\n[A21] cache\n[A22] cache\n[A23] cache\n[A24] cache\n[A25] cache\n[A26] cache\n[A27] cache\n[A28] cache\n[A29] cache\n[A30] cache\n[A31] cache\n[A32] cache\n[A33] cache\n[A34] cache\n[A35] cache\n[A36] cache\n[A37] cache\n[A38] cache\n[A39] cache\n[A40] cache\n[A41] cache\n[A42] cache\n[A43] cache\n[A44] cache\n[A45] cache\n[A46] cache\n[A47] cache\n[A48] cache\n[A49] cache\n[A50] cache\n[A51] cache\n[A52] cache\n[A53] cache\n[A54] cache\n[A55] cache\n[A56] cache\n[A57] cache\n[A58] cache\n[A59] cache",
+      "expect": [
+        60,
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    },
+    {
+      "input": "#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n",
+      "expect": "size-limits"
+    },
+    {
+      "input": "##################################################################",
+      "expect": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "###################################################################",
+      "expect": "size-limits"
+    }
+  ]
+}

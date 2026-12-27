@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "vocabVersion": "1.0.0",
+  "skills": [
+    "hash-map",
+    "two-pointers",
+    "sliding-window",
+    "binary-search",
+    "graphs",
+    "dynamic-programming",
+    "java-concurrency",
+    "system-design-caching",
+    "sql-joins",
+    "communication",
+    "arrays",
+    "integer-arithmetic"
+  ],
+  "causes": [
+    "missed-edge-case",
+    "wrong-complexity",
+    "incorrect-algorithm",
+    "unclear-communication",
+    "no-testing",
+    "unverified-ai-output",
+    "time-overrun",
+    "missing-tradeoff",
+    "vague-ownership",
+    "no-metrics",
+    "integer-overflow",
+    "unjustified-correctness",
+    "input-mutated",
+    "duplicate-handling",
+    "boundary-search-error"
+  ]
+}

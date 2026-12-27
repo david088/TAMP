@@ -1,0 +1,255 @@
+{
+  "addedSkills": [
+    "sd-requirements",
+    "sd-estimation",
+    "sd-data-modeling",
+    "sd-storage-partitioning-replication",
+    "sd-messaging-async",
+    "sd-reliability-failure",
+    "sd-scaling-bottlenecks",
+    "lld-object-design"
+  ],
+  "addedCauses": [
+    "unclear-requirements",
+    "estimate-error",
+    "weak-data-model",
+    "missing-failure-handling",
+    "scaling-bottleneck-missed",
+    "inconsistent-design"
+  ],
+  "changedNodes": {
+    "sd-framework": {
+      "before": [
+        "system-design",
+        "communication"
+      ],
+      "after": [
+        "system-design",
+        "communication",
+        "sd-requirements"
+      ]
+    },
+    "sd-estimation": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-estimation"
+      ]
+    },
+    "sd-request-path": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ]
+    },
+    "sd-rate-limiting": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ]
+    },
+    "sd-load-balancing": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ]
+    },
+    "sd-data-store-selection": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-data-modeling"
+      ]
+    },
+    "sd-storage-indexing": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-data-modeling"
+      ]
+    },
+    "sd-partitioning": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ]
+    },
+    "sd-replication": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ]
+    },
+    "sd-messaging-models": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-messaging-async"
+      ]
+    },
+    "sd-delivery-ordering": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-messaging-async"
+      ]
+    },
+    "sd-outbox-events": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-messaging-async"
+      ]
+    },
+    "sd-retries-backpressure": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ]
+    },
+    "sd-consistency-models": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ]
+    },
+    "sd-quorums-consensus": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ]
+    },
+    "sd-clocks-failures": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-reliability-failure"
+      ]
+    },
+    "sd-reliability-patterns": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-reliability-failure"
+      ]
+    },
+    "sd-multiregion-dr": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "sd-reliability-failure"
+      ]
+    },
+    "lld-composition-inheritance": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-solid-cohesion-coupling": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-class-interface-design": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-design-patterns": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-contracts-invariants-errors": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-injection-testability-refactoring": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    },
+    "lld-concurrency-design": {
+      "before": [
+        "system-design"
+      ],
+      "after": [
+        "system-design",
+        "lld-object-design"
+      ]
+    }
+  },
+  "treeVersion": [
+    "1.31.0",
+    "1.32.0"
+  ],
+  "navigationChanges": [],
+  "requiresContract": "1.4.0"
+}

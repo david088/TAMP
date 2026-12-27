@@ -1,0 +1,1201 @@
+{
+  "requiresContract": "1.4.0",
+  "schemaVersion": 1,
+  "packId": "design-hld-pilot",
+  "packVersion": "1.0.0",
+  "title": "Design practice • pilot",
+  "createdAt": "2026-12-25T12:00:00Z",
+  "author": {
+    "kind": "ai",
+    "id": "chatgpt-qa"
+  },
+  "visibility": "private",
+  "items": [
+    {
+      "requiresContract": "1.4.0",
+      "schemaVersion": 1,
+      "id": "hld-pilot-custody",
+      "itemVersion": 1,
+      "type": "design",
+      "profile": "staged-design",
+      "title": "The traveling collection",
+      "skills": [
+        "sd-requirements",
+        "sd-estimation",
+        "sd-data-modeling",
+        "sd-scaling-bottlenecks",
+        "sd-reliability-failure",
+        "sd-storage-partitioning-replication"
+      ],
+      "weaknessSkills": [
+        "sd-requirements",
+        "sd-estimation",
+        "sd-data-modeling",
+        "sd-scaling-bottlenecks",
+        "sd-reliability-failure",
+        "sd-storage-partitioning-replication"
+      ],
+      "difficulty": "hard",
+      "modes": [
+        "timed",
+        "mock"
+      ],
+      "targetLevels": [
+        "swe2",
+        "swe3",
+        "senior"
+      ],
+      "prompt": "A museum cooperative wants a service for lending individual objects to member institutions. Curators browse dates and request a loan. Design the software that makes a confirmed booking trustworthy. Physical transport is outside the service. State unresolved assumptions explicitly.",
+      "rubricId": "design-system",
+      "followUps": [],
+      "maxAsk": 8,
+      "stages": [
+        {
+          "id": "s1",
+          "ordinal": 1,
+          "title": "Scope",
+          "prompt": "Ask up to eight questions. Describe who makes which promise to whom, how to judge success and which uncertainty could reverse your approach. State your own assumptions for anything left open.",
+          "required": true,
+          "minChars": 90,
+          "maxChars": 2100,
+          "fields": []
+        },
+        {
+          "id": "s2",
+          "ordinal": 2,
+          "title": "Capacity",
+          "prompt": "There are 864,000 new loan requests in a 24-hour day. Peak arrival rate is eight times the daily average. Each request adds one 500-byte audit entry irrespective of outcome. Derive average requests per second, peak requests per second and audit bytes per day. Show units, an excluded cost and one decision the numbers influence.",
+          "required": true,
+          "minChars": 60,
+          "maxChars": 1900,
+          "fields": [
+            {
+              "id": "s2.avg",
+              "label": "Average loan requests per second",
+              "kind": "number",
+              "unit": "requests/s",
+              "basis": "avg",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            },
+            {
+              "id": "s2.peak",
+              "label": "Peak loan requests per second",
+              "kind": "number",
+              "unit": "requests/s",
+              "basis": "peak",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            },
+            {
+              "id": "s2.load",
+              "label": "New audit bytes per day",
+              "kind": "number",
+              "unit": "B/day",
+              "basis": "avg",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "ordinal": 3,
+          "title": "Interface and records",
+          "prompt": "Specify an operation for requesting a loan and one for resolving its outcome. Give example inputs, responses and errors. Sketch records, identities, access paths, authorization rules and behavior for two callers who disagree about availability.",
+          "required": true,
+          "minChars": 150,
+          "maxChars": 3400,
+          "fields": []
+        },
+        {
+          "id": "s4",
+          "ordinal": 4,
+          "title": "End to end",
+          "prompt": "Walk a confirmation and a later calendar read through the system. Mark the point at which you can make a promise. Put a diagram first, then a blank line and your explanation. Use [Name] service or client, store, cache, queue, external, other as the kind. Write A -> B : label. Limit the diagram to 60 lines of 66 columns. Compare a different design under the same constraints and give a condition that would change your choice.",
+          "required": true,
+          "minChars": 180,
+          "maxChars": 4800,
+          "fields": []
+        },
+        {
+          "id": "s5",
+          "ordinal": 5,
+          "title": "Deep dive",
+          "prompt": "Select one investigation. Work a concrete timeline with identifiers and outcomes. Explain what a competing design would do differently and the cost of your decision.",
+          "required": true,
+          "minChars": 110,
+          "maxChars": 3000,
+          "fields": [],
+          "diveOptions": [
+            {
+              "id": "d1",
+              "label": "Boundary dispute",
+              "prompt": "An exhibition ends at noon. Requests arrive for 11:59 and noon starts while a cancellation is in flight. Which histories should be legal?"
+            },
+            {
+              "id": "d2",
+              "label": "Delegation",
+              "prompt": "Two registrars at different institutions submit identical local request numbers. One loses its agreement during the exchange. Explain visibility and decision timing."
+            },
+            {
+              "id": "d3",
+              "label": "Regional review",
+              "prompt": "A remote curator sees an empty calendar after another curator has booked. Explain what each screen may show and how to investigate a complaint."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "ordinal": 6,
+          "title": "Change and load",
+          "prompt": "Take the changes in order. Revise your previous answer explicitly. Enter the new peak request rate. Show which load stays local, where contention moves and what you would measure before committing to the revision.",
+          "required": true,
+          "minChars": 150,
+          "maxChars": 3900,
+          "fields": [
+            {
+              "id": "s6.surge",
+              "label": "Revised peak loan requests per second",
+              "kind": "number",
+              "unit": "requests/s",
+              "basis": "peak",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "ordinal": 7,
+          "title": "Incident and defense",
+          "prompt": "Use the incident below. Trace what each party knows, what may be retried, how you recover and what you would refuse. State a signal, containment action, authorization check and remaining risk. Defend one choice against a credible objection.",
+          "required": true,
+          "minChars": 160,
+          "maxChars": 3900,
+          "fields": []
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "q01",
+          "question": "What date precision do curators need?",
+          "answer": "Use UTC instants. A loan ends just before its end instant. A pickup at the exact previous end is legal.",
+          "role": "neutral"
+        },
+        {
+          "id": "q02",
+          "question": "Who is allowed to do what?",
+          "answer": "A registrar may confirm or cancel only for their institution, through a valid agreement with the owning museum. Other borrowers must not see identities or notes.",
+          "role": "essential"
+        },
+        {
+          "id": "q03",
+          "question": "What visual style does the calendar use?",
+          "answer": "The existing web client owns presentation. This has no effect on the service contract.",
+          "role": "distractor"
+        },
+        {
+          "id": "q04",
+          "question": "What does confirmation promise?",
+          "answer": "No two confirmed loans for one physical object overlap, even across institutions. Requests are for one object. The first successful confirmation is binding until valid cancellation.",
+          "role": "essential"
+        },
+        {
+          "id": "q05",
+          "question": "How many objects and where are users?",
+          "answer": "Two million uniquely catalogued objects, 300 institutions, clients in three regions. All objects have stable global IDs.",
+          "role": "neutral"
+        },
+        {
+          "id": "q06",
+          "question": "How fresh must the reads be?",
+          "answer": "Availability may lag by 30 seconds if labeled. A successful confirmation must be visible in the acting registrar's next status check.",
+          "role": "essential"
+        },
+        {
+          "id": "q07",
+          "question": "What about transport buffers?",
+          "answer": "Supplied intervals already include insurance and transport. Reject empty or inverted intervals.",
+          "role": "neutral"
+        },
+        {
+          "id": "q08",
+          "question": "What if a response goes missing?",
+          "answer": "Registrars repeat requests for up to 24 hours. They expect the original outcome for the same intent, including a rejection.",
+          "role": "essential"
+        },
+        {
+          "id": "q09",
+          "question": "Must the system render exhibition posters?",
+          "answer": "No. The calendar client already links to the catalog.",
+          "role": "distractor"
+        },
+        {
+          "id": "q10",
+          "question": "Which response objectives matter?",
+          "answer": "At normal load aim for p95 browse under 300 ms and a definite decision inside 2 s for 99% of writes. During uncertainty expose pending or unavailable.",
+          "role": "neutral"
+        },
+        {
+          "id": "q11",
+          "question": "Which failures must a commitment survive?",
+          "answer": "A confirmed loan must survive loss of one availability zone. Under partition, correctness outranks accepting new loans.",
+          "role": "essential"
+        },
+        {
+          "id": "q12",
+          "question": "Can borrowers cancel or transfer?",
+          "answer": "Cancellation by the authorized registrar frees the interval. An earlier confirmation receipt remains historical. Transfers are out of scope.",
+          "role": "neutral"
+        }
+      ],
+      "opportunities": [
+        {
+          "criterionId": "requirements",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s1"
+            }
+          ],
+          "stageIds": [
+            "s1",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "estimation",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s2"
+            }
+          ],
+          "stageIds": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "api-data",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s3"
+            }
+          ],
+          "stageIds": [
+            "s3",
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "architecture",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s4"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "tradeoffs",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s4"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "scale",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s6"
+            },
+            {
+              "t": "injection",
+              "id": "surge"
+            }
+          ],
+          "stageIds": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "reliability",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s7"
+            },
+            {
+              "t": "injection",
+              "id": "fault"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "ops-security",
+          "required": false,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s3"
+            }
+          ],
+          "stageIds": [
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "communication",
+          "required": false,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s6"
+            },
+            {
+              "t": "injection",
+              "id": "change"
+            }
+          ],
+          "stageIds": [
+            "s6",
+            "s7"
+          ]
+        }
+      ],
+      "injections": [
+        {
+          "id": "change",
+          "stageId": "s6",
+          "order": 1,
+          "kind": "requirement-change",
+          "text": "Owners can now place conservation closures on objects. A closure must never silently invalidate an existing commitment. A contested closure goes to a registrar for review."
+        },
+        {
+          "id": "surge",
+          "stageId": "s6",
+          "order": 2,
+          "kind": "scale",
+          "text": "New request traffic rises tenfold with the same daily shape. Forty percent of peak traffic targets a single famous object. Explain how your earlier choice holds up."
+        },
+        {
+          "id": "fault",
+          "stageId": "s7",
+          "order": 1,
+          "kind": "failure",
+          "text": "A zone goes dark after a registrar sends a request but before they see a response. Another institution and the conservation team both act on those dates. The first registrar reconnects through a different region."
+        }
+      ],
+      "private": {
+        "designChecks": {
+          "relations": [
+            {
+              "id": "avg",
+              "out": "s2.avg",
+              "expr": "864000 / 86400",
+              "requires": [],
+              "basis": "avg",
+              "unit": "requests/s",
+              "tolerance": 0.25,
+              "refMin": 10,
+              "refMax": 10
+            },
+            {
+              "id": "peak",
+              "out": "s2.peak",
+              "expr": "864000 * 8 / 86400",
+              "requires": [],
+              "basis": "peak",
+              "unit": "requests/s",
+              "tolerance": 0.25,
+              "refMin": 80,
+              "refMax": 80
+            },
+            {
+              "id": "load",
+              "out": "s2.load",
+              "expr": "s2.avg * 86400 * 500",
+              "requires": [
+                "s2.avg"
+              ],
+              "basis": "avg",
+              "unit": "B/day",
+              "tolerance": 0.25,
+              "refMin": 432000000,
+              "refMax": 432000000
+            },
+            {
+              "id": "surge",
+              "out": "s6.surge",
+              "expr": "s2.peak * 10",
+              "requires": [
+                "s2.peak"
+              ],
+              "basis": "peak",
+              "unit": "requests/s",
+              "tolerance": 0.25,
+              "refMin": 800,
+              "refMax": 800
+            }
+          ]
+        },
+        "solutionFamilies": [
+          "Transactional schedule. Guard the global object, decide conflicts including closures, persist outcome and audit together. A range exclusion on object plus overlap can reject intersecting active intervals. Use a savepoint or explicit guarded check to retain a rejection receipt. Simple at 80/s if measured. A celebrity object serializes contested work.",
+          "Durable sequencer per object. Commit intent in a replicated ordered journal, apply deterministically, acknowledge after decision is recoverable. Replay produces the same receipts. Fence former owners at durable append. Strong locality and replay at the cost of leader handoff and per-key queue delay.",
+          "Versioned schedule per object. Read coherent state, build new interval set with receipt, conditionally replace against its generation with zone-durable semantics. Treat failed comparisons as re-evaluation, never as success. Cheap for short quiet calendars. Large histories and correlated retries favor another design."
+        ],
+        "pitfalls": [
+          "Per-borrower uniqueness misses cross-institution overlap.",
+          "A stale calendar is not authority. A safety check followed by an unguarded insert races.",
+          "Deleting a cancellation receipt can resurrect a booking. A timeout does not establish rejection."
+        ],
+        "levelNotes": {
+          "swe2": "Show legal boundary cases and the authoritative decision.",
+          "swe3": "Trace competing confirmations, a retry and the read after a zone loss.",
+          "senior": "Defend conflict serialization under concentrated load. Specify degradation, reconciliation and reversal metrics."
+        },
+        "strongAnswerOutline": [
+          "Separate advisory dates from durable commitments. Decide whether a pending closure itself blocks later requests and disclose that policy.",
+          "Specify object, UTC interval, actor, agreement and request identity. Match intent fingerprints and reject key reuse with different data. Return a conflict without naming the other borrower.",
+          "Trace authorization and interval intersection at a common decision point. Commit decision, replay receipt and audit across the required failure domain before success.",
+          "Compare guarded transactions, an ordered log and versioned mutation on hot keys. Bound admission and give a status route during uncertainty.",
+          "Handle closures against the same authority. At 800/s one object receives 320/s. A serial decision taking 5 ms has ideal capacity 200/s, so bound queues, reduce critical work or reject excess before promising.",
+          "On zone loss reestablish an authoritative view, recover by scoped request, verify agreement again, repair stale views and alarm on conflicting live intervals."
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-25",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "rubric-fit"
+        ],
+        "method": "Original scenario, offline arithmetic and invariant models, AI editorial review. No live evaluation.",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "review",
+            "reviewer": "chatgpt-qa",
+            "summary": "The traveling collection checked against nine opportunities, three possible designs and escalation paths.",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://www.postgresql.org/docs/18/rangetypes.html",
+            "section": "Constraints on ranges",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+            "section": "Serializable isolation",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "section": "13.1.1 If-Match",
+            "checkedAt": "2026-12-25"
+          }
+        ]
+      },
+      "timeLimitSec": 3600
+    },
+    {
+      "requiresContract": "1.4.0",
+      "schemaVersion": 1,
+      "id": "hld-pilot-compute",
+      "itemVersion": 1,
+      "type": "design",
+      "profile": "staged-design",
+      "title": "The simulation desk",
+      "skills": [
+        "sd-requirements",
+        "sd-estimation",
+        "sd-data-modeling",
+        "sd-scaling-bottlenecks",
+        "sd-reliability-failure",
+        "sd-messaging-async"
+      ],
+      "weaknessSkills": [
+        "sd-requirements",
+        "sd-estimation",
+        "sd-data-modeling",
+        "sd-scaling-bottlenecks",
+        "sd-reliability-failure",
+        "sd-messaging-async"
+      ],
+      "difficulty": "hard",
+      "modes": [
+        "guided"
+      ],
+      "targetLevels": [
+        "swe2",
+        "swe3",
+        "senior"
+      ],
+      "prompt": "A research institute runs CPU simulations for independent labs. Design a service that accepts a run, sends work to available machines and lets the lab retrieve a result later. Your task is to defend what a scientist may safely conclude from each status. Ask questions before choosing infrastructure.",
+      "rubricId": "design-system",
+      "followUps": [],
+      "maxAsk": 8,
+      "stages": [
+        {
+          "id": "s1",
+          "ordinal": 1,
+          "title": "Scope",
+          "prompt": "Ask up to eight questions. Separate a scientist’s request from a machine’s work and an observable outcome. State a safety promise, a progress goal and an assumption you would test.",
+          "required": true,
+          "minChars": 90,
+          "maxChars": 2100,
+          "fields": []
+        },
+        {
+          "id": "s2",
+          "ordinal": 2,
+          "title": "Capacity",
+          "prompt": "The desk accepts 172,800 jobs per 24-hour day. The peak is five times the mean. At peak each job occupies one slot for 12 seconds on average. Ignore retries for the three baseline fields. Derive steady busy slots at sustained peak. Explain why this is insufficient for a waiting-time target and recommend a measurement.",
+          "required": true,
+          "minChars": 60,
+          "maxChars": 1900,
+          "fields": [
+            {
+              "id": "s2.avg",
+              "label": "Average submissions per second",
+              "kind": "number",
+              "unit": "jobs/s",
+              "basis": "avg",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            },
+            {
+              "id": "s2.peak",
+              "label": "Peak submissions per second",
+              "kind": "number",
+              "unit": "jobs/s",
+              "basis": "peak",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            },
+            {
+              "id": "s2.load",
+              "label": "Ideal busy slots",
+              "kind": "number",
+              "unit": "slots",
+              "basis": "peak",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "ordinal": 3,
+          "title": "Interface and records",
+          "prompt": "Specify submission and retrieval operations, error behavior and the smallest useful record set. Show how a lab deliberately reruns the same input and how a scientist who lost a response can proceed safely.",
+          "required": true,
+          "minChars": 150,
+          "maxChars": 3400,
+          "fields": []
+        },
+        {
+          "id": "s4",
+          "ordinal": 4,
+          "title": "End to end",
+          "prompt": "Trace acceptance through publication, including the worker boundary. Start with a diagram, then a blank line. Use [Name] service or client, store, cache, queue, external, other as the kind. Write A -> B : label. Stay within 60 lines of 66 columns. State who decides what is visible and why another design might work better. Show how to test the promise without assuming tasks finish in submission order.",
+          "required": true,
+          "minChars": 180,
+          "maxChars": 4800,
+          "fields": []
+        },
+        {
+          "id": "s5",
+          "ordinal": 5,
+          "title": "Deep dive",
+          "prompt": "Pick one investigation. Give concrete state before and after the event, a failure test, and a cost or drawback of your choice.",
+          "required": true,
+          "minChars": 110,
+          "maxChars": 3000,
+          "fields": [],
+          "diveOptions": [
+            {
+              "id": "d1",
+              "label": "Reproducibility",
+              "prompt": "A lab repeats identical inputs and obtains two different outputs. Contrast deliberate reruns with retries and show the audit trail."
+            },
+            {
+              "id": "d2",
+              "label": "Stragglers",
+              "prompt": "One percent of jobs run for ten minutes instead of seconds. Explain how you avoid mistaking slow work for lost work and where capacity goes."
+            },
+            {
+              "id": "d3",
+              "label": "Retirement",
+              "prompt": "Old results must expire. A scientist starts a download just before expiry. Specify visibility at the boundary and safe deletion."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "ordinal": 6,
+          "title": "Change and load",
+          "prompt": "Apply each change to your earlier answer. Enter the new peak rate, estimate the revised slot demand and defend the overload behavior. Name a previous assumption that no longer holds.",
+          "required": true,
+          "minChars": 150,
+          "maxChars": 3900,
+          "fields": [
+            {
+              "id": "s6.surge",
+              "label": "Revised peak submissions per second",
+              "kind": "number",
+              "unit": "jobs/s",
+              "basis": "peak",
+              "required": true,
+              "minLen": 1,
+              "maxLen": 23
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "ordinal": 7,
+          "title": "Incident and defense",
+          "prompt": "Resolve the incident step by step. Explain which result a scientist may see, what cleanup is safe, what you would page on and how labs remain isolated. Give one condition under which you would replace your original design.",
+          "required": true,
+          "minChars": 160,
+          "maxChars": 3900,
+          "fields": []
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "q01",
+          "question": "Can the same work execute more than once?",
+          "answer": "Yes. Execution costs compute but has no external effects. Scientists must see at most one official result per run. Two attempts may produce different bytes.",
+          "role": "essential"
+        },
+        {
+          "id": "q02",
+          "question": "How long do files live?",
+          "answer": "Keep official results for 30 days. A result averages 2 MB decimal. Inputs already exist and are immutable.",
+          "role": "neutral"
+        },
+        {
+          "id": "q03",
+          "question": "Who can see results?",
+          "answer": "Only current members of the submitting lab. Machines may read only their assigned input and write candidate output. Workers cannot grant read access.",
+          "role": "essential"
+        },
+        {
+          "id": "q04",
+          "question": "What language is the web interface written in?",
+          "answer": "An existing client owns the interface.",
+          "role": "distractor"
+        },
+        {
+          "id": "q05",
+          "question": "What does an accepted run mean?",
+          "answer": "An accepted submission must survive a machine crash and eventually reach a visible terminal outcome under recovery. Retry the same submission for 24 hours without creating another run.",
+          "role": "essential"
+        },
+        {
+          "id": "q06",
+          "question": "Which regions and labs are involved?",
+          "answer": "One region across three zones, 40 labs, no cross-lab sharing. Neither priorities nor fair scheduling are mandatory initially.",
+          "role": "neutral"
+        },
+        {
+          "id": "q07",
+          "question": "What makes a result usable?",
+          "answer": "It must match the immutable input and executable versions and pass an integrity check. A missing file must never be reported as ready.",
+          "role": "neutral"
+        },
+        {
+          "id": "q08",
+          "question": "What delays are acceptable?",
+          "answer": "Acknowledge valid requests within 1 second p95 under normal load. Aim to start 95% within two minutes. Completion times vary.",
+          "role": "essential"
+        },
+        {
+          "id": "q09",
+          "question": "Do scientists need a publication citation generator?",
+          "answer": "No. They export citations in a separate tool.",
+          "role": "distractor"
+        },
+        {
+          "id": "q10",
+          "question": "How should broken inputs be treated?",
+          "answer": "Reject known invalid requests before acceptance. After acceptance expose a stable failure reason if validation or bounded retries fail.",
+          "role": "neutral"
+        },
+        {
+          "id": "q11",
+          "question": "Can a worker stop communicating but still finish?",
+          "answer": "Yes. A stalled machine can resume much later. Scientists may submit a second deliberate run of the same input.",
+          "role": "essential"
+        }
+      ],
+      "opportunities": [
+        {
+          "criterionId": "requirements",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s1"
+            }
+          ],
+          "stageIds": [
+            "s1",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "estimation",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s2"
+            }
+          ],
+          "stageIds": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "api-data",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s3"
+            }
+          ],
+          "stageIds": [
+            "s3",
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "architecture",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s4"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "tradeoffs",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s4"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "scale",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s6"
+            },
+            {
+              "t": "injection",
+              "id": "surge"
+            }
+          ],
+          "stageIds": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "criterionId": "reliability",
+          "required": true,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s7"
+            },
+            {
+              "t": "injection",
+              "id": "fault"
+            }
+          ],
+          "stageIds": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "ops-security",
+          "required": false,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s3"
+            }
+          ],
+          "stageIds": [
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "criterionId": "communication",
+          "required": false,
+          "allOf": [
+            {
+              "t": "stage",
+              "id": "s6"
+            },
+            {
+              "t": "injection",
+              "id": "change"
+            }
+          ],
+          "stageIds": [
+            "s6",
+            "s7"
+          ]
+        }
+      ],
+      "injections": [
+        {
+          "id": "change",
+          "stageId": "s6",
+          "order": 1,
+          "kind": "requirement-change",
+          "text": "Scientists may cancel. A confirmed cancellation must prevent publication. Once publication has won, cancellation must say it is too late."
+        },
+        {
+          "id": "surge",
+          "stageId": "s6",
+          "order": 2,
+          "kind": "scale",
+          "text": "The same peak shape now carries ten times as many accepted jobs. One lab generates 70% of the demand. Small labs must retain some service during the surge."
+        },
+        {
+          "id": "fault",
+          "stageId": "s7",
+          "order": 1,
+          "kind": "failure",
+          "text": "A worker stops reporting after writing a candidate. A replacement starts. Both machines later report success with different bytes while a scientist cancels the run."
+        }
+      ],
+      "private": {
+        "designChecks": {
+          "relations": [
+            {
+              "id": "avg",
+              "out": "s2.avg",
+              "expr": "172800 / 86400",
+              "requires": [],
+              "basis": "avg",
+              "unit": "jobs/s",
+              "tolerance": 0.25,
+              "refMin": 2,
+              "refMax": 2
+            },
+            {
+              "id": "peak",
+              "out": "s2.peak",
+              "expr": "172800 * 5 / 86400",
+              "requires": [],
+              "basis": "peak",
+              "unit": "jobs/s",
+              "tolerance": 0.25,
+              "refMin": 10,
+              "refMax": 10
+            },
+            {
+              "id": "load",
+              "out": "s2.load",
+              "expr": "s2.peak * 12",
+              "requires": [
+                "s2.peak"
+              ],
+              "basis": "peak",
+              "unit": "slots",
+              "tolerance": 0.25,
+              "refMin": 120,
+              "refMax": 120
+            },
+            {
+              "id": "surge",
+              "out": "s6.surge",
+              "expr": "s2.peak * 10",
+              "requires": [
+                "s2.peak"
+              ],
+              "basis": "peak",
+              "unit": "jobs/s",
+              "tolerance": 0.25,
+              "refMin": 100,
+              "refMax": 100
+            }
+          ]
+        },
+        "solutionFamilies": [
+          "Durable job table. Accept and deduplicate in a transaction. Claim bounded work briefly, compute outside locks, publish a verified immutable candidate by a conditional state change. Simple inspection and recovery. Polling and skipped locked rows require starvation monitoring.",
+          "Broker plus result authority. Atomically record submission and dispatch intent, retry forwarding, acknowledge delivered work only after durable resolution. A broker buffers bursts but redelivery still needs an authoritative result decision. Reconcile unforwarded rows.",
+          "Replicated per-run history. Order attempts, cancellation and completion as durable events with a deterministic state reducer. Replay the winning pointer after failure. Useful when audit and multi-step recovery justify log retention and versioned replay. External work may repeat."
+        ],
+        "pitfalls": [
+          "An input hash alone collapses intentional reruns.",
+          "A visibility timeout cannot revoke a paused worker.",
+          "Writing both attempts to one mutable path can replace the winner even if metadata rejects the loser."
+        ],
+        "levelNotes": {
+          "swe2": "Distinguish submissions, attempts and official results. Trace one worker loss.",
+          "swe3": "Show safe races with cancellation and prove the stale writer cannot publish.",
+          "senior": "Connect saturation, fair access, restoration and cleanup to a measurable policy."
+        },
+        "strongAnswerOutline": [
+          "Clarify that a single published outcome permits repeated pure work. It is safe to retire a slow attempt only when late writes cannot affect visibility.",
+          "Persist lab-scoped intent, immutable input and executable IDs. Return a run ID and a status route. Authorize reads against current membership.",
+          "At 10 jobs/s and 12 seconds the ideal steady peak demand is 120 slots. With 150 slots average utilization would be 80 percent under these assumptions. Measure tails before promising a start percentile.",
+          "Use separate immutable candidate locations per attempt. Verify provenance, durable object existence and checksum before publication. Hold a retention claim across validation and publication.",
+          "Commit one terminal transition conditional on active generation and nonterminal state. Cancel competes at the same boundary. A lost worker can keep computing without changing an official result.",
+          "At 100 jobs/s demand rises to 1200 busy slots. Compare weighted dispatch with reserved capacity. Bound backlog, watch oldest wait by lab and reject before acceptance when necessary.",
+          "Reconcile pending work after a crash. Delete only permanently ineligible unreferenced candidates after readers drain. Monitor stale completions, tenant denials and unavailable published outputs."
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "url": null,
+        "license": null,
+        "attribution": null,
+        "version": null,
+        "checkedAt": "2026-12-25",
+        "confidentiality": "none"
+      },
+      "verification": {
+        "status": "verified",
+        "scope": [
+          "source",
+          "rubric-fit"
+        ],
+        "method": "Original scenario, offline arithmetic and invariant models, AI editorial review. No live evaluation.",
+        "reviewer": {
+          "kind": "ai",
+          "id": "chatgpt-qa",
+          "humanReviewed": false
+        },
+        "evidence": [
+          {
+            "kind": "review",
+            "reviewer": "chatgpt-qa",
+            "summary": "The simulation desk checked against nine opportunities, three possible designs and escalation paths.",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+            "section": "Visibility timeout",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+            "section": "Handling Pod and container failures",
+            "checkedAt": "2026-12-25"
+          },
+          {
+            "kind": "citation",
+            "url": "https://www.postgresql.org/docs/18/sql-select.html",
+            "section": "Locking clause",
+            "checkedAt": "2026-12-25"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "stageId": "s1",
+          "level": 1,
+          "text": "Describe the sentence a scientist would complain about if the system broke it."
+        },
+        {
+          "stageId": "s1",
+          "level": 2,
+          "text": "Repeated work and repeated visible effects cost different things. Ask which is allowed before paying to suppress both."
+        },
+        {
+          "stageId": "s1",
+          "level": 3,
+          "text": "Test the promise with one lost acknowledgement and a second deliberate experiment. They look similar to a server but mean different things."
+        },
+        {
+          "stageId": "s2",
+          "level": 1,
+          "text": "Write the units next to each term. What cancels when you multiply an arrival rate by a running time?"
+        },
+        {
+          "stageId": "s2",
+          "level": 2,
+          "text": "A day is 86,400 seconds. A machine occupied for several seconds cannot take a new job every second."
+        },
+        {
+          "stageId": "s2",
+          "level": 3,
+          "text": "At exactly the mean busy count there is no average spare service at peak. Compare a burst and a quiet interval with the same average to see why a percentile needs more data."
+        },
+        {
+          "stageId": "s3",
+          "level": 1,
+          "text": "Write two identical HTTP bodies on paper. Could the scientist mean something different on the second call?"
+        },
+        {
+          "stageId": "s3",
+          "level": 2,
+          "text": "Separate the identity of an experiment from the identity of its input. Reuse of an identifier for different parameters needs an explicit outcome."
+        },
+        {
+          "stageId": "s3",
+          "level": 3,
+          "text": "Try looking up a run as a former lab member. Permission at submission does not settle permission to download later."
+        },
+        {
+          "stageId": "s4",
+          "level": 1,
+          "text": "Draw an arrow for every claim a scientist can observe. Ask which arrows can be delayed."
+        },
+        {
+          "stageId": "s4",
+          "level": 2,
+          "text": "If the worker vanishes after the user sees acceptance, what information still exists to finish or explain the run?"
+        },
+        {
+          "stageId": "s4",
+          "level": 3,
+          "text": "Compare two choices by interrupting both at the same arrow. Prefer the one whose recovery cost fits the service goal, even if its normal path is longer."
+        },
+        {
+          "stageId": "s5",
+          "level": 1,
+          "text": "Choose the detail most likely to overturn a previous decision."
+        },
+        {
+          "stageId": "s5",
+          "level": 2,
+          "text": "Give the competing events names and reverse their order. A statement that only works for one order needs a narrower promise."
+        },
+        {
+          "stageId": "s5",
+          "level": 3,
+          "text": "Name a falsifiable test and its witness. Checking the final file alone cannot tell you whether a different file was previously visible."
+        },
+        {
+          "stageId": "s6",
+          "level": 1,
+          "text": "First decide what a successful cancellation promises. Then revisit the load estimate."
+        },
+        {
+          "stageId": "s6",
+          "level": 2,
+          "text": "Two operations can be in flight together. Write down which response is legal for each possible winner before discussing how to implement it."
+        },
+        {
+          "stageId": "s6",
+          "level": 3,
+          "text": "An idle system can lend spare capacity. At saturation, fast acceptance for one lab may harm everyone else. Compare a strict share with borrowing and identify a measurable fairness target."
+        },
+        {
+          "stageId": "s7",
+          "level": 1,
+          "text": "Start with the facts each actor knows. Silence alone does not prove a process has stopped."
+        },
+        {
+          "stageId": "s7",
+          "level": 2,
+          "text": "Draw three possible completion orders. For each, ask whether an old actor could still change a result after the scientist observed a terminal state."
+        },
+        {
+          "stageId": "s7",
+          "level": 3,
+          "text": "Do not clean up solely by age. A candidate may have become the official result just before deletion. Explain what evidence makes deletion safe."
+        }
+      ]
+    }
+  ]
+}

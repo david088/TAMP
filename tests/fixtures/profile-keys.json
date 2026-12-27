@@ -1,0 +1,2791 @@
+[
+  {
+    "name": "lock",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        }
+      ]
+    },
+    "contentHash": "sha256:155af09da414de159a687e6ed42f89bfa2aab491648c126fc62fba5ed0ae8077",
+    "submissionKey": "sha256:50d87bbd4c57a73fa087a4d84ac383c6633dde35113ae2f2d24354be6599ab40"
+  },
+  {
+    "name": "normal",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:d5ad4b54e9b829f51f40add73cf7545c272f3133fe2f2e13a42f5519f402f3ec",
+    "submissionKey": "sha256:5869b255bccdc5b806116fa09a9baf4a26ddfca6b658ca3e1df3983f23496845"
+  },
+  {
+    "name": "discard",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s5",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s6",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s7",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "early-submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:ae8c0370af99e4a59f87f6440af632db51de6d3d60eaba48573742a6ba7635aa",
+    "submissionKey": "sha256:eb31683788c80f9c341c2dcf414fafffe5383b7c490c58583fec1ce49b3bbacb"
+  },
+  {
+    "name": "include",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s5",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s6",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        },
+        {
+          "stageId": "s7",
+          "text": "",
+          "fields": [],
+          "disposition": "omitted-early-submit"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "early-submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:fa43ed321b594d8f7b6123dd8a38821c1f4a91e80311b0057eb4a2cfc64da580",
+    "submissionKey": "sha256:7ab770b44fb53c229e5ada1a32fea3fe7823e1efa6cd6b10ba2d9b89b095000c"
+  },
+  {
+    "name": "replay",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        }
+      ]
+    },
+    "contentHash": "sha256:155af09da414de159a687e6ed42f89bfa2aab491648c126fc62fba5ed0ae8077",
+    "submissionKey": "sha256:50d87bbd4c57a73fa087a4d84ac383c6633dde35113ae2f2d24354be6599ab40"
+  },
+  {
+    "name": "crlf",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {
+      "s4": " [Desk] client\r\n[Owner] service\r\n[Schedule] store\r\nDesk -> Owner : dates and intent\r\nOwner -> Schedule : decision\r\n\r\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\r\n"
+    },
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:d5ad4b54e9b829f51f40add73cf7545c272f3133fe2f2e13a42f5519f402f3ec",
+    "submissionKey": "sha256:5869b255bccdc5b806116fa09a9baf4a26ddfca6b658ca3e1df3983f23496845"
+  },
+  {
+    "name": "number-10.000",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {
+      "s2.avg": "10.000"
+    },
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:d5ad4b54e9b829f51f40add73cf7545c272f3133fe2f2e13a42f5519f402f3ec",
+    "submissionKey": "sha256:5869b255bccdc5b806116fa09a9baf4a26ddfca6b658ca3e1df3983f23496845"
+  },
+  {
+    "name": "number--0",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {
+      "s2.avg": "-0"
+    },
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 0\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "0"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:f4d0978e715ce4247c90626f640370573b257e80b77c68a39de26dd208aafa21",
+    "submissionKey": "sha256:aba310fb1620ffbf22a3677057806ab4996ff9ff0b2035c2d3a443ad8a078a7e"
+  },
+  {
+    "name": "number-0",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {
+      "s2.avg": "0"
+    },
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 0\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "0"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:f4d0978e715ce4247c90626f640370573b257e80b77c68a39de26dd208aafa21",
+    "submissionKey": "sha256:aba310fb1620ffbf22a3677057806ab4996ff9ff0b2035c2d3a443ad8a078a7e"
+  },
+  {
+    "name": "number-11",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {
+      "s2.avg": "11"
+    },
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 11\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "11"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:8d8e24c932d1c7ab7ca9896fe1c677e6818149134af1058245447dafae3b66c5",
+    "submissionKey": "sha256:1d658771b3597b9861e440005554887bef9403d7f75c426f9c7cb532f6046097"
+  },
+  {
+    "name": "dive",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d2"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:0f14261dce2a4b42adeb1677b7f8d3e825ba7f3c931a7aed6e0208250b0b2105",
+    "submissionKey": "sha256:8aac788c9a2f80ad650c2494f11cdb86b8df26ba68b013d8e2e765a3634ac3ac"
+  },
+  {
+    "name": "level",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": false,
+    "raw": {},
+    "preimage": {
+      "answer": "## s1\nOne physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.\n## s2\n864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.\ns2.avg: 10\ns2.peak: 80\ns2.load: 432000000\n## s3\nPOST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.\n## s4\n[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.\n## s5\nFor an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.\n## s6\nRevise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.\ns6.surge: 800\n## s7\nAfter the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s2",
+          "text": "864000 / 86400 = 10 requests/s on average. Eight times this gives 80/s. One day adds 864000 x 500 = 432000000 bytes before indexes and copies. Test audit flush latency before adding shards.",
+          "fields": [
+            {
+              "id": "s2.avg",
+              "value": "10"
+            },
+            {
+              "id": "s2.peak",
+              "value": "80"
+            },
+            {
+              "id": "s2.load",
+              "value": "432000000"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s3",
+          "text": "POST /objects/17/loans takes [9,12), institution L, request K. Require an authorized registrar and current agreement at commit. Scope K to institution and fingerprint the payload. Replay the receipt for 24h, reject changed reuse with 409. GET /requests/K checks membership and reads the owner. Index live intervals by object and start. Return 201 or anonymous conflict.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s4",
+          "text": "[Desk] client\n[Owner] service\n[Schedule] store\nDesk -> Owner : dates and intent\nOwner -> Schedule : decision\n\nGuard object 17 through decision and commit. Store interval, receipt and audit together across zones before replying. Reads after confirmation use the owner. Browse can lag. A replicated per-object journal offers replay but requires leadership fencing. Switch if measured recovery from history dominates repair time.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s5",
+          "text": "For an existing [9,12), an 11:59 pickup overlaps, noon does not. If cancellation wins first either new request can individually succeed. Serialize the pair too. A single version check on a coherent object calendar can decide the same race but incurs a retry when another interval changes.",
+          "fields": [],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s6",
+          "text": "Revise the entry type to include closures under the same guard. A contested closure enters review without cancelling a loan. Peak 80 x 10 = 800/s, with 320/s on one key. A five millisecond decision budget yields only 200/s per serial lane. Refuse excess before promising and bound the queue. Watch oldest waiting request.",
+          "fields": [
+            {
+              "id": "s6.surge",
+              "value": "800"
+            }
+          ],
+          "disposition": "locked"
+        },
+        {
+          "stageId": "s7",
+          "text": "After the zone fails, route to a verified successor or refuse. Inspect K before retrying. If committed, return its receipt and let the closure see the loan. Otherwise run the contenders through one decision point. Reject stale writers at commit. Page on conflicting active intervals, pause that object and audit receipts. Recheck membership before returning any result. Synchronous replication costs latency but protects acknowledged loans.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "senior",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        },
+        {
+          "n": 13,
+          "k": "stage-presented",
+          "r": "s3"
+        },
+        {
+          "n": 14,
+          "k": "lock",
+          "r": "s3"
+        },
+        {
+          "n": 15,
+          "k": "stage-presented",
+          "r": "s4"
+        },
+        {
+          "n": 16,
+          "k": "lock",
+          "r": "s4"
+        },
+        {
+          "n": 17,
+          "k": "stage-presented",
+          "r": "s5"
+        },
+        {
+          "n": 18,
+          "k": "dive",
+          "r": "d1"
+        },
+        {
+          "n": 19,
+          "k": "lock",
+          "r": "s5"
+        },
+        {
+          "n": 20,
+          "k": "stage-presented",
+          "r": "s6"
+        },
+        {
+          "n": 21,
+          "k": "injection",
+          "r": "change"
+        },
+        {
+          "n": 22,
+          "k": "injection",
+          "r": "surge"
+        },
+        {
+          "n": 23,
+          "k": "lock",
+          "r": "s6"
+        },
+        {
+          "n": 24,
+          "k": "stage-presented",
+          "r": "s7"
+        },
+        {
+          "n": 25,
+          "k": "injection",
+          "r": "fault"
+        },
+        {
+          "n": 26,
+          "k": "lock",
+          "r": "s7"
+        },
+        {
+          "n": 27,
+          "k": "submit",
+          "r": "final"
+        }
+      ]
+    },
+    "contentHash": "sha256:cce723a346addeea30fa2ae02bcbb9ceea121e94be4d07bd4006c5058bb7fcb7",
+    "submissionKey": "sha256:f004f8b5dbf221e4feabb9953406b4a48adae8d490b25e7c0ffce75230dc0176"
+  },
+  {
+    "name": "hash-only-a",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": true,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "void a() {}",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        }
+      ]
+    },
+    "contentHash": "sha256:a1c5accd389d13936bf97663976e5d1ab02e5f36763ea3c2f6d67d1b3c3e442a",
+    "submissionKey": "sha256:15182d43ead84c4cdb4670b6b48ae9a74708b30173b982597d2d25b871eeacaa"
+  },
+  {
+    "name": "hash-only-b",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": true,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "void b() {}",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "One physical object cannot have overlapping confirmations. A curator may see a labeled 30-second-old projection. A registrar with a current agreement can commit. Prefer a pending answer to a second promise. Assume UTC half-open intervals.",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        }
+      ]
+    },
+    "contentHash": "sha256:d159aa071153a4d758f31d9042fa3285d3cd27c1ccf29f4170e5d00ae2d03daa",
+    "submissionKey": "sha256:1a92c161d2102d0384bec9b9b6a189f065023dac2986f6fd28fcd81ecfb9e733"
+  },
+  {
+    "name": "identity-only-1",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": true,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s1",
+          "text": "Identical reply",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        }
+      ]
+    },
+    "contentHash": "sha256:0933bd261e4cca6003cea9a91ace442a2bf96543448d3091bd416b6fdd741eff",
+    "submissionKey": "sha256:fb5f13df0fddd6922a268363d6ff21c8c4ce13c8835c9fba19fade83d1f29864"
+  },
+  {
+    "name": "identity-only-2",
+    "attemptId": "att-01hzzzzzzzzzzzzzzzzzzzzzzz",
+    "syntheticHashOnly": true,
+    "raw": {},
+    "preimage": {
+      "answer": "",
+      "code": "",
+      "execution": {
+        "provenance": "absent",
+        "result": "unknown"
+      },
+      "profile": "dd-1",
+      "sections": [
+        {
+          "stageId": "s2",
+          "text": "Identical reply",
+          "fields": [],
+          "disposition": "locked"
+        }
+      ],
+      "bind": {
+        "targetLevel": "swe3",
+        "itemId": "hld-pilot-custody",
+        "itemVersion": 1,
+        "contentHash": "sha256:9e50e697bdc26839b33cdf51c17cc1cf3ded8ddc1315487ce39c038f00ece397",
+        "rubricId": "design-system",
+        "rubricVersion": 1,
+        "mode": "timed",
+        "engines": {
+          "checks": "dd-checks-1",
+          "parser": "dd-diagram-1",
+          "arith": "dd-rational-1",
+          "opp": "dd-opp-1",
+          "key": "dd-key-1"
+        },
+        "priorStatus": "unseen"
+      },
+      "prefix": [
+        {
+          "n": 1,
+          "k": "stage-presented",
+          "r": "s1"
+        },
+        {
+          "n": 2,
+          "k": "clarification",
+          "r": "q01"
+        },
+        {
+          "n": 3,
+          "k": "clarification",
+          "r": "q02"
+        },
+        {
+          "n": 4,
+          "k": "clarification",
+          "r": "q04"
+        },
+        {
+          "n": 5,
+          "k": "clarification",
+          "r": "q05"
+        },
+        {
+          "n": 6,
+          "k": "clarification",
+          "r": "q06"
+        },
+        {
+          "n": 7,
+          "k": "clarification",
+          "r": "q08"
+        },
+        {
+          "n": 8,
+          "k": "clarification",
+          "r": "q10"
+        },
+        {
+          "n": 9,
+          "k": "clarification",
+          "r": "q11"
+        },
+        {
+          "n": 10,
+          "k": "lock",
+          "r": "s1"
+        },
+        {
+          "n": 11,
+          "k": "stage-presented",
+          "r": "s2"
+        },
+        {
+          "n": 12,
+          "k": "lock",
+          "r": "s2"
+        }
+      ]
+    },
+    "contentHash": "sha256:9e7c781c870fc86906fb0bd3ce0aa31411aa7e00d19e2cb2e2c0abb1673289ab",
+    "submissionKey": "sha256:b23e23033c58180b9fb4dc10c6d58d15b32a830a8f5de212dce78a471da4507f"
+  }
+]

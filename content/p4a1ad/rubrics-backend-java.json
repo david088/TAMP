@@ -1,0 +1,3121 @@
+{
+  "schemaVersion": 1,
+  "rubricId": "coding-backend-java",
+  "rubricVersion": 1,
+  "round": "coding",
+  "roles": [
+    "backend"
+  ],
+  "levels": [
+    "mid"
+  ],
+  "needsPrivate": false,
+  "criteria": [
+    {
+      "id": "correctness",
+      "name": "Correctness",
+      "weight": 0.3,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "java-jvm",
+        "java-collections"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Breaks the central contract, for example comparing only priority and losing distinct alerts.",
+        "2": "Works on ordinary input but fails a required case such as zero capacity.",
+        "3": "Implements specified outputs, ordering and boundaries, including equal priorities.",
+        "4": "Meets the contract and demonstrates why every permitted transition preserves it, including extrema and repeated updates."
+      }
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability and failure handling",
+      "weight": 0.2,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "java-jvm",
+        "java-collections"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Hides a primary failure or silently loses work on an error path.",
+        "2": "Leaves a material failure case unresolved, such as a second close error.",
+        "3": "Handles specified rejection and cleanup paths and preserves diagnostic information.",
+        "4": "Accounts for combined failures and recovery boundaries, explaining what remains safe to reuse or retry. For total functions justifies the domain and extreme cases."
+      }
+    },
+    {
+      "id": "safety",
+      "name": "State and concurrency safety",
+      "weight": 0.2,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "java-jvm",
+        "java-collections",
+        "java-concurrency"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Exposes mutable internal state, breaks ownership or permits a lost update.",
+        "2": "Protects the main path but overlooks an alias or a required state transition.",
+        "3": "Preserves ownership and invariants for the declared threading model. Thread confinement is valid for single-thread tasks.",
+        "4": "Traces all alias and mutation paths or applicable synchronization edges and demonstrates safe state after failure. No artificial locking required."
+      }
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "weight": 0.2,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "testing"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "A faulty assertion endorses a broken result or tests check nothing relevant.",
+        "2": "Only happy paths or uncheckable expectations, missing a decisive boundary.",
+        "3": "Gives concrete inputs, expected results and failure or boundary checks, even if the run is absent.",
+        "4": "Uses an independent expectation and a discriminating counterexample such as a second close failure or a retained snapshot. Clearly distinguishes predicted and observed results."
+      }
+    },
+    {
+      "id": "reasoning",
+      "name": "Engineering reasoning",
+      "weight": 0.1,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "communication",
+        "java-jvm",
+        "java-collections"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "A false premise drives the choice, such as guaranteed fail-fast behavior.",
+        "2": "States a choice without its invariant or meaningful downside.",
+        "3": "Justifies the chosen API against an alternative, including relevant cost or failure risk.",
+        "4": "Explains how a changed workload or contract would reverse the choice and how to detect or contain that failure."
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "correctness-critical",
+      "when": "criterion:correctness<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "correctness-missing",
+      "when": "criterion:correctness=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "correctness-gap",
+      "when": "criterion:correctness<=2",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "reliability-critical",
+      "when": "criterion:reliability<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "reliability-missing",
+      "when": "criterion:reliability=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "reliability-gap",
+      "when": "criterion:reliability<=2",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "safety-critical",
+      "when": "criterion:safety<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "safety-missing",
+      "when": "criterion:safety=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "safety-gap",
+      "when": "criterion:safety<=2",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "testing-missing",
+      "when": "criterion:testing=not_demonstrated",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "testing-gap",
+      "when": "criterion:testing<=2",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "reasoning-missing",
+      "when": "criterion:reasoning=not_demonstrated",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "reasoning-gap",
+      "when": "criterion:reasoning<=2",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "execution-failed",
+      "when": "execution:failed",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "execution-partial",
+      "when": "execution:partial",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "execution-absent",
+      "when": "execution:absent",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "execution-self-reported",
+      "when": "execution:self-reported",
+      "maxVerdict": "HIRE"
+    }
+  ],
+  "verdictMapping": {
+    "method": "weighted-mean-v1",
+    "minAssessedWeight": 0.8,
+    "thresholds": [
+      {
+        "min": 3.5,
+        "verdict": "STRONG_HIRE"
+      },
+      {
+        "min": 3.0,
+        "verdict": "HIRE"
+      },
+      {
+        "min": 2.5,
+        "verdict": "LEAN_HIRE"
+      },
+      {
+        "min": 2.0,
+        "verdict": "LEAN_NO_HIRE"
+      },
+      {
+        "min": 0,
+        "verdict": "NO_HIRE"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "be-clean",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-tenths-10",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-11",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-12",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-13",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-14",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-15",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-16",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-17",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-18",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-19",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-tenths-20",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-tenths-21",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-tenths-22",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-tenths-23",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-tenths-24",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-tenths-25",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-26",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-27",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-28",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-29",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-30",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "be-tenths-31",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-32",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-33",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-34",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-35",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-36",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-tenths-37",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-tenths-38",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-tenths-39",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-tenths-40",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-correctness-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-correctness-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-correctness-n",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-correctness-x",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-reliability-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-reliability-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-reliability-n",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-reliability-x",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-safety-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-safety-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-safety-n",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-safety-x",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-testing-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-testing-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-testing-n",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-testing-x",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-reasoning-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-reasoning-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-reasoning-n",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "not_demonstrated",
+          "score": null
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-reasoning-x",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-self-reported-passed",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "be-self-reported-unknown",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "be-self-reported-partial",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-self-reported-failed",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-verified-passed",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-verified-unknown",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-verified-partial",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-verified-failed",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-absent-unknown",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-unsafe-pass",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-failed-early",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-absent-critical",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-no-opportunity",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "be-partial-gap",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-combined",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "be-coverage",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "be-safety-boundary",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "be-no-code",
+      "applicable": {
+        "codeSubmitted": false,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reliability",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "not_demonstrated",
+          "score": null
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "be-invalid-0",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 0
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 5
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "impossible",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-3",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-4",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-5",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "unknown",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-6",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_applicable",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-7",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-8",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "be-invalid-9",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reliability",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    }
+  ]
+}

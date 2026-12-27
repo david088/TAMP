@@ -1,0 +1,20 @@
+// eligibility, stuck c16 job, success, evidence unchanged, backup, correction
+require('./c17head')('c17a', async ({ p, T, start, play, txt, state, waitState, sent, jobs, att, fin, click, idle, wait }) => {
+  await start(); await play(7, false); await waitState('insufficient');
+  T('A1 ineligible: explained in the panel, no send button, no job, no try', await state() === 'insufficient' && /stage 6 .*never revealed/.test(await txt('#dsGLost')) && !(await p.$('#dsGSend')) && (await jobs()).length === 0 && await sent() === 0, [await state(), await txt('#dsGrade'), await jobs()]);
+  await p.evaluate(async () => { const id = __t.S.dsAtt, f = id + '-sfinal', jid = f + '-g-design-system-v1'; await __t.dsStore.set('jobs/' + jid, { id: jid, rev: 1, writerId: __t.DSW, attemptId: id, finalId: f, rubricId: 'design-system', rubricVersion: 1, kind: 'base', n: 0, status: 'pending', activeTryId: null, tries: [], reviewId: null, integrity: { state: 'ok', discarded: [] }, supersedes: null }); __t.render(); }); await wait(600); await waitState('insufficient');
+  T('A2 a pending 0-try job left by c16 gets the same explanation and stays unchanged', await state() === 'insufficient' && !(await p.$('#dsGSend')) && (await jobs())[0].rev === 1, await txt('#dsGrade'));
+  await start(); await play(7, true); T('A3 eligible: awaiting authorization, nothing written or sent', await waitState('awaiting') && await sent() === 0 && (await jobs()).length === 0, await txt('#dsGrade'));
+  const f0 = await fin(); await p.evaluate(() => { window.__hold = new Promise(r => window.__go = r); }); await p.dblclick('#dsGSend'); const w0 = await txt('#dsWorking'); await p.waitForFunction(() => window.__sent > 0, null, { timeout: 15000 }); await wait(100); const w1 = await txt('#dsGrade');
+  T('A4 immediate feedback, then an in-progress message inside the panel', /Checking your submission/.test(w0 || '') && /Request sent\. Waiting/.test(w1), [w0, w1]);
+  await p.evaluate(() => __t.render()); const pr = await waitState('progress'); T('A5 re-opening during the call shows in progress, not recovery, and no send button', pr && !(await p.$('#dsGSend')) && !(await p.$('#dsRecover')), await txt('#dsGrade'));
+  await p.evaluate(() => { window.__go(); window.__hold = null; }); const ok = await waitState('complete'), js = await jobs();
+  T('A6 success: one request on double-click, one try, review shown', ok && await sent() === 1 && js.length === 1 && js[0].status === 'final' && js[0].tries.length === 1 && !!(await p.$('#dsReview')), [await txt('#dsGrade'), js]);
+  if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/graded.png', fullPage: false });
+  T('A7 strengths are readable', /States a clear scope\./.test(await txt('#dsStr')) && !/\[object/.test(await txt('#dsBox')), await txt('#dsStr'));
+  T('A8 final submission byte-identical after grading', await fin() === f0);
+  const be = await p.evaluate(async () => { const x = await __t.buildBackup(); const b = x.backup || x; return [Object.keys(b), await __t.dsGradingBackupErrors(typeof b === 'string' ? JSON.parse(b) : b)]; }); T('A9 the grading backup still verifies after the lease change', Array.isArray(be[1]) && be[1].length === 0 && be[0].includes('records'), be);
+  await click('#dsGCorr'); await click('#dsGCorrYes'); await idle(); await wait(300); T('A10 correction without a reason is refused in the panel', /short reason/.test(await txt('#dsGMsg') || '') && (await jobs()).length === 1, await txt('#dsGrade'));
+  await click('#dsGCorr'); await p.fill('#dsGReason', 'Please check the scale score'); await click('#dsGCorrYes'); const aw = await waitState('awaiting'); T('A11 correction creates a job only; sending needs its own confirmation', aw && await sent() === 1 && (await jobs()).length === 2 && !!(await p.$('#dsGSend')), await txt('#dsGrade'));
+  await click('#dsGCancel'); T('A12 cancelling the correction keeps the first review as complete', await waitState('complete') && !!(await p.$('#dsReview')) && await sent() === 1, await txt('#dsGrade'));
+});

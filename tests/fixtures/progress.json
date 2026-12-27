@@ -1,0 +1,462 @@
+{
+  "pair": "sd-data-modeling/inconsistent-design",
+  "format": "item, original day, effective day, independent, level, api score, architecture score, verdict, unseen, disputed, cap. D=absence A=abstained. Each group is an isolated history of heads. A and B are identity tokens only.",
+  "cases": [
+    {
+      "name": "single",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "distinct",
+      "heads": [
+        [
+          "B",
+          3,
+          3,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 2,
+      "dueDay": 10
+    },
+    {
+      "name": "duplicate identity",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "A",
+          2,
+          2,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "repeat",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "A",
+          2,
+          2,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          false,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "mixed target",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "B",
+          2,
+          2,
+          true,
+          "senior",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "guided neutral",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "C",
+          2,
+          2,
+          false,
+          "swe3",
+          1,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "B",
+          3,
+          3,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 2,
+      "dueDay": 10
+    },
+    {
+      "name": "overlap recurrence",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "C",
+          2,
+          2,
+          true,
+          "swe3",
+          3,
+          2,
+          "LEAN_HIRE",
+          true,
+          false,
+          true
+        ]
+      ],
+      "expectCount": 0,
+      "dueDay": null
+    },
+    {
+      "name": "missing",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "C",
+          2,
+          2,
+          true,
+          "swe3",
+          3,
+          "A",
+          "INSUFFICIENT_EVIDENCE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "absence",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "C",
+          2,
+          2,
+          true,
+          "swe3",
+          "D",
+          3,
+          "LEAN_NO_HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 0,
+      "dueDay": null
+    },
+    {
+      "name": "corrected position",
+      "heads": [
+        [
+          "A",
+          1,
+          7,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ],
+        [
+          "C",
+          2,
+          2,
+          true,
+          "swe3",
+          3,
+          2,
+          "LEAN_HIRE",
+          true,
+          false,
+          true
+        ],
+        [
+          "B",
+          3,
+          3,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 6
+    },
+    {
+      "name": "corrected due",
+      "heads": [
+        [
+          "A",
+          1,
+          12,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 4
+    },
+    {
+      "name": "disputed head",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          true,
+          false
+        ],
+        [
+          "B",
+          3,
+          3,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 1,
+      "dueDay": 6
+    },
+    {
+      "name": "guided alone",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          false,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          true,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 0,
+      "dueDay": null
+    },
+    {
+      "name": "cap",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "LEAN_HIRE",
+          true,
+          false,
+          true
+        ]
+      ],
+      "expectCount": 0,
+      "dueDay": null
+    },
+    {
+      "name": "unknown",
+      "heads": [
+        [
+          "A",
+          1,
+          1,
+          true,
+          "swe3",
+          3,
+          3,
+          "HIRE",
+          null,
+          false,
+          false
+        ]
+      ],
+      "expectCount": 0,
+      "dueDay": null
+    }
+  ]
+}

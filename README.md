@@ -3,7 +3,7 @@
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
 > **Status:** the MVP is complete (27 December 2026, build `sim-p4dlg-g5-c19`).
-> This repository currently holds only this README. The source code and curriculum are not published here yet.
+> This repository holds the source code, curriculum, contracts and tests for that build.
 
 ## What it is
 
@@ -45,6 +45,37 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 - **AI only on request:** AI is used to grade a submission, and only after you ask for it.
 - **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
 - **Guided and independent work stay separate:** a guided design session can reveal a weakness, but it can never count as independent evidence or clear one.
+
+## Build and run
+
+You need Python 3. There is nothing to install.
+
+```bash
+python3 build.py
+```
+
+This writes `build-out/index.html`. For the MVP build its SHA-256 is `6a7b148bcef7ced3222df49ec5a4447e366d44fe3ba3165a6b0eef01097bc53a`.
+
+Open the file in a browser, go to **Resources** and install the content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/` | Application modules and the HTML template |
+| `content/` | Curriculum, topic trees, vocabularies, rubrics and design sessions, including the older versions the app still supports |
+| `contracts/` | The rules for records, grading and progression |
+| `templates/` | The instructions given to the AI design grader, with an example request |
+| `tests/` | Targeted browser tests, using simulated storage and AI replies |
+| `build.py` | Combines everything into one HTML file |
+
+The answer keys and grading rubrics are in this repository, so reading `content/` will spoil the exercises.
+
+The tests are Node scripts. They need Playwright, and some expect Chrome at `/usr/bin/google-chrome`. For example, after building:
+
+```bash
+node tests/c19a.js
+```
 
 ## Known limitations
 

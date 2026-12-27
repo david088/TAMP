@@ -1,0 +1,3262 @@
+{
+  "schemaVersion": 1,
+  "rubricId": "coding-systems",
+  "rubricVersion": 1,
+  "round": "coding",
+  "roles": [
+    "systems"
+  ],
+  "levels": [
+    "internship",
+    "entry",
+    "mid"
+  ],
+  "needsPrivate": false,
+  "criteria": [
+    {
+      "id": "correctness",
+      "name": "Functional correctness",
+      "weight": 0.3125,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "c-memory",
+        "integer-arithmetic"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Submitted code fundamentally violates the task or lacks a viable solution.",
+        "2": "A material valid case fails, such as a wrap, a preserved bit or failure atomicity.",
+        "3": "The code satisfies the defined inputs, outputs and error behavior with a sound invariant.",
+        "4": "The code meets the contract and the explanation traces a difficult boundary and proves the invariant."
+      }
+    },
+    {
+      "id": "safety",
+      "name": "Memory and lifetime safety",
+      "weight": 0.3125,
+      "required": true,
+      "applicability": "always",
+      "skills": [
+        "c-memory"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Code or a diagnostic shows reachable undefined behavior, such as a bounds violation, expired access, signed overflow or a data race. Passing examples do not cancel it.",
+        "2": "A material safety obligation is unresolved, such as a leaking error path or an unsupported lifetime or synchronization assumption. Use 1 for a demonstrated critical violation.",
+        "3": "Submitted accesses respect bounds, initialization, alignment, ownership and lifetimes, including error paths. Where shared, access is synchronized. Allocation is optional.",
+        "4": "The candidate also justifies each relevant access and arithmetic bound, explains aliasing and failure behavior, and rules out a plausible unsafe variant."
+      }
+    },
+    {
+      "id": "complexity",
+      "name": "Complexity and resource costs",
+      "weight": 0.125,
+      "required": false,
+      "applicability": "always",
+      "skills": [
+        "complexity"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote"
+      ],
+      "anchors": {
+        "1": "Claims a cost contradicted by the submitted loops or storage.",
+        "2": "Omits a material pass, auxiliary buffer or worst case.",
+        "3": "Derives worst-case time and extra space for the actual implementation.",
+        "4": "Also evaluates a credible trade-off under the stated constraints without inferring cost from a passing run."
+      }
+    },
+    {
+      "id": "reasoning",
+      "name": "Invariants and engineering decisions",
+      "weight": 0.125,
+      "required": false,
+      "applicability": "always",
+      "skills": [
+        "c-memory"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote"
+      ],
+      "anchors": {
+        "1": "Reasoning contradicts the code or the stated input contract.",
+        "2": "Describes operations without explaining a necessary assumption or decision.",
+        "3": "Explains the invariant, failure policy and a plausible alternative.",
+        "4": "Uses a counterexample to justify the decision and separates C guarantees from platform assumptions."
+      }
+    },
+    {
+      "id": "testing",
+      "name": "Tests and execution evidence",
+      "weight": 0.125,
+      "required": false,
+      "applicability": "always",
+      "skills": [
+        "c-memory",
+        "debugging-profiling"
+      ],
+      "evidenceKinds": [
+        "code-lines",
+        "quote",
+        "run-log"
+      ],
+      "anchors": {
+        "1": "Proposed assertions would accept the demonstrated failure or a tool label is the only claimed proof.",
+        "2": "Examples omit expected outcomes or a key boundary or failure case.",
+        "3": "Gives concrete expected outcomes for normal, boundary and error cases and states actual execution limits.",
+        "4": "Also distinguishes a credible mutant using an independent expectation, interprets relevant diagnostics and preserves provenance."
+      }
+    }
+  ],
+  "caps": [
+    {
+      "id": "correctness-critical",
+      "when": "criterion:correctness<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "correctness-missing",
+      "when": "criterion:correctness=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "correctness-gap",
+      "when": "criterion:correctness<=2",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "safety-critical",
+      "when": "criterion:safety<=1",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "safety-missing",
+      "when": "criterion:safety=not_demonstrated",
+      "maxVerdict": "NO_HIRE"
+    },
+    {
+      "id": "safety-gap",
+      "when": "criterion:safety<=2",
+      "maxVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "execution-self-reported",
+      "when": "execution:self-reported",
+      "maxVerdict": "HIRE"
+    },
+    {
+      "id": "execution-absent",
+      "when": "execution:absent",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "execution-partial",
+      "when": "execution:partial",
+      "maxVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "execution-failed",
+      "when": "execution:failed",
+      "maxVerdict": "LEAN_NO_HIRE"
+    }
+  ],
+  "verdictMapping": {
+    "method": "weighted-mean-v1",
+    "minAssessedWeight": 0.8,
+    "thresholds": [
+      {
+        "min": 3.5,
+        "verdict": "STRONG_HIRE"
+      },
+      {
+        "min": 3.0,
+        "verdict": "HIRE"
+      },
+      {
+        "min": 2.5,
+        "verdict": "LEAN_HIRE"
+      },
+      {
+        "min": 2.0,
+        "verdict": "LEAN_NO_HIRE"
+      },
+      {
+        "min": 0,
+        "verdict": "NO_HIRE"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "matrix-vp-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "matrix-vp-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "matrix-vp-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vp-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vp-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-vp-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-sp-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "matrix-sp-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "matrix-sp-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-sp-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-sp-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-sp-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-si-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-si-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-si-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-si-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-si-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-si-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-vi-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-vi-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-vi-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vi-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vi-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-vi-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-sf-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-sf-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-sf-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-sf-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-sf-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-sf-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-vf-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-vf-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-vf-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vf-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-vf-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-vf-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "matrix-au-44444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-au-33333",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "matrix-au-14444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-au-41444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "matrix-au-42444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "matrix-au-4x444",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "absent",
+        "executionResult": "unknown"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-0",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "status-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "status-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-3",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-4",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "status-5",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "status-6",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-7",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "status-8",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-9",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "not_assessed",
+          "score": null
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "status-10",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "status-11",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "status-12",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "status-13",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "status-14",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "status-15",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "testing",
+          "status": "not_demonstrated",
+          "score": null
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "points-31",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "points-32",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "points-33",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "points-39",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "points-40",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 3
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "points-41",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 1
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "points-47",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "points-48",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 2
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "points-49",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "points-55",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 2
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "HIRE"
+    },
+    {
+      "id": "points-56",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "points-57",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 3
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "STRONG_HIRE"
+    },
+    {
+      "id": "sanitizer-despite-full-counts",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_NO_HIRE"
+    },
+    {
+      "id": "required-coverage-omitted",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "partial"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "LEAN_HIRE"
+    },
+    {
+      "id": "critical-ub-output-matches",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "failed-missing-opportunity",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 1
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "failure-critical",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "self-reported",
+        "executionResult": "failed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "not_demonstrated",
+          "score": null
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectVerdict": "NO_HIRE"
+    },
+    {
+      "id": "invalid-0",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 0
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-1",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 5
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-2",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "impossible",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-3",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-4",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-5",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "unknown",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-6",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_applicable",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-7",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_assessed",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-8",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "not_demonstrated",
+          "score": 4
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    },
+    {
+      "id": "invalid-9",
+      "applicable": {
+        "codeSubmitted": true,
+        "execution": "verified",
+        "executionResult": "passed"
+      },
+      "criteria": [
+        {
+          "id": "correctness",
+          "status": "assessed",
+          "score": null
+        },
+        {
+          "id": "safety",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "complexity",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "reasoning",
+          "status": "assessed",
+          "score": 4
+        },
+        {
+          "id": "testing",
+          "status": "assessed",
+          "score": 4
+        }
+      ],
+      "expectError": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "independent": {
+    "s2.avg": 10,
+    "s2.peak": 80,
+    "s2.load": 432000000,
+    "s6.surge": 800
+  },
+  "guided": {
+    "s2.avg": 2,
+    "s2.peak": 10,
+    "s2.load": 120,
+    "s6.surge": 100
+  }
+}

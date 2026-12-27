@@ -5,6 +5,8 @@ A SWE excellency platform providing fundamental knowledge improvement, system de
 > **Status:** the MVP is complete (27 December 2026, build `sim-p4dlg-g5-c19`).
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
+> **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
+
 ## What it is
 
 Tamp is a single-user app for learning software engineering and preparing for SWE II, SWE III and senior interviews. It connects studying a topic, practicing it, getting graded and finding out what to work on next.
@@ -47,6 +49,8 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 - **Guided and independent work stay separate:** a guided design session can reveal a weakness, but it can never count as independent evidence or clear one.
 
 ## Build and run
+
+These steps are for the owner and anyone with written permission.
 
 You need Python 3. There is nothing to install.
 
@@ -95,3 +99,7 @@ Nothing below has started, and the order is not decided.
 - SQL and Kafka; containers, build tools and CI/CD; Python and AI/ML
 - An end-to-end project and repository exercises
 - Behavioral and company-specific interview preparation
+
+## License
+
+Copyright (c) 2026 david088. All rights reserved. No permission is given to use, copy, modify, distribute or train AI models on anything in this repository. See [LICENSE](LICENSE) for the full terms.

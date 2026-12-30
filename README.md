@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** the MVP and the first learning design increment are complete (27 December 2026, build `sim-ld1-c22`).
+> **Status:** build `sim-cp4-c30r2`, curriculum 1.36.0 (30 December 2026). It adds the redesigned interface, caching and capacity estimation for system design, more practice problems, and the extended stacks and queues topics.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -18,7 +18,7 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 | Area | What you get |
 |---|---|
 | **Today** | A daily plan that fits your study time, reviews that are due, and suggested next topics |
-| **Roadmap** | All 98 topics and how they build on each other |
+| **Roadmap** | All 99 topics and how they build on each other |
 | **Learn** | Foundations, data structures, algorithms, engineering, systems and system design, with lessons, reference sheets, external links and knowledge checks |
 | **Practice** | Guided and timed coding exercises in Java, C and C++, with AI grading when you ask for it. After a guided submission, most exercises offer a worked solution |
 | **System design interviews** | Two seven-stage sessions, one guided and one independent, with clarifying questions, changing requirements, automatic checks and an optional AI review |
@@ -30,19 +30,19 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 
 | Content | Count |
 |---|---:|
-| Topics | 98 |
-| Learning cards | 307 |
-| Sheets | 209 |
-| Knowledge checks | 660 |
-| Guided coding exercises | 102 |
+| Topics | 99 |
+| Learning cards | 333 |
+| Sheets | 218 |
+| Knowledge checks | 707 |
+| Guided coding exercises | 113 |
 | Timed coding questions | 5 |
 | System design sessions | 2 |
-| External resource links | 345 |
-| External practice problems (title and link only) | 361 |
+| External resource links | 350 |
+| External practice problems (title and link only) | 458 |
 
 ## How it works
 
-- **One page:** the app is a single self-contained HTML file of about 10 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
+- **One page:** the app is a single self-contained HTML file of about 11.6 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
 - **Runs as a Claude artifact:** learner records are kept in the artifact's private database, separate from the page.
 - **AI only on request:** AI is used to grade a submission, and only after you ask for it.
 - **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
@@ -58,9 +58,9 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `a648c298e7db33d6429b0ab95a2d5b467826729d951cea69ed3f7d99ce9a2aa6`.
+This writes `build-out/index.html`. For this build its SHA-256 is `065248c798d11204a6b982ec0adc746b42e0752f69e2ae3d8139dbe3aa415031`.
 
-Open the file in a browser, go to **Resources** and install the content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
+Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
 ## Repository layout
 
@@ -78,8 +78,11 @@ The answer keys and grading rubrics are in this repository, so reading `content/
 The tests are Node scripts. They need Playwright, and some expect Chrome at `/usr/bin/google-chrome`. For example, after building:
 
 ```bash
-node tests/c19a.js
+mkdir -p /tmp/tamp-logs
+OUT=$PWD/tests/fixtures/c30 LOGS=/tmp/tamp-logs TAMP_DIST=$PWD/build-out/index.html ./run30r2.sh "n m v t"
 ```
+
+Tests named after an earlier build were written for that build and may not pass on this one.
 
 ## Known limitations
 
@@ -89,13 +92,13 @@ node tests/c19a.js
 - System design practice is limited to two sessions, with pre-written interviewer answers.
 - It is meant for one person, on one device, in one tab. Other setups are untested.
 
-## After the MVP
+## Possible next steps
 
-Nothing below has started, and the order is not decided.
+The order is not decided.
 
-- More learning design improvements
+- More learning design improvements and curriculum
 - Better grading accuracy, and calibration
-- More system design scenarios, including low-level design
+- More system design content and scenarios, including low-level design
 - SQL and Kafka; containers, build tools and CI/CD; Python and AI/ML
 - An end-to-end project and repository exercises
 - Behavioral and company-specific interview preparation

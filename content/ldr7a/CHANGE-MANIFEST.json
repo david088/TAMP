@@ -1,0 +1,3912 @@
+{
+  "baseline": "sim-ld1-c22",
+  "baselineSHA256": "a648c298e7db33d6429b0ab95a2d5b467826729d951cea69ed3f7d99ce9a2aa6",
+  "designerZipSHA256": "065a0b23b207aae03995dffe27b74b3e1113e744db950d83b0a868c5fc1c9f16",
+  "authoritativeLinksSHA256": "2456bd034c9dc6945f0a9b2558bfd48d39d6db9eed6784aa61063bf096a840aa",
+  "contract": "1.4.0",
+  "vocabulary": "1.7.0",
+  "treeFrom": "1.32.0",
+  "treeTo": "1.33.0",
+  "navigationAppend": {
+    "Algorithms": [
+      "math-matrix"
+    ]
+  },
+  "nodeChanges": [
+    {
+      "id": "arrays",
+      "append": {
+        "resources": [
+          "card-array-growth",
+          "practice-3sum",
+          "practice-valid-sudoku",
+          "practice-longest-consecutive-sequence",
+          "practice-contains-duplicate",
+          "practice-product-of-array-except-self",
+          "practice-rotate-image",
+          "practice-spiral-matrix",
+          "practice-set-matrix-zeroes",
+          "practice-plus-one",
+          "practice-remove-duplicates-from-sorted-array",
+          "practice-find-the-duplicate-number",
+          "practice-majority-element",
+          "practice-rotate-array",
+          "practice-range-sum-query-2d-immutable",
+          "practice-design-hashset",
+          "practice-find-the-town-judge",
+          "practice-concatenation-of-array",
+          "practice-first-missing-positive",
+          "practice-majority-element-ii",
+          "practice-maximum-subarray",
+          "practice-best-time-to-buy-and-sell-stock",
+          "practice-transpose-matrix"
+        ],
+        "checkIds": [
+          "check-arrays-05",
+          "check-arrays-06",
+          "check-arrays-07"
+        ],
+        "drillIds": [
+          "java-35c-tally-list"
+        ]
+      },
+      "sheetBefore": "sheet-index",
+      "sheetAfter": "sheet-index"
+    },
+    {
+      "id": "strings",
+      "append": {
+        "resources": [
+          "practice-longest-substring-without-repeating-characters",
+          "practice-group-anagrams",
+          "practice-minimum-window-substring",
+          "practice-valid-palindrome",
+          "practice-valid-anagram",
+          "practice-longest-repeating-character-replacement",
+          "practice-permutation-in-string",
+          "practice-multiply-strings",
+          "practice-alien-dictionary",
+          "practice-encode-and-decode-strings",
+          "practice-roman-to-integer",
+          "practice-add-binary",
+          "practice-simplify-path",
+          "practice-decode-string",
+          "practice-valid-palindrome-ii",
+          "practice-verifying-an-alien-dictionary",
+          "practice-merge-strings-alternately",
+          "practice-regular-expression-matching",
+          "practice-excel-sheet-column-title",
+          "practice-greatest-common-divisor-of-strings",
+          "practice-longest-common-prefix",
+          "practice-string-compression",
+          "practice-validate-ip-address",
+          "practice-shortest-distance-to-a-character"
+        ]
+      },
+      "sheetBefore": "sheet-text",
+      "sheetAfter": "sheet-text"
+    },
+    {
+      "id": "hash-map",
+      "append": {
+        "resources": [
+          "card-hash-partner",
+          "card-hash-group",
+          "card-hash-runs",
+          "card-hash-probe",
+          "sheet-lookup",
+          "practice-longest-substring-without-repeating-characters",
+          "practice-valid-sudoku",
+          "practice-group-anagrams",
+          "practice-minimum-window-substring",
+          "practice-longest-consecutive-sequence",
+          "practice-contains-duplicate",
+          "practice-valid-anagram",
+          "practice-permutation-in-string",
+          "practice-subarray-sum-equals-k",
+          "practice-copy-list-with-random-pointer",
+          "practice-happy-number",
+          "practice-design-twitter",
+          "practice-detect-squares",
+          "practice-roman-to-integer",
+          "practice-majority-element",
+          "practice-contains-duplicate-ii",
+          "practice-design-hashset",
+          "practice-design-hashmap",
+          "practice-verifying-an-alien-dictionary",
+          "practice-majority-element-ii",
+          "practice-lfu-cache",
+          "practice-maximum-frequency-stack",
+          "practice-lru-cache",
+          "practice-top-k-frequent-elements",
+          "practice-destination-city"
+        ],
+        "checkIds": [
+          "check-hash-map-05",
+          "check-hash-map-06",
+          "check-hash-map-07",
+          "check-hash-map-08",
+          "check-hash-map-09",
+          "check-hash-map-10",
+          "check-hash-map-11",
+          "check-hash-map-12"
+        ],
+        "drillIds": [
+          "java-35c-route-shapes",
+          "java-35c-probe-set"
+        ]
+      },
+      "sheetBefore": "sheet-lookup",
+      "sheetAfter": "sheet-hash"
+    },
+    {
+      "id": "stack",
+      "append": {
+        "resources": [
+          "practice-evaluate-reverse-polish-notation",
+          "practice-min-stack",
+          "practice-valid-parenthesis-string",
+          "practice-simplify-path",
+          "practice-binary-tree-preorder-traversal",
+          "practice-binary-tree-postorder-traversal",
+          "practice-implement-stack-using-queues",
+          "practice-decode-string",
+          "practice-baseball-game",
+          "practice-asteroid-collision",
+          "practice-maximum-frequency-stack",
+          "practice-implement-queue-using-stacks",
+          "practice-daily-temperatures"
+        ]
+      },
+      "sheetBefore": "sheet-deque",
+      "sheetAfter": "sheet-deque"
+    },
+    {
+      "id": "queue",
+      "append": {
+        "resources": [
+          "practice-walls-and-gates",
+          "practice-implement-stack-using-queues",
+          "practice-open-the-lock",
+          "practice-dota2-senate",
+          "practice-design-circular-queue"
+        ]
+      },
+      "sheetBefore": "sheet-deque",
+      "sheetAfter": "sheet-deque"
+    },
+    {
+      "id": "two-pointers",
+      "append": {
+        "resources": [
+          "card-pointer-discard",
+          "card-pointer-triplets",
+          "card-pointer-write",
+          "card-pointer-mirror",
+          "sheet-patterns",
+          "practice-container-with-most-water",
+          "practice-3sum",
+          "practice-valid-palindrome",
+          "practice-remove-duplicates-from-sorted-array",
+          "practice-happy-number",
+          "practice-find-the-duplicate-number",
+          "practice-rotate-array",
+          "practice-valid-palindrome-ii",
+          "practice-merge-strings-alternately",
+          "practice-4sum",
+          "practice-remove-element",
+          "practice-trapping-rain-water",
+          "practice-sort-colors",
+          "practice-merge-sorted-array",
+          "practice-move-zeroes",
+          "practice-reverse-string",
+          "practice-string-compression",
+          "practice-boats-to-save-people"
+        ],
+        "checkIds": [
+          "check-two-pointers-05",
+          "check-two-pointers-06",
+          "check-two-pointers-07",
+          "check-two-pointers-08",
+          "check-two-pointers-09",
+          "check-two-pointers-10",
+          "check-two-pointers-11",
+          "check-two-pointers-12"
+        ],
+        "drillIds": [
+          "java-35b-exact-fit",
+          "java-35b-keep-copies"
+        ]
+      },
+      "sheetBefore": "sheet-patterns",
+      "sheetAfter": "sheet-pointer"
+    },
+    {
+      "id": "sliding-window",
+      "append": {
+        "resources": [
+          "card-window-fixed",
+          "card-window-valid",
+          "card-window-cover",
+          "card-window-count",
+          "sheet-patterns",
+          "practice-longest-substring-without-repeating-characters",
+          "practice-minimum-window-substring",
+          "practice-longest-repeating-character-replacement",
+          "practice-permutation-in-string",
+          "practice-contains-duplicate-ii",
+          "practice-longest-turbulent-subarray",
+          "practice-jump-game-vii",
+          "practice-best-time-to-buy-and-sell-stock",
+          "practice-sliding-window-maximum",
+          "practice-find-k-closest-elements",
+          "practice-longest-continuous-subarray-limit"
+        ],
+        "checkIds": [
+          "check-sliding-window-05",
+          "check-sliding-window-06",
+          "check-sliding-window-07",
+          "check-sliding-window-08",
+          "check-sliding-window-09",
+          "check-sliding-window-10",
+          "check-sliding-window-11",
+          "check-sliding-window-12",
+          "check-sliding-window-13"
+        ],
+        "drillIds": [
+          "java-35a-crowded",
+          "java-35a-trim"
+        ]
+      },
+      "sheetBefore": "sheet-patterns",
+      "sheetAfter": "sheet-window"
+    },
+    {
+      "id": "prefix-sum",
+      "append": {
+        "resources": [
+          "card-arrays",
+          "card-prefix-count",
+          "card-prefix-products",
+          "card-prefix-grid",
+          "sheet-index",
+          "practice-product-of-array-except-self",
+          "practice-subarray-sum-equals-k",
+          "practice-range-sum-query-2d-immutable",
+          "practice-jump-game-vii",
+          "practice-corporate-flight-bookings",
+          "practice-longest-well-performing-interval"
+        ],
+        "checkIds": [
+          "check-prefix-sum-01",
+          "check-prefix-sum-02",
+          "check-prefix-sum-03",
+          "check-prefix-sum-04",
+          "check-prefix-sum-05",
+          "check-prefix-sum-06",
+          "check-prefix-sum-07",
+          "check-prefix-sum-08",
+          "check-prefix-sum-09"
+        ],
+        "drillIds": [
+          "java-35c-ratio-runs"
+        ]
+      },
+      "sheetBefore": "sheet-index",
+      "sheetAfter": "sheet-prefix"
+    },
+    {
+      "id": "linked-list",
+      "append": {
+        "resources": [
+          "practice-add-two-numbers",
+          "practice-copy-list-with-random-pointer",
+          "practice-find-the-duplicate-number",
+          "practice-design-twitter",
+          "practice-reverse-linked-list-ii",
+          "practice-design-hashmap",
+          "practice-lfu-cache",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-merge-k-sorted-lists",
+          "practice-lru-cache"
+        ]
+      },
+      "sheetBefore": "sheet-list-links",
+      "sheetAfter": "sheet-list-links"
+    },
+    {
+      "id": "trees",
+      "append": {
+        "resources": [
+          "practice-balanced-binary-tree",
+          "practice-diameter-of-binary-tree",
+          "practice-subtree-of-another-tree",
+          "practice-count-good-nodes-in-binary-tree",
+          "practice-binary-tree-preorder-traversal",
+          "practice-binary-tree-postorder-traversal",
+          "practice-house-robber-iii",
+          "practice-delete-leaves-with-a-given-value",
+          "practice-same-tree",
+          "practice-serialize-and-deserialize-binary-tree",
+          "practice-construct-quad-tree"
+        ]
+      },
+      "sheetBefore": "sheet-tree-orders",
+      "sheetAfter": "sheet-tree-orders"
+    },
+    {
+      "id": "heap",
+      "append": {
+        "resources": [
+          "practice-meeting-rooms-ii",
+          "practice-min-cost-to-connect-all-points",
+          "practice-design-twitter",
+          "practice-longest-happy-string",
+          "practice-ipo",
+          "practice-reorganize-string",
+          "practice-car-pooling",
+          "practice-single-threaded-cpu"
+        ]
+      },
+      "sheetBefore": "sheet-heap-selection",
+      "sheetAfter": "sheet-heap-selection"
+    },
+    {
+      "id": "trie",
+      "append": {
+        "resources": [
+          "practice-extra-characters-in-a-string"
+        ]
+      },
+      "sheetBefore": "sheet-prefix-index",
+      "sheetAfter": "sheet-prefix-index"
+    },
+    {
+      "id": "graphs",
+      "append": {
+        "resources": [
+          "practice-surrounded-regions",
+          "practice-graph-valid-tree",
+          "practice-number-of-connected-components-in-an-undirected-graph",
+          "practice-pacific-atlantic-water-flow",
+          "practice-walls-and-gates",
+          "practice-min-cost-to-connect-all-points",
+          "practice-alien-dictionary",
+          "practice-longest-increasing-path-in-a-matrix",
+          "practice-evaluate-division",
+          "practice-open-the-lock",
+          "practice-find-the-town-judge",
+          "practice-reconstruct-itinerary",
+          "practice-critical-pseudo-critical-edges-mst",
+          "practice-greatest-common-divisor-traversal"
+        ]
+      },
+      "sheetBefore": "sheet-graph-walks",
+      "sheetAfter": "sheet-graph-walks"
+    },
+    {
+      "id": "union-find",
+      "append": {
+        "resources": [
+          "practice-surrounded-regions",
+          "practice-graph-valid-tree",
+          "practice-number-of-connected-components-in-an-undirected-graph",
+          "practice-min-cost-to-connect-all-points",
+          "practice-evaluate-division",
+          "practice-critical-pseudo-critical-edges-mst",
+          "practice-greatest-common-divisor-traversal"
+        ]
+      },
+      "sheetBefore": "sheet-merge-groups",
+      "sheetAfter": "sheet-merge-groups"
+    },
+    {
+      "id": "recursion",
+      "append": {
+        "resources": [
+          "practice-balanced-binary-tree",
+          "practice-diameter-of-binary-tree",
+          "practice-subtree-of-another-tree",
+          "practice-count-good-nodes-in-binary-tree",
+          "practice-decode-string",
+          "practice-insert-into-a-binary-search-tree",
+          "practice-delete-leaves-with-a-given-value",
+          "practice-reconstruct-itinerary"
+        ]
+      },
+      "sheetBefore": "sheet-recursion",
+      "sheetAfter": "sheet-recursion"
+    },
+    {
+      "id": "sorting",
+      "append": {
+        "resources": [
+          "practice-3sum",
+          "practice-meeting-rooms",
+          "practice-4sum"
+        ]
+      },
+      "sheetBefore": "sheet-sort-java",
+      "sheetAfter": "sheet-sort-java"
+    },
+    {
+      "id": "greedy",
+      "append": {
+        "resources": [
+          "practice-container-with-most-water",
+          "practice-valid-parenthesis-string",
+          "practice-merge-triplets-to-form-target-triplet",
+          "practice-dota2-senate",
+          "practice-longest-happy-string",
+          "practice-maximum-subarray",
+          "practice-maximum-sum-circular-subarray"
+        ]
+      },
+      "sheetBefore": "sheet-greedy-proof",
+      "sheetAfter": "sheet-greedy-proof"
+    },
+    {
+      "id": "backtracking",
+      "append": {
+        "resources": [
+          "practice-word-break-ii",
+          "practice-partition-to-k-equal-sum-subsets",
+          "practice-combination-sum",
+          "practice-n-queens-ii",
+          "practice-matchsticks-to-square"
+        ]
+      },
+      "sheetBefore": "sheet-backtracking",
+      "sheetAfter": "sheet-backtracking"
+    },
+    {
+      "id": "dynamic-programming",
+      "append": {
+        "resources": [
+          "practice-best-time-to-buy-and-sell-stock-with-cooldown",
+          "practice-house-robber-iii",
+          "practice-integer-break",
+          "practice-burst-balloons",
+          "practice-stone-game",
+          "practice-longest-turbulent-subarray",
+          "practice-stone-game-ii",
+          "practice-stone-game-iii",
+          "practice-jump-game-vii",
+          "practice-decode-ways"
+        ]
+      },
+      "sheetBefore": "sheet-dynamic-programming",
+      "sheetAfter": "sheet-dynamic-programming"
+    },
+    {
+      "id": "intervals",
+      "append": {
+        "resources": [
+          "practice-meeting-rooms",
+          "practice-meeting-rooms-ii"
+        ]
+      },
+      "sheetBefore": "sheet-interval-ops",
+      "sheetAfter": "sheet-interval-ops"
+    },
+    {
+      "id": "bst",
+      "append": {
+        "resources": [
+          "practice-insert-into-a-binary-search-tree"
+        ]
+      },
+      "sheetBefore": "sheet-tree-orders",
+      "sheetAfter": "sheet-tree-orders"
+    },
+    {
+      "id": "topological-sort",
+      "append": {
+        "resources": [
+          "practice-alien-dictionary"
+        ]
+      },
+      "sheetBefore": "sheet-graph-walks",
+      "sheetAfter": "sheet-graph-walks"
+    },
+    {
+      "id": "dp-grid",
+      "append": {
+        "resources": [
+          "practice-longest-increasing-path-in-a-matrix"
+        ]
+      },
+      "sheetBefore": "sheet-dp-grid",
+      "sheetAfter": "sheet-dp-grid"
+    },
+    {
+      "id": "dp-strings",
+      "append": {
+        "resources": [
+          "practice-word-break-ii",
+          "practice-regular-expression-matching"
+        ]
+      },
+      "sheetBefore": "sheet-string-states",
+      "sheetAfter": "sheet-string-states"
+    },
+    {
+      "id": "bit-manipulation",
+      "append": {
+        "resources": [
+          "practice-partition-to-k-equal-sum-subsets",
+          "practice-minimum-array-end"
+        ]
+      },
+      "sheetBefore": "sheet-bit-java",
+      "sheetAfter": "sheet-bit-java"
+    },
+    {
+      "id": "math-matrix",
+      "created": {
+        "id": "math-matrix",
+        "title": "Matrix algorithms and integer mathematics · external practice only",
+        "group": "dsa-core",
+        "order": 101,
+        "prereqs": [
+          "arrays"
+        ],
+        "skills": [
+          "arrays",
+          "integer-arithmetic"
+        ],
+        "resources": [
+          "practice-rotate-image",
+          "practice-spiral-matrix",
+          "practice-set-matrix-zeroes",
+          "practice-plus-one",
+          "practice-reverse-integer",
+          "practice-happy-number",
+          "practice-multiply-strings",
+          "practice-detect-squares",
+          "practice-add-binary",
+          "practice-range-sum-query-2d-immutable",
+          "practice-excel-sheet-column-title",
+          "practice-greatest-common-divisor-of-strings",
+          "practice-greatest-common-divisor-traversal",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-powx-n",
+          "practice-transpose-matrix",
+          "practice-minimum-time-visiting-all-points"
+        ],
+        "cheatSheetId": null,
+        "checkIds": [],
+        "drillIds": []
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "sheet-index",
+      "previousVersion": 1,
+      "previousHash": "sha256:04e7c1ec08c69f4001e2b1ed218b9425012888e65ab7fd4abdedde910874f55a",
+      "itemVersion": 2,
+      "finalHash": "sha256:5569e4f8617e7e79c300995a2f92e6f1000dba90e82e74ca00bd5d66caea53f3",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:84579e186119c9a431a24f5fdf061b4d69d4051179bb413dae90bd0afde381e3"
+    },
+    {
+      "id": "card-window-fixed",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4e1a9187808f30a574b06855dd579546d71cfb6741fc195f471dae186962462b",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:126b5a257921e9c36fc045d6bc89b879ac6da41d0eca5a1ca8247524ace2b3e7"
+    },
+    {
+      "id": "card-window-valid",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:2a727d3d2933a93eb21a9c5b40faa2e4e52a5ac474e400aae35f3888db9ad884",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:b4139136998c33df465fd43b9c41bd349ec5f3daaa53983e0dd77ec5a263480f"
+    },
+    {
+      "id": "card-window-cover",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:dfb4dde970f0f0ecbd5dffe25ee6e901d3e4afa0b5af049770a42a7ae606b1b0",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:cdc7777f591454f998a113c516c137779d7186ba99d273adb0ce15421072fecf"
+    },
+    {
+      "id": "card-window-count",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ad7c37df6434cd0cc8e4414284ffb8c404ee31068dc9f33b63ab1c552100a0fa",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:a2a683dd5d721141a514a8c6748ec15f1b737214811ef25497cbf9a7041a108b"
+    },
+    {
+      "id": "card-pointer-discard",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:585e2558d1a78df68470831538b002c506f03fab9076abb4e952e02c3dc22317",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:f97268c14a175c01fdee05899f7d39e140d85d5bdf6a5b2d4b5ac75181289f46"
+    },
+    {
+      "id": "card-pointer-triplets",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b53db01602f1df9f3f024c3a5bcd6531796bb9055d6f342f30ba1054cc293248",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:7de95a5846565d80a581615de174affda5bbbc77613a00d189e4e9d6103c49ca"
+    },
+    {
+      "id": "card-pointer-write",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:01f16c5c692a913bfb13d4cc086a7d04fc24c1d29d922bf84e6fd56fa1abdd57",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:99cc62c3050637681136f48f4c91245a02d5ee6f66cad8aa908cc97dac599787"
+    },
+    {
+      "id": "card-pointer-mirror",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:9f575af9f40d545c0a7e5baef143dafd8c625890131e1298015713f9988bb8b6",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:1be54b23580e0c49a3cdd2f7480904937d437e211e4ddde387c06abd0d694202"
+    },
+    {
+      "id": "card-array-growth",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:30b2e5d3ba3d81fff55800ca0a28ec5fd3cfd5855273f0830883776bfc5e2d1b",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:db73a07a222d9e40c7fc57a453f09348996637ddd3d8f55770efe94969ff2abf"
+    },
+    {
+      "id": "card-hash-partner",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:73eb088ba509e9e975f10bebf82fc38c9b6ac1d2a0aff11ead823ec17b510e8d",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:55ac923ad8a10738d3b4a68ed24cd0d936226cb3e6076ac2188f17fd98cb4d53"
+    },
+    {
+      "id": "card-hash-group",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b6eee55649717a4a54d6dd7ca4599c7401fd2623c7e9887d6ff3b4b862de3d3e",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:e2a3c80ac2cc7767b55a77b14e0bea9e69d254631fd894b9fa2ebe4eb4d32a02"
+    },
+    {
+      "id": "card-hash-runs",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ba0c92c801a2331e17453c8d020900c0eb1892c7bdbcc1f90c6ebf80d97eeb7f",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:d5d72e7f48729e678be68e030334751a06c0d34483fe6ee673af7c6a34c72ce6"
+    },
+    {
+      "id": "card-hash-probe",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:9d3829023958a6e237b4e0b65c0ff047cd71df7d22e0b51e6623455838e5aacb",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:f538befac14b98d4a6b7a133d2cc40bd4236cdaa2d9d623c084b4ef25a778000"
+    },
+    {
+      "id": "card-prefix-count",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:7781b87e512bb38bd7af3bf9941a6be98684f47753f52fe4f3628488679d4e62",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:a14f178f35619218068268d85a45c24b1af4fa4e94ab9cd5225ab94e0e5650f1"
+    },
+    {
+      "id": "card-prefix-products",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:0eacd269cefadc797c4d5ddcb712174d82a6a699c391fa3cc678a6f14caa901e",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:74051306b4e667c6cdf6c9b57cb936bd9aa9cafff110b3d2a6bac689e6bfda51"
+    },
+    {
+      "id": "card-prefix-grid",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4d2573b36d51e94ce193c315cb0d802cd792329abb652700ebb1bda037f8e282",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:9cfd618522866321426a750be172a57271e6191fcadf5e4eb8d658abc0ecc30c"
+    },
+    {
+      "id": "sheet-window",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:d6e2af8655672ef7fa6a61a1c53e3e481649d3859efe1ea2f1017979aef70998",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:c046d4ae08028bd922086e556eebefb2f90e93a60fbd391e87e580f1b6763b7f"
+    },
+    {
+      "id": "sheet-pointer",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e3046fd604a6ee4616f1ca78115678875fa00a7189f98aa8ce3b511608972192",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:9243e47fcc3dcc54e327ab45c74aa0ee7d84ffd7a4a922118d90b005415b9735"
+    },
+    {
+      "id": "sheet-hash",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:14de10e37c03db08188bd654baf46fa5d5c5dd9fd75931d2f1154868c1310d60",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:ad2ea7131d57ae82ff3046c59ef6302c1fd5ba9020da2b260f8096091c745e28"
+    },
+    {
+      "id": "sheet-prefix",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cff7b8a0a1615dee5cdccd6ba44dfaf924ae6e4efe993373c9772be8d7fe5726",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:25a12e560801423ab3b766e606f45af5983d0fc0364a7b6fa06a1dacfa0b2c91"
+    },
+    {
+      "id": "practice-longest-substring-without-repeating-characters",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:abf2fd497ec7d568dd04a7b72718be8282d5ebb3125c9001be1910fc581d4a5c",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:1bf076fd627ecc7ca4b45ab919a87a42de2d0cb4c27855f11dd17f51185a0348"
+    },
+    {
+      "id": "practice-container-with-most-water",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:3773fc17545a28b3686d0e00ce7f30a81d1005d9c41d9881af3a4f6a09a0ac53",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:74177523ac39ceb67ff33e1a2a31bc893e1ac8a9df81f07acf20f2af90916100"
+    },
+    {
+      "id": "practice-3sum",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:f49eec13176b6f92ecc8007a5330c362dc8dfbec298b006c3f3c36065e0c6230",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:2e91f576539524b627929713bebf65355b8dc61a5af89b022d0f0f0e7e62befc"
+    },
+    {
+      "id": "practice-valid-sudoku",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cbddd1aec04a47f7954efc06ba428964c2bc88d674066bc902a91056c1b2b15a",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:2f25a85b46a8bb4d00cb478f91ea88f03b794b6dc9e720eec7eb801319f6c6af"
+    },
+    {
+      "id": "practice-group-anagrams",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e95532010f8eb26100e0cc5f3b64416f27da83abfc600c55f42d023be95b6570",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:e4e40cd879b58e28b4af92856b63ab35bc2da7c9d37a396a769cd3d1f3d629ac"
+    },
+    {
+      "id": "practice-minimum-window-substring",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:86cd70c663812b1f7ce0dab16f7e5fada4f24a65b263986e7d8b6ebed31bd9c8",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:dc0fe189b8cf1560d18fa43f5ef2b8c57f6571f126e7980c2eb18058dd1fee72"
+    },
+    {
+      "id": "practice-valid-palindrome",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:3c43d4a0518090fff7be8def176f04004a8c733b49c8d150911236397de0d84c",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:808c15e0693ce7644f72ff548d43cbe8c548baa8d1a96d7303feed9eabf9b72e"
+    },
+    {
+      "id": "practice-longest-consecutive-sequence",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:845ad9307a1476b42a300f83afac237f3cf39fd31709ef5244150a7d9b2d5f4e",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:b1d634fdb8b743c7506e266838fb5dadb12823a3fce0bb69fb4590bbf794e7fb"
+    },
+    {
+      "id": "practice-contains-duplicate",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:04671fd2dd5e4e6e43ede0769abbbc8e0807b18e3ed0ab0673de9ee4f0266a5e",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:ba73ec11c3e19b110ad5ba2be0e1d509ed4b4f0496b6c8d46a576c7908cd30c3"
+    },
+    {
+      "id": "practice-product-of-array-except-self",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:0f6a8b542fbe2675531cc14d4bd183d36e5d2a49b47810cd5387129bfc4528f8",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:138fb000ef5a1dec4037b30cf2a2aee29bd20b4a9944a48e1a795fcd79b74037"
+    },
+    {
+      "id": "practice-valid-anagram",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:deb87ae87a866e15a8522481ab4069ad01e97716d0f9d3eff19c7991800ddd95",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:87644517dda9f319b3c4d067c95a4e09631caf95f5ff9ea07e04c9d702ca494b"
+    },
+    {
+      "id": "practice-longest-repeating-character-replacement",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e422975ba5be1a512d686314cf8c23b70e8726d42c41da259d2f5f416792e0a7",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:d1c8bb83ce346af378bb552b89ff983fe4e9a28b6d2592fcf89bf8efa3d2d6b1"
+    },
+    {
+      "id": "practice-permutation-in-string",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ddce0b8e120698fdc5a0021654752e8bd8bb4d7467a27f43bbb6a49f080932ba",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:878a52f5fb6c3dd7c9b836edfd8d2d4509c59c778fddede0deb3366be51c71b4"
+    },
+    {
+      "id": "practice-rotate-image",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:fc38183dab989ea3b7e963b7b5dae168975a231f59e4d6ebf90b4a71c2213f03",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-spiral-matrix",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:7b50e47bcbc824f27f2217c5f6a19b2d2f475ee4f63416b2b8c833afd2888ca9",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-set-matrix-zeroes",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cc834e39d05605f009714f675e74346e614a9b769482010c166ec383dfd0df2b",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-balanced-binary-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:349b596bea1bb5e802c8ab04661b3f9724af3a0d2ae5935c00119b0c1c88cc7d",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-evaluate-reverse-polish-notation",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:f5163edb9b3b35a8b23e1c1844a82b4e682ddd244d9f0534fdb3869cb7f3464e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-min-stack",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:369fc6aba5414d13539bd5b69a107000a580e12e37b63250a6c46fefd77bef11",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-diameter-of-binary-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:0fc3ce6ebd9145cd479ea31f88932a5b21d2017b6577ffb079dce6d6f07d92ec",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-subtree-of-another-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a27fb773c491b348d0b7d22e2629dff4296fd3d95be2704e24d35d53a13730ca",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-count-good-nodes-in-binary-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e81153e7d457e2039df7c7662a4e3bee68104f7b8c861554d043879c5d598773",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-add-two-numbers",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:420fd386762af4f4fda10f20772425bd2ddc3f3fe8bb8326b794ef382594e2d8",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-plus-one",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:2a07d593da015de338854be9ddf0011309bca193fd2d9aa0157807eaf6dfb083",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-surrounded-regions",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c1fcc5d33ffc8346c3ce94d97e0660660eff68d37a1660109690484f2d49ad5d",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-graph-valid-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e468f55afba31272468c53e2336f02956883ed0cec0bb7ef673097e5125b5781",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-number-of-connected-components-in-an-undirected-graph",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b6bc9818a57510e833dd286ea53d912d8fa9dd0f2af455a6c3c91925a3755ae3",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-pacific-atlantic-water-flow",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:68df72fb84b408277da4c38b5d211e247e28206e6431779868c1bd9429106b4e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-meeting-rooms",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:18b8756050df3f927e96a57c7a4944dce7c19597d853a9566385a319303dd180",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-meeting-rooms-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:53cbb2856d0a627bca13074397f01102e6fa87386e67b2a9bfa2a2d9ee8ddf17",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-remove-duplicates-from-sorted-array",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a8c4d737abd36bceea032442c105668a4b7118b340aa2f3a6c254c32c7b7a798",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:1f77dc1385bd0be9c37488168641f5b8dc3043a5807e733b45e7533080c9316e"
+    },
+    {
+      "id": "practice-subarray-sum-equals-k",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:3d4be955a43a3e5d1fdd8da2d50f5602adc8c2f957e303c690767a4cc557cd9c",
+      "source": "CP-LINKS-97",
+      "designerHash": "sha256:730fddffd3e728e55247803843513071f97eacc74857c54658041fba2feed66e"
+    },
+    {
+      "id": "practice-reverse-integer",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:943c23031dfa42dc88d0ada56eb7afc8b06962cc97921e8e510b8a87b65be309",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-copy-list-with-random-pointer",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:57ac95c0fb27d37e4dcc8be600be7b0e7ad8cba8401aa259d9311b3bb2b1e76c",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-happy-number",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c35b3ab869123b1f4f44fb8692e8fbdcef0da0c1b2a130083d1598500ee54f0a",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-walls-and-gates",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e1ff53d8fba90e253459da4dd90076cc2cc307899f5a5244a73cbb6c88a8e37d",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-find-the-duplicate-number",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a8d58249b396ebc9b5411710818033460c9f36d21ffb08a26368187614d8dcbd",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-min-cost-to-connect-all-points",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cb1720e176b9cb992ab58d5c91fd7fb64ce4f0b1506dd11a7158587c42743683",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-multiply-strings",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:42de055677b4797b44cb58ab59887d71c742336129f3d41c3621257a9614414e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-alien-dictionary",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:2d7e92fe287539e93074cca70787ef95eacb1157c7148a1a93d1eb2b5e0c07c3",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-encode-and-decode-strings",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:29d9c25a7b5b958b605d1265cea9d827c6af230f0f84f41b73646d4d23574d45",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-best-time-to-buy-and-sell-stock-with-cooldown",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:fced4d497f2908668e6ff98f419f4fc02f20811526cf1e1794c44c95f20eee32",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-longest-increasing-path-in-a-matrix",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:116b7acee7d88a7568e58050a3fd5cf0601cc73018e480a0ae1d3464e0f11077",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-design-twitter",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:7e7be1e2138e4ac050c119e5fc7285eadea90870ecb71a94146d91741a618a06",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-valid-parenthesis-string",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:bdf6daaabae8493e1c3737561fa60a944af459d40d94274e3bd3288c30da40b6",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-merge-triplets-to-form-target-triplet",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c0174783c071aefc61dc5392c8473841b845f127a32a34f1d091738685662d50",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-detect-squares",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b5b25c9df525d656d608afd3d905ae0a156d8e6709fe9c04fd44829690e74657",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-roman-to-integer",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:2d248e2269bce0aa4b93ed18fb6b08f9c8e4672de0f7acef6e3e0645be6d02dd",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-add-binary",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:1548d4a4e13fc41a9b86d20cbf9312f475cab6554f05f21cf21ad482101fbdaa",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-simplify-path",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:15e966f49ed9d75732c5d3b9d1d2682783534646aeb946983572d1effb9e5310",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-reverse-linked-list-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:81a6ac7c52aacd8e9cf54ce2df780cee881123d03987cfa92c855d160867e567",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-word-break-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e674184ddbda1291c0958760c044d980721f657dbd901b9b1a518da90d8b5e75",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-binary-tree-preorder-traversal",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:46735def8c26fb1e63bbcb509c168656ea831b1b91747003c0c1beddd7223c55",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-binary-tree-postorder-traversal",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c843811e093828a4ea1d2607d590bbec3ed96fb67df22faea1200292b578fd0f",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-majority-element",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4dc3e6aeffa7ac51054151106ba6555f89a198db2ce9954aee0964af561a5e53",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-rotate-array",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:5ae12186345401dc6838ac99111305b9169e245843540d2e418c00be3196b4a1",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-contains-duplicate-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:df09125c18697d9dc6e76253517878ba568bbb07a5e17b6dc3bb7509f85cea8a",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-implement-stack-using-queues",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:0a62b1f95408a62df772159e9196f63d5c197e32c6cc54d6df4c6659cdae666e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-range-sum-query-2d-immutable",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:54b840285c2985b89772c9b712ca32e6b0cd4cf6088493c12b01221eff9f1891",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-house-robber-iii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:78d8916ea74787fbd05f5b8c8e508522ccd28422ac30b350b102a1984dd55d9b",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-integer-break",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a993760dd92b5f25f6c7bb4b30b4181e5651905ffe688b2788ab7c2fde069cef",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-decode-string",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4dc29c48d769daa59fe45f0fcbff1c318fbe963c36456a76cd63a7ebbc862a7e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-evaluate-division",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a95501078709d1c854df8f70309377661481d44cfb2fcabcfcd04b0d39b8b1a4",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-valid-palindrome-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:83cf0b453caced59ff44b739044f5d62fa588cf60bfd23224609f4f2e1b27af4",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-baseball-game",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:1cc3938532502c430c4433674a43dc1bd97b7a69460a96b63b4d7736d3e14047",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-insert-into-a-binary-search-tree",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:935630a3247e77e0acc192fdebcfdc89696831dbee7746ddd4ecb11d948f9bbe",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-design-hashset",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:72c23cade495651b70884378867c4687ea9f9c49af4b32fddcc9728d80e9383b",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-design-hashmap",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:84400d9f5a328eb373f6724123df4d884a4afe6861c4558e30b9b421beea324d",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-asteroid-collision",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:05dd81a9cc84ec5a7b8a74889c8b81ba634c46980348a8d6943eb45072043c52",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-open-the-lock",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4b1062cca41e9c2a033af15370d4f9ace249911fcb6762c7a52dc9b6d04344e7",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-verifying-an-alien-dictionary",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:7f348b2aeaf52f5a8af905c20865b72ae133b28b343d49c0d51787157c779a3a",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-find-the-town-judge",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ff917c9f20c08df252023c3e205fdd5f16d48a57247dd576ce51f512b267e087",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-delete-leaves-with-a-given-value",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cb6e05db68019f485f03fe665d044e3f8108c3abca7bcac3d737907ea26fe0eb",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-merge-strings-alternately",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cbea2b170af2f3ebe8e839163238d57aecdf2828e5a4f75063dbbf5da10c6c59",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-concatenation-of-array",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4727ef4339a9d44495d885c175fd0287885fb034323a74668f4174724888bf26",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-regular-expression-matching",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:24586f9f1585c839ba2d408315cbf0e0d8e10d135160f108154fd1ac9df3cab0",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-burst-balloons",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e1ca3977736c620ade7a937aa8aae265d5ce07b48f103f131b3100908b2728e3",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-reconstruct-itinerary",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:dcd321db426980ebe4e271c534f987143cad6403fdf0d41906d40767be1821a5",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-4sum",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:6309b9902e2105cb26fcd8cad4c4f6b135c7749a6616677f6392455dfecada03",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-first-missing-positive",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e5e1822140c348db86029d34bc5bb71c818ba253ceec5ca9ec0e7d520c5554c8",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-excel-sheet-column-title",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b1180cd9b2880643c7aba3faf68229e21385c9dc7e8e077f4494c4b822972289",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-majority-element-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cc066ce4f485da998836255ab31f8c7a75b3cbf168518859663cb41aea964306",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-lfu-cache",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:5db6c7718a8cc6b5b0fd61ff42832004ba66cb8f10d37b4ced30fa6b54b12d03",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-dota2-senate",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a75e7eada0442406007d36e99aa5b3d3debaf4baafbff78d6ef3fa71993b613b",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-partition-to-k-equal-sum-subsets",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:97cb29912d00ad1a8e5a54595933aa60357cbe3b942de9fd558dc3f60eafac05",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-stone-game",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a99d52dbaf1103ddff109b5f2c0296380e4f400faf7e666afdaa574688670a6d",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-maximum-frequency-stack",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:93f9890ccc1f2a361f4c85466e9427c6e95500dc190d9a732bd0e1cb290a50d8",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-longest-turbulent-subarray",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:8b01fceffb58de1a1ddd909264dfbbafafffbcb716d983105ec4f8e43a821851",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-greatest-common-divisor-of-strings",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:00d9bd7eac81091ce21c8eb73a96ba4044ec6d41fcb80ef79cc726292d5e1e46",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-stone-game-ii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:963233b2f91ccbce30185e795e4bec0734d4ef8c2419d1c29b7ca7decf5dbf85",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-longest-happy-string",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:285b65ca2d0289ded130ecb9463ba57e1db335426b03596a07a0aba6d9c1a189",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-stone-game-iii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:9a3b9eceda3a7b814684a3250f2310ee4eff4b3dea603c270c254a3167ee9c5c",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-critical-pseudo-critical-edges-mst",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ce779d647a4eac0fd598990e13cc221ba8040862d161c88bea15a491106b5b31",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-jump-game-vii",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:5954077a2045c6f727140cedf17d4eaa5882fb8d9a7c587edfd0845fae397f60",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-greatest-common-divisor-traversal",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:158be5f0934f4c7a502b14f7b60f9361cb46021cadc9e96d44a827f6a7a74413",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-insert-greatest-common-divisors-in-linked-list",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:304db7dff471c90cece8a7ec1d05ae1e96875b3862f5a9d0fde45361d90cab6e",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "practice-minimum-array-end",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b658d77d10b9ae02ff4aff89c129bbae5d20a73dee62600a5b09125f3c4e4e60",
+      "source": "CP-LINKS-97",
+      "designerHash": null
+    },
+    {
+      "id": "check-sliding-window-05",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:468ce1404a6569e1be4a0a399280d44e7e9b231ea5792c4fdf780678c8179a81",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:f3c60b659cd8046a056528f417d266ada1b4e739d5fb9ad407c904d168f5e901"
+    },
+    {
+      "id": "check-sliding-window-06",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a6f51e0d8d245d3b459a8aac717c9464d041d9c06b298c8d064d8d4a35d14ba8",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:ba6ec3dcc45cf09f1514c9e434ded104cf7c6b7816d6f7055d71ddb59b2be890"
+    },
+    {
+      "id": "check-sliding-window-07",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:67a97eabc3a4f319bf3371f302bb5dc7c33c746bcc2dbab60c24ebcd7bdb13d0",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:ef594f66e5d3270cce3c2e676512bcf5795e3bd2a6e7e053abbb8c3968c613e9"
+    },
+    {
+      "id": "check-sliding-window-08",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:37cfe85579b109c26f8d26a98bf4d647e48d0d39a358894173f1f544bb19d9ed",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:18282c3b523296af9eaf2c118a6474472f9d0bcea9a4a8468c17b81d989a99d9"
+    },
+    {
+      "id": "check-sliding-window-09",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:abec0921fd50bed5a1c24c2f1c62b288f703eae8cf898aa0cf0ddcdeb0b3b01c",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:5e6b22f2b9929b97602c45a6bc8a1af26b2e4b8109e88f183115ff9ff0294066"
+    },
+    {
+      "id": "check-sliding-window-10",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c34e4af3257909b125b22d38fbf3c593b3bb10897ed5fe5e44fb3907cb23b43b",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:74ae50af20504aa635fe8e65eb1901fa21db1f220477acaa764cd448d4631e0a"
+    },
+    {
+      "id": "check-sliding-window-11",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a36196e68fcc900eb4277ca685e00c9781e0cb7e0eb09619166282f70ccf1fc0",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:226a852fc6c16c72e3245d8b142e4b4498313a8585e050cbcc066b241281af32"
+    },
+    {
+      "id": "check-sliding-window-12",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:a2244262ce78e0d8bc8becf3941a985968682cb6a709baf67d2b40183a6e27c9",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:aefa6c16a198c0ca0acbe2971f15ea67bb18ca0d2c70bf4bcd4c51274921bd00"
+    },
+    {
+      "id": "check-sliding-window-13",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ce266d430ef1e9c4e7da60bf736bd246ab6d8dd0cdba9912ce70d6dfff1a9683",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:cf535b206277fafedd0cbd649a4e17acd402bfaa9872b0f2b6a6830d4110a8e8"
+    },
+    {
+      "id": "check-two-pointers-05",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:59257854a36c6cb24814628218b1832167927956f4199788ddb821868d9690e2",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:d0c40aa81bc92a9f623f45f84d84c4fc64364b3b62aea2abf05f45f8295c5826"
+    },
+    {
+      "id": "check-two-pointers-06",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:5cee1397250265fc3ee26729a280be2a10102cdbba543cf93123fd65b39b4ee2",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:23eb4c8868a9da87b424adf116dde73d12fe2f7fc78c04211aee5cff84453a35"
+    },
+    {
+      "id": "check-two-pointers-07",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c5a8f862a938ce245a8a089a77c13c41a218fd9074b76c75eb64308f7b8a08c9",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:20817ee9bc39976bebac5946fb32d28aa316b23eefe84ab3d6997fd2dcd3ddd3"
+    },
+    {
+      "id": "check-two-pointers-08",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:6bee6bfbffa9962cc5386dc7449347f2d22faa24c60eb060ca5d258698918894",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:052967d812b21a43a19e0bdf1065e73769c6cd7913afe2148bb757b498b69bf4"
+    },
+    {
+      "id": "check-two-pointers-09",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:33ed9f55303b18b13167ffa71454bf973f7bc69b6aa29ab895431b668270bbf0",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:bdcd99307f85cba1dcd756f48cc3d89763c9eedf5c07ccc4d7f887ebcade1ce4"
+    },
+    {
+      "id": "check-two-pointers-10",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:f4c3974ab0c5470b4b8040e34c66f4d7841b32cbce4e87a303e417de242a8f06",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:fd1f00a3f9823ab0c79c2d20043dd277cbf8847fd57747ae067283717017ae55"
+    },
+    {
+      "id": "check-two-pointers-11",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:1abb54da3d143e8fbd114d22f3d82b9f2dd24f5ebfdde1f3479e9adc24408806",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:c8e8ff96c1111fe70a50b96272f22becb90b568b99db2af744ce38bf4f1323fe"
+    },
+    {
+      "id": "check-two-pointers-12",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b6c0007b0d68d1b0954f0948c91246c56f95c73ea41912b6d9ab9b107c9e6605",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:f3ca5216637a28f8c6039af20ea7459029b2754304313a800fc018a1e74eec35"
+    },
+    {
+      "id": "check-arrays-05",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:6faf2b4af88c2ae23fb52f633029f6cb48ed8fbbdee36b8376f293ccb86fff69",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:d25624ea92300b432893d51f04b8088c5751675e8fd21f49e71a83e9382382bd"
+    },
+    {
+      "id": "check-arrays-06",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:5776b842699a04cefb527fd98623ca6c46c73b6b815e3f7c86b08acfc4aac439",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:8c366183099870766c1a24021feab425f62c7c278a0f5d5417e3e61b436ac00c"
+    },
+    {
+      "id": "check-arrays-07",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e2c4d51556a7c9c31f797931bd43ce85a23708f46144c11cb3f95fa129699ad6",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:cd6659c0b68efa9a0baec3ada90e55ebff3e643c60f7682dc8088fbaa02f1114"
+    },
+    {
+      "id": "check-hash-map-05",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e397ae72941db743a2266db5323ae5ecaec5f9ede9d1dcd40991ddc010979e17",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:6779b26e041410101e7242ce9b9cf5a46f01e16c72fe0ed09c15e10e304766a8"
+    },
+    {
+      "id": "check-hash-map-06",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:4c873bdfcbb640fa17f34063f736afaeb7ff46619d7adb3c3d2f1a94304609d2",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:4963a5868bd807adcf661bb5b914310031678c154461f08bad81bc56e6385d2c"
+    },
+    {
+      "id": "check-hash-map-07",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:f8afde73ca0e84fdfc15a6aef7b0f6e5e88539c86ca115563194cb2ae418e778",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:401ef3582381529d9137a232fe474d53e5698ecdac5432f49d4bbb1dfabe32ed"
+    },
+    {
+      "id": "check-hash-map-08",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:d4b47db53532f685a646ac4832a5ed5744272ddb2594d9142af4c08935248988",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:ff7a42acb96544ecd5f6609b8a11dd21c86067f09ef22ec56c79f3e751f3f45e"
+    },
+    {
+      "id": "check-hash-map-09",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:aab77438027bf1d13f9955ab13f635c7da9eaa31b002d18c20abbd55f314bdab",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:a60246274fce43483a931bd8ed1b26c64919a03dc271cc2377aa92ff812ca107"
+    },
+    {
+      "id": "check-hash-map-10",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:9c90bbd370b170dff2a26f0cf10561cc0b50e0dc31f6c00b8f5581220b0ddd3a",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:3fe56dfc63fbd345d34b0f0efa4fb6d49fe0041d0be2ff975b344333e1036987"
+    },
+    {
+      "id": "check-hash-map-11",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:cb820b440b6cde866b13cf9f5d88d74fa18e52bc8ad04b8e03b62c2ab36e4ee2",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:3ea79c57c9dc3363fa0c230b329b5ec17f7d38f0c91b6612191437270b19f238"
+    },
+    {
+      "id": "check-hash-map-12",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:318b14ca7f1836b6ad1b731ebfffc901fa181b18714e8172c74c8a162da8d224",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:e0e70e84d16fb5edcfab2a79822a17548afebf6ae674b37574d8c9f912d7e060"
+    },
+    {
+      "id": "check-prefix-sum-01",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:83889caa6fd89277e1c180d89160517801b8766a312fa1b42fea077b4becf2e4",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:88c740bda21a4fcbe6550784ec5241cf06ab6e12625937d7bf07708cd57030c7"
+    },
+    {
+      "id": "check-prefix-sum-02",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:c44fe05b62627e6768eebb6264d58a5dd0ea40abbdfdda11ac5816527afb3057",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:174bbe6715cd6ba35d53dd0f6c1382f03c0132ad313bb3f8978301a67cce2ce0"
+    },
+    {
+      "id": "check-prefix-sum-03",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:3de22f6438f883182c5fb97ad06245e1e53a7172b75b66d3716a70e40da56f6d",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:35617e71c69018edce979cee5af432b76f8b8bece9a0c40507693c283552f094"
+    },
+    {
+      "id": "check-prefix-sum-04",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:1ca5e89ca2c05dff6b5a632de215fed93cd33bb904a670490bcbbe9de2bab727",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:34562991357c2a42bb8f57c84c07153ee91f8936fb004dcbf0c54f3961a91acf"
+    },
+    {
+      "id": "check-prefix-sum-05",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:0b6c2ebccf5bb7571a1ba28da537b11052a635f2476c3b6ed6687db8aaf14bb3",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:dc8360fc5fb38708909a5800f1bbbab1fb3606673224f280b385d19d27a9de3f"
+    },
+    {
+      "id": "check-prefix-sum-06",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:829042923dac924d0e482f41ea0d6f24f73c535e1e41157bd00e5a1c9bbe7c64",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:ee2cf21d6a0381bfd949217c6e457399538b8585f31a6ca5606b378e2c269835"
+    },
+    {
+      "id": "check-prefix-sum-07",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:861e976e98df567ead80339693e3a32774e8baad020c8c2ea9b58b7210f6d3ae",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:59f39d538e7976a47bdcbe54c3619bdc8d516695a7a4b8c5bcddc9d1ff0ed54b"
+    },
+    {
+      "id": "check-prefix-sum-08",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:e83a82f624365740d8723df5a361a9373a9fc3c980cc79f8e6624b9915005b5f",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:c0e260f5dc2b24f86531436bc0bc2afc26a1908e699a114b6b1ed940e6da7490"
+    },
+    {
+      "id": "check-prefix-sum-09",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:7cb15d78b61316897af03961db16a27bc7410fbf97c906f0beef76379b61e724",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:5042e2c4aa382302fefc67ef7f1523cb19e0bdfb8f8e6c6b80a97662258956bd"
+    },
+    {
+      "id": "java-35a-crowded",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:bd2b13503c606169e30d07bd10ee3f81e8e1f9565de66b8ed6b5a38d67c679c6",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:9cc756bdc578d3a1d097170bfed8ee10be4a53198c34a9610cebe66f410b554e"
+    },
+    {
+      "id": "java-35a-trim",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:db3d012d0f79c431b09fd06c11bafd6572fc9b845e68619d4238533aaf33c1b3",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:422a296b84a88ca0e41ef8cb756e1e245c1f7b88f62c6f5e03888c7fa4d354ff"
+    },
+    {
+      "id": "java-35b-exact-fit",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:b4de9eb9f6c33e2d0c192d34994de4d146ef5cf7ac13fc90935840cff3000d7c",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:9d84a502a1bf3e61d134e9cf7cb962d84ec65dc9a4260019cd5ac5df07799c08"
+    },
+    {
+      "id": "java-35b-keep-copies",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:95cea65f83ce36ad370e093e663f6a285920520a5ff379e3ef4ed2bf4c64e4d8",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:076d35593b9b13f7f4a896edf0315712392fcf616da82215d052bde7b90beb86"
+    },
+    {
+      "id": "java-35c-tally-list",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ed3a04d982680261589f9480363aded74f203e6dc4a784a27ffe0bf19142fab3",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:7f2461b681d09bb6dc3b9a5afc7494566b15d1675b54926661154451b24b6c71"
+    },
+    {
+      "id": "java-35c-route-shapes",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:3b7c7507fb87280182bfad8343e97968f6a7ec04f5bdd48005aa00bdc9378215",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:6416ebad64bbf2caa9e21983c7e22b6b2b2c4c01fd2754e8ef9fa0dfecf1cf80"
+    },
+    {
+      "id": "java-35c-probe-set",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:ad5fcdb6667fb1639f8bf1dff73044f7becacac18fa70e7f797e4f29ad4e37e7",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:f6787b0182fe4254df3d704bf5e3246659c8c05536e34d10ea38520cbeb917af"
+    },
+    {
+      "id": "java-35c-ratio-runs",
+      "previousVersion": null,
+      "previousHash": null,
+      "itemVersion": 1,
+      "finalHash": "sha256:9abd79ecc08eb09f679806ae727e46cdb7abf9a2cfdfd328eeb6c6afe34969fe",
+      "source": "reviewed LD-R7A",
+      "designerHash": "sha256:a4cb120790a983edc61703b54beaf64add992714f5add80c1d20542ee2f74430"
+    }
+  ],
+  "placements": [
+    {
+      "leetcodeId": 3,
+      "itemId": "practice-longest-substring-without-repeating-characters",
+      "kept": [],
+      "append": [
+        "sliding-window",
+        "hash-map",
+        "strings"
+      ],
+      "reason": "variable window with last-seen index",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 11,
+      "itemId": "practice-container-with-most-water",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "greedy"
+      ],
+      "reason": "discarding the limiting side",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 15,
+      "itemId": "practice-3sum",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "sorting",
+        "arrays"
+      ],
+      "reason": "fixed value plus pair search, duplicate skipping",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 36,
+      "itemId": "practice-valid-sudoku",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "arrays"
+      ],
+      "reason": "composite keys",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 49,
+      "itemId": "practice-group-anagrams",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "strings"
+      ],
+      "reason": "grouping by a computed key",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 76,
+      "itemId": "practice-minimum-window-substring",
+      "kept": [],
+      "append": [
+        "sliding-window",
+        "hash-map",
+        "strings"
+      ],
+      "reason": "shortest valid window",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 125,
+      "itemId": "practice-valid-palindrome",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "strings"
+      ],
+      "reason": "inward comparison",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 128,
+      "itemId": "practice-longest-consecutive-sequence",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "arrays"
+      ],
+      "reason": "set of run starts",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 217,
+      "itemId": "practice-contains-duplicate",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "arrays"
+      ],
+      "reason": "set membership",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 238,
+      "itemId": "practice-product-of-array-except-self",
+      "kept": [],
+      "append": [
+        "arrays",
+        "prefix-sum"
+      ],
+      "reason": "Multiplicative prefix and suffix scans, no division.",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 242,
+      "itemId": "practice-valid-anagram",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "strings"
+      ],
+      "reason": "frequency counting",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 424,
+      "itemId": "practice-longest-repeating-character-replacement",
+      "kept": [],
+      "append": [
+        "sliding-window",
+        "strings"
+      ],
+      "reason": "variable window with counts",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 567,
+      "itemId": "practice-permutation-in-string",
+      "kept": [],
+      "append": [
+        "sliding-window",
+        "hash-map",
+        "strings"
+      ],
+      "reason": "fixed window with counts",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 48,
+      "itemId": "practice-rotate-image",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "arrays"
+      ],
+      "reason": "index mapping in place",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 54,
+      "itemId": "practice-spiral-matrix",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "arrays"
+      ],
+      "reason": "shrinking boundaries",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 73,
+      "itemId": "practice-set-matrix-zeroes",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "arrays"
+      ],
+      "reason": "in-place markers",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 110,
+      "itemId": "practice-balanced-binary-tree",
+      "kept": [],
+      "append": [
+        "trees",
+        "recursion"
+      ],
+      "reason": "height with failure value",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 150,
+      "itemId": "practice-evaluate-reverse-polish-notation",
+      "kept": [],
+      "append": [
+        "stack"
+      ],
+      "reason": "operand stack",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 155,
+      "itemId": "practice-min-stack",
+      "kept": [],
+      "append": [
+        "stack"
+      ],
+      "reason": "auxiliary state per element",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 543,
+      "itemId": "practice-diameter-of-binary-tree",
+      "kept": [],
+      "append": [
+        "trees",
+        "recursion"
+      ],
+      "reason": "returned value differs from the answer",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 572,
+      "itemId": "practice-subtree-of-another-tree",
+      "kept": [],
+      "append": [
+        "trees",
+        "recursion"
+      ],
+      "reason": "same-tree at every node",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1448,
+      "itemId": "practice-count-good-nodes-in-binary-tree",
+      "kept": [],
+      "append": [
+        "trees",
+        "recursion"
+      ],
+      "reason": "state carried down",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 2,
+      "itemId": "practice-add-two-numbers",
+      "kept": [],
+      "append": [
+        "linked-list"
+      ],
+      "reason": "dummy node with carry",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 66,
+      "itemId": "practice-plus-one",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "arrays"
+      ],
+      "reason": "carry",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 130,
+      "itemId": "practice-surrounded-regions",
+      "kept": [],
+      "append": [
+        "graphs",
+        "union-find"
+      ],
+      "reason": "marking from the border",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 261,
+      "itemId": "practice-graph-valid-tree",
+      "kept": [],
+      "append": [
+        "union-find",
+        "graphs"
+      ],
+      "reason": "edge count plus connectivity",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 323,
+      "itemId": "practice-number-of-connected-components-in-an-undirected-graph",
+      "kept": [],
+      "append": [
+        "union-find",
+        "graphs"
+      ],
+      "reason": "component count",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 417,
+      "itemId": "practice-pacific-atlantic-water-flow",
+      "kept": [],
+      "append": [
+        "graphs"
+      ],
+      "reason": "reverse reachability from the border",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 252,
+      "itemId": "practice-meeting-rooms",
+      "kept": [],
+      "append": [
+        "intervals",
+        "sorting"
+      ],
+      "reason": "overlap after sorting",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 253,
+      "itemId": "practice-meeting-rooms-ii",
+      "kept": [],
+      "append": [
+        "intervals",
+        "heap"
+      ],
+      "reason": "concurrent count",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 26,
+      "itemId": "practice-remove-duplicates-from-sorted-array",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "arrays"
+      ],
+      "reason": "write pointer",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 560,
+      "itemId": "practice-subarray-sum-equals-k",
+      "kept": [],
+      "append": [
+        "prefix-sum",
+        "hash-map"
+      ],
+      "reason": "prefix sum plus hash map",
+      "placementPriority": "primary first",
+      "instruction": "CP1–CP3 focus",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 7,
+      "itemId": "practice-reverse-integer",
+      "kept": [],
+      "append": [
+        "math-matrix"
+      ],
+      "reason": "digit loop with overflow guard",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 138,
+      "itemId": "practice-copy-list-with-random-pointer",
+      "kept": [],
+      "append": [
+        "linked-list",
+        "hash-map"
+      ],
+      "reason": "identity map copy",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 202,
+      "itemId": "practice-happy-number",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "two-pointers",
+        "math-matrix"
+      ],
+      "reason": "Repeated digit state. Use a set or slow/fast pointers without linked nodes.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 286,
+      "itemId": "practice-walls-and-gates",
+      "kept": [],
+      "append": [
+        "graphs",
+        "queue"
+      ],
+      "reason": "multi-source BFS",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 287,
+      "itemId": "practice-find-the-duplicate-number",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "linked-list",
+        "arrays"
+      ],
+      "reason": "Floyd on an array-defined successor graph. Linked list is a conceptual analogy.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1584,
+      "itemId": "practice-min-cost-to-connect-all-points",
+      "kept": [],
+      "append": [
+        "union-find",
+        "heap",
+        "graphs"
+      ],
+      "reason": "minimum spanning tree",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 43,
+      "itemId": "practice-multiply-strings",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "strings"
+      ],
+      "reason": "positional multiplication",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 269,
+      "itemId": "practice-alien-dictionary",
+      "kept": [],
+      "append": [
+        "topological-sort",
+        "graphs",
+        "strings"
+      ],
+      "reason": "inferring constraints before ordering",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 271,
+      "itemId": "practice-encode-and-decode-strings",
+      "kept": [],
+      "append": [
+        "strings"
+      ],
+      "reason": "Length framing of arbitrary strings.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "premium-notice",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 309,
+      "itemId": "practice-best-time-to-buy-and-sell-stock-with-cooldown",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "state machine",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 329,
+      "itemId": "practice-longest-increasing-path-in-a-matrix",
+      "kept": [],
+      "append": [
+        "dp-grid",
+        "graphs"
+      ],
+      "reason": "memoized DFS on an implied DAG",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 355,
+      "itemId": "practice-design-twitter",
+      "kept": [],
+      "append": [
+        "heap",
+        "hash-map",
+        "linked-list"
+      ],
+      "reason": "k-way merge in a design problem",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 678,
+      "itemId": "practice-valid-parenthesis-string",
+      "kept": [],
+      "append": [
+        "greedy",
+        "stack"
+      ],
+      "reason": "range of possible balances",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1899,
+      "itemId": "practice-merge-triplets-to-form-target-triplet",
+      "kept": [],
+      "append": [
+        "greedy"
+      ],
+      "reason": "safe elimination",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 2013,
+      "itemId": "practice-detect-squares",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "math-matrix"
+      ],
+      "reason": "Hash counts and axis-aligned geometry.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 13,
+      "itemId": "practice-roman-to-integer",
+      "kept": [],
+      "append": [
+        "strings",
+        "hash-map"
+      ],
+      "reason": "scan with lookahead",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 67,
+      "itemId": "practice-add-binary",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "strings"
+      ],
+      "reason": "carry in another base",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 71,
+      "itemId": "practice-simplify-path",
+      "kept": [],
+      "append": [
+        "stack",
+        "strings"
+      ],
+      "reason": "path components",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 92,
+      "itemId": "practice-reverse-linked-list-ii",
+      "kept": [],
+      "append": [
+        "linked-list"
+      ],
+      "reason": "reverse a bounded section",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 140,
+      "itemId": "practice-word-break-ii",
+      "kept": [],
+      "append": [
+        "dp-strings",
+        "backtracking"
+      ],
+      "reason": "listing all segmentations",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 144,
+      "itemId": "practice-binary-tree-preorder-traversal",
+      "kept": [],
+      "append": [
+        "trees",
+        "stack"
+      ],
+      "reason": "preorder",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 145,
+      "itemId": "practice-binary-tree-postorder-traversal",
+      "kept": [],
+      "append": [
+        "trees",
+        "stack"
+      ],
+      "reason": "postorder",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 169,
+      "itemId": "practice-majority-element",
+      "kept": [],
+      "append": [
+        "arrays",
+        "hash-map"
+      ],
+      "reason": "counting, then majority cancellation",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 189,
+      "itemId": "practice-rotate-array",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "arrays"
+      ],
+      "reason": "Three reversals with normalized offset.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 219,
+      "itemId": "practice-contains-duplicate-ii",
+      "kept": [],
+      "append": [
+        "sliding-window",
+        "hash-map"
+      ],
+      "reason": "Bounded history or most recent index.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 225,
+      "itemId": "practice-implement-stack-using-queues",
+      "kept": [],
+      "append": [
+        "stack",
+        "queue"
+      ],
+      "reason": "one structure built from another",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 304,
+      "itemId": "practice-range-sum-query-2d-immutable",
+      "kept": [],
+      "append": [
+        "prefix-sum",
+        "arrays",
+        "math-matrix"
+      ],
+      "reason": "Prefix inclusion-exclusion on a rectangular grid.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 337,
+      "itemId": "practice-house-robber-iii",
+      "kept": [],
+      "append": [
+        "trees",
+        "dynamic-programming"
+      ],
+      "reason": "several returned values per subtree",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 343,
+      "itemId": "practice-integer-break",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "split choices",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 394,
+      "itemId": "practice-decode-string",
+      "kept": [],
+      "append": [
+        "stack",
+        "strings",
+        "recursion"
+      ],
+      "reason": "nested state",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 399,
+      "itemId": "practice-evaluate-division",
+      "kept": [],
+      "append": [
+        "graphs",
+        "union-find"
+      ],
+      "reason": "weighted reachability",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 680,
+      "itemId": "practice-valid-palindrome-ii",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "strings"
+      ],
+      "reason": "inward comparison with one skip",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 682,
+      "itemId": "practice-baseball-game",
+      "kept": [],
+      "append": [
+        "stack"
+      ],
+      "reason": "stack simulation",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 701,
+      "itemId": "practice-insert-into-a-binary-search-tree",
+      "kept": [],
+      "append": [
+        "bst",
+        "recursion"
+      ],
+      "reason": "BST insertion",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 705,
+      "itemId": "practice-design-hashset",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "arrays"
+      ],
+      "reason": "build a hash set",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 706,
+      "itemId": "practice-design-hashmap",
+      "kept": [],
+      "append": [
+        "hash-map",
+        "linked-list"
+      ],
+      "reason": "build a hash map",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 735,
+      "itemId": "practice-asteroid-collision",
+      "kept": [],
+      "append": [
+        "stack"
+      ],
+      "reason": "repeated resolution at the top",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 752,
+      "itemId": "practice-open-the-lock",
+      "kept": [],
+      "append": [
+        "graphs",
+        "queue"
+      ],
+      "reason": "implicit state graph",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 953,
+      "itemId": "practice-verifying-an-alien-dictionary",
+      "kept": [],
+      "append": [
+        "strings",
+        "hash-map"
+      ],
+      "reason": "custom order comparison",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 997,
+      "itemId": "practice-find-the-town-judge",
+      "kept": [],
+      "append": [
+        "graphs",
+        "arrays"
+      ],
+      "reason": "in-degree and out-degree",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1325,
+      "itemId": "practice-delete-leaves-with-a-given-value",
+      "kept": [],
+      "append": [
+        "trees",
+        "recursion"
+      ],
+      "reason": "postorder rebuild",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1768,
+      "itemId": "practice-merge-strings-alternately",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "strings"
+      ],
+      "reason": "two inputs, one cursor each",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1929,
+      "itemId": "practice-concatenation-of-array",
+      "kept": [],
+      "append": [
+        "arrays"
+      ],
+      "reason": "index arithmetic",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 10,
+      "itemId": "practice-regular-expression-matching",
+      "kept": [],
+      "append": [
+        "dp-strings",
+        "strings"
+      ],
+      "reason": "pattern DP",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 312,
+      "itemId": "practice-burst-balloons",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "Interval DP over numbers, no string dependency.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 332,
+      "itemId": "practice-reconstruct-itinerary",
+      "kept": [],
+      "append": [
+        "graphs",
+        "recursion"
+      ],
+      "reason": "Euler traversal must consume every ticket once. Generic reachability is insufficient.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 18,
+      "itemId": "practice-4sum",
+      "kept": [],
+      "append": [
+        "two-pointers",
+        "sorting"
+      ],
+      "reason": "nested fixing, long arithmetic",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 41,
+      "itemId": "practice-first-missing-positive",
+      "kept": [],
+      "append": [
+        "arrays"
+      ],
+      "reason": "Constant auxiliary space rules out an extra hash table.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 168,
+      "itemId": "practice-excel-sheet-column-title",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "strings"
+      ],
+      "reason": "base conversion without a zero digit",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 229,
+      "itemId": "practice-majority-element-ii",
+      "kept": [],
+      "append": [
+        "arrays",
+        "hash-map"
+      ],
+      "reason": "bounded candidate cancellation",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 460,
+      "itemId": "practice-lfu-cache",
+      "kept": [],
+      "append": [
+        "linked-list",
+        "hash-map"
+      ],
+      "reason": "frequency buckets with recency",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 649,
+      "itemId": "practice-dota2-senate",
+      "kept": [],
+      "append": [
+        "greedy",
+        "queue"
+      ],
+      "reason": "queue simulation",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 698,
+      "itemId": "practice-partition-to-k-equal-sum-subsets",
+      "kept": [],
+      "append": [
+        "backtracking",
+        "bit-manipulation"
+      ],
+      "reason": "Bitmask state is one alternative.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 877,
+      "itemId": "practice-stone-game",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "two-player interval",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 895,
+      "itemId": "practice-maximum-frequency-stack",
+      "kept": [],
+      "append": [
+        "stack",
+        "hash-map"
+      ],
+      "reason": "stacks grouped by frequency",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 978,
+      "itemId": "practice-longest-turbulent-subarray",
+      "kept": [],
+      "append": [
+        "dynamic-programming",
+        "sliding-window"
+      ],
+      "reason": "best run ending here",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1071,
+      "itemId": "practice-greatest-common-divisor-of-strings",
+      "kept": [],
+      "append": [
+        "math-matrix",
+        "strings"
+      ],
+      "reason": "Check compatible repetition before taking a length GCD.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1140,
+      "itemId": "practice-stone-game-ii",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "two-player state with a changing limit",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1405,
+      "itemId": "practice-longest-happy-string",
+      "kept": [],
+      "append": [
+        "heap",
+        "greedy"
+      ],
+      "reason": "Use a heap for feasible greedy choices.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1406,
+      "itemId": "practice-stone-game-iii",
+      "kept": [],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "score difference for the player to move",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1489,
+      "itemId": "practice-critical-pseudo-critical-edges-mst",
+      "kept": [],
+      "append": [
+        "union-find",
+        "graphs"
+      ],
+      "reason": "edge criticality in a spanning tree",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 1871,
+      "itemId": "practice-jump-game-vii",
+      "kept": [],
+      "append": [
+        "dynamic-programming",
+        "prefix-sum",
+        "sliding-window"
+      ],
+      "reason": "DP with a rolling or prefix count.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 2709,
+      "itemId": "practice-greatest-common-divisor-traversal",
+      "kept": [],
+      "append": [
+        "union-find",
+        "graphs",
+        "math-matrix"
+      ],
+      "reason": "Prime factor incidence plus connectivity.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 2807,
+      "itemId": "practice-insert-greatest-common-divisors-in-linked-list",
+      "kept": [],
+      "append": [
+        "linked-list",
+        "math-matrix"
+      ],
+      "reason": "GCD with list splice.",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 3133,
+      "itemId": "practice-minimum-array-end",
+      "kept": [],
+      "append": [
+        "bit-manipulation"
+      ],
+      "reason": "filling free bit positions",
+      "placementPriority": "primary first",
+      "instruction": "catalogue only in this increment",
+      "access": "public-description-observed",
+      "judge": "unverified"
+    },
+    {
+      "leetcodeId": 14,
+      "itemId": "practice-longest-common-prefix",
+      "kept": [
+        "trie"
+      ],
+      "append": [
+        "strings"
+      ],
+      "reason": "Character scan alternative"
+    },
+    {
+      "leetcodeId": 23,
+      "itemId": "practice-merge-k-sorted-lists",
+      "kept": [
+        "heap",
+        "sorting"
+      ],
+      "append": [
+        "linked-list"
+      ],
+      "reason": "Relink sorted streams"
+    },
+    {
+      "leetcodeId": 27,
+      "itemId": "practice-remove-element",
+      "kept": [
+        "cpp-modern-raii"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "Only on the C++ topic. Standard write-pointer practice."
+    },
+    {
+      "leetcodeId": 39,
+      "itemId": "practice-combination-sum",
+      "kept": [
+        "algorithm-selection"
+      ],
+      "append": [
+        "backtracking"
+      ],
+      "reason": "Combination enumeration"
+    },
+    {
+      "leetcodeId": 42,
+      "itemId": "practice-trapping-rain-water",
+      "kept": [
+        "monotonic-stack"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "On monotonic stack only. NeetCode lists it under two pointers."
+    },
+    {
+      "leetcodeId": 50,
+      "itemId": "practice-powx-n",
+      "kept": [
+        "recursion"
+      ],
+      "append": [
+        "math-matrix"
+      ],
+      "reason": "Exponentiation by squaring"
+    },
+    {
+      "leetcodeId": 52,
+      "itemId": "practice-n-queens-ii",
+      "kept": [
+        "algorithm-selection"
+      ],
+      "append": [
+        "backtracking"
+      ],
+      "reason": "Constraint search"
+    },
+    {
+      "leetcodeId": 53,
+      "itemId": "practice-maximum-subarray",
+      "kept": [
+        "dynamic-programming"
+      ],
+      "append": [
+        "arrays",
+        "greedy"
+      ],
+      "reason": "On dynamic programming only. Kadane can discard a negative prefix."
+    },
+    {
+      "leetcodeId": 75,
+      "itemId": "practice-sort-colors",
+      "kept": [
+        "sorting"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "On sorting only. Partition with pointers."
+    },
+    {
+      "leetcodeId": 88,
+      "itemId": "practice-merge-sorted-array",
+      "kept": [
+        "sorting"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "On sorting only."
+    },
+    {
+      "leetcodeId": 91,
+      "itemId": "practice-decode-ways",
+      "kept": [
+        "algorithm-selection"
+      ],
+      "append": [
+        "dynamic-programming"
+      ],
+      "reason": "Prefix recurrence"
+    },
+    {
+      "leetcodeId": 100,
+      "itemId": "practice-same-tree",
+      "kept": [
+        "recursion"
+      ],
+      "append": [
+        "trees"
+      ],
+      "reason": "Paired traversal"
+    },
+    {
+      "leetcodeId": 121,
+      "itemId": "practice-best-time-to-buy-and-sell-stock",
+      "kept": [
+        "algorithm-selection"
+      ],
+      "append": [
+        "arrays",
+        "sliding-window"
+      ],
+      "reason": "A single running minimum suffices. Sliding Window is a pointer comparison route only."
+    },
+    {
+      "leetcodeId": 122,
+      "itemId": "practice-best-time-to-buy-and-sell-stock-ii",
+      "kept": [
+        "greedy"
+      ],
+      "append": [],
+      "reason": "Keep greedy. The array alone does not justify a second route."
+    },
+    {
+      "leetcodeId": 146,
+      "itemId": "practice-lru-cache",
+      "kept": [
+        "cpp-modern-raii"
+      ],
+      "append": [
+        "linked-list",
+        "hash-map"
+      ],
+      "reason": "Only on the C++ topic. A Java learner studying linked lists or hash maps never meets it."
+    },
+    {
+      "leetcodeId": 232,
+      "itemId": "practice-implement-queue-using-stacks",
+      "kept": [
+        "queue"
+      ],
+      "append": [
+        "stack"
+      ],
+      "reason": "On queue only."
+    },
+    {
+      "leetcodeId": 239,
+      "itemId": "practice-sliding-window-maximum",
+      "kept": [
+        "monotonic-stack"
+      ],
+      "append": [
+        "sliding-window"
+      ],
+      "reason": "On monotonic stack only."
+    },
+    {
+      "leetcodeId": 283,
+      "itemId": "practice-move-zeroes",
+      "kept": [
+        "arrays"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "On arrays only. Write-pointer practice."
+    },
+    {
+      "leetcodeId": 297,
+      "itemId": "practice-serialize-and-deserialize-binary-tree",
+      "kept": [
+        "recursion"
+      ],
+      "append": [
+        "trees"
+      ],
+      "reason": "Tree codec"
+    },
+    {
+      "leetcodeId": 344,
+      "itemId": "practice-reverse-string",
+      "kept": [
+        "strings"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "Inward swaps"
+    },
+    {
+      "leetcodeId": 347,
+      "itemId": "practice-top-k-frequent-elements",
+      "kept": [
+        "heap"
+      ],
+      "append": [
+        "hash-map"
+      ],
+      "reason": "On heap only. NeetCode lists it under arrays and hashing."
+    },
+    {
+      "leetcodeId": 427,
+      "itemId": "practice-construct-quad-tree",
+      "kept": [
+        "recursion"
+      ],
+      "append": [
+        "trees"
+      ],
+      "reason": "Recursive spatial subdivision"
+    },
+    {
+      "leetcodeId": 443,
+      "itemId": "practice-string-compression",
+      "kept": [
+        "c-programming-memory"
+      ],
+      "append": [
+        "two-pointers",
+        "strings"
+      ],
+      "reason": "Only on the C topic."
+    },
+    {
+      "leetcodeId": 468,
+      "itemId": "practice-validate-ip-address",
+      "kept": [
+        "networking-sockets"
+      ],
+      "append": [
+        "strings"
+      ],
+      "reason": "Only on networking. The work is string parsing."
+    },
+    {
+      "leetcodeId": 473,
+      "itemId": "practice-matchsticks-to-square",
+      "kept": [
+        "algorithm-selection"
+      ],
+      "append": [
+        "backtracking"
+      ],
+      "reason": "Pruned assignments"
+    },
+    {
+      "leetcodeId": 502,
+      "itemId": "practice-ipo",
+      "kept": [
+        "greedy"
+      ],
+      "append": [
+        "heap"
+      ],
+      "reason": "Select the best affordable project"
+    },
+    {
+      "leetcodeId": 622,
+      "itemId": "practice-design-circular-queue",
+      "kept": [
+        "c-programming-memory"
+      ],
+      "append": [
+        "queue"
+      ],
+      "reason": "Only on the C topic."
+    },
+    {
+      "leetcodeId": 658,
+      "itemId": "practice-find-k-closest-elements",
+      "kept": [
+        "binary-search"
+      ],
+      "append": [
+        "sliding-window"
+      ],
+      "reason": "Compare endpoints of the remaining interval"
+    },
+    {
+      "leetcodeId": 739,
+      "itemId": "practice-daily-temperatures",
+      "kept": [
+        "monotonic-stack"
+      ],
+      "append": [
+        "stack"
+      ],
+      "reason": "On monotonic stack only. NeetCode lists it under stack."
+    },
+    {
+      "leetcodeId": 767,
+      "itemId": "practice-reorganize-string",
+      "kept": [
+        "greedy"
+      ],
+      "append": [
+        "heap"
+      ],
+      "reason": "Most frequent feasible choice"
+    },
+    {
+      "leetcodeId": 821,
+      "itemId": "practice-shortest-distance-to-a-character",
+      "kept": [
+        "shortest-paths"
+      ],
+      "append": [
+        "strings"
+      ],
+      "reason": "Nearest target by opposing scans"
+    },
+    {
+      "leetcodeId": 867,
+      "itemId": "practice-transpose-matrix",
+      "kept": [
+        "computer-architecture"
+      ],
+      "append": [
+        "arrays",
+        "math-matrix"
+      ],
+      "reason": "Only on computer architecture. Move to the matrix topic if it is created."
+    },
+    {
+      "leetcodeId": 881,
+      "itemId": "practice-boats-to-save-people",
+      "kept": [
+        "greedy"
+      ],
+      "append": [
+        "two-pointers"
+      ],
+      "reason": "On greedy only. NeetCode lists it under two pointers."
+    },
+    {
+      "leetcodeId": 912,
+      "itemId": "practice-sort-an-array",
+      "kept": [
+        "sorting"
+      ],
+      "append": [],
+      "reason": "Sorting is the task. Arrays are only the container."
+    },
+    {
+      "leetcodeId": 918,
+      "itemId": "practice-maximum-sum-circular-subarray",
+      "kept": [
+        "dynamic-programming"
+      ],
+      "append": [
+        "greedy"
+      ],
+      "reason": "Kadane scan with an all-negative guard"
+    },
+    {
+      "leetcodeId": 1094,
+      "itemId": "practice-car-pooling",
+      "kept": [
+        "intervals"
+      ],
+      "append": [
+        "heap"
+      ],
+      "reason": "Expire passengers before pickups. Difference arrays are also valid."
+    },
+    {
+      "leetcodeId": 1109,
+      "itemId": "practice-corporate-flight-bookings",
+      "kept": [
+        "intervals"
+      ],
+      "append": [
+        "prefix-sum"
+      ],
+      "reason": "On intervals only. Difference-array practice."
+    },
+    {
+      "leetcodeId": 1124,
+      "itemId": "practice-longest-well-performing-interval",
+      "kept": [
+        "monotonic-stack"
+      ],
+      "append": [
+        "prefix-sum"
+      ],
+      "reason": "Use a prefix transform, then compare earlier prefixes."
+    },
+    {
+      "leetcodeId": 1266,
+      "itemId": "practice-minimum-time-visiting-all-points",
+      "kept": [
+        "shortest-paths"
+      ],
+      "append": [
+        "math-matrix"
+      ],
+      "reason": "Coordinate distance"
+    },
+    {
+      "leetcodeId": 1310,
+      "itemId": "practice-xor-queries-of-a-subarray",
+      "kept": [
+        "bit-manipulation"
+      ],
+      "append": [],
+      "reason": "Keep bit-manipulation only. No new prefix-sum route due to reservation."
+    },
+    {
+      "leetcodeId": 1436,
+      "itemId": "practice-destination-city",
+      "kept": [
+        "topological-sort"
+      ],
+      "append": [
+        "hash-map"
+      ],
+      "reason": "On topological sort only. A set lookup solves it; no ordering is needed."
+    },
+    {
+      "leetcodeId": 1438,
+      "itemId": "practice-longest-continuous-subarray-limit",
+      "kept": [
+        "monotonic-stack"
+      ],
+      "append": [
+        "sliding-window"
+      ],
+      "reason": "On monotonic stack only."
+    },
+    {
+      "leetcodeId": 1834,
+      "itemId": "practice-single-threaded-cpu",
+      "kept": [
+        "linux-os"
+      ],
+      "append": [
+        "heap"
+      ],
+      "reason": "Only on Linux. The solution is a heap over arrival order."
+    },
+    {
+      "leetcodeId": 2707,
+      "itemId": "practice-extra-characters-in-a-string",
+      "kept": [
+        "dp-strings"
+      ],
+      "append": [
+        "trie"
+      ],
+      "reason": "Dictionary matching feeds suffix DP"
+    }
+  ],
+  "files": {
+    "foundations.json": {
+      "bytes": 4449174,
+      "sha256": "68d0efdbeb259c84246d16b8c5e36736ce826a881fd45417ed2ac9ed73789aa1"
+    },
+    "drills.json": {
+      "bytes": 757694,
+      "sha256": "b3fffc98ba70f2ca475596034250249a3a1cb87768f615774027396979ca4a63"
+    },
+    "checks.json": {
+      "bytes": 1661427,
+      "sha256": "06e7648fa753cef3c9c956920a0b80dc05ce500de24794e5451485695816702b"
+    },
+    "tree.json": {
+      "bytes": 114994,
+      "sha256": "0169243087f699aaa36cf9155220223d641a2d120c64a560516ed8cef5e81f4a"
+    },
+    "navmap.json": {
+      "bytes": 2812,
+      "sha256": "70d5d209317093e61854570094bfb8ea51d9366980652601e697eb3a07327afe"
+    }
+  }
+}

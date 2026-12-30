@@ -1,0 +1,201 @@
+/* ===== LD-R7A: curriculum 1.33.0. The 1.32.0 validator (DD.vTree14) is unchanged; 1.33.0 is checked separately against the validated 1.32.0 pair and the authorized change list. Pure functions, no reads or writes. */
+const SUCC = (() => {
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o), LISTS = ['resources', 'checkIds', 'drillIds'];
+  const same = (a, b, canon) => canon(a) === canon(b);
+  /* deps: {canon, vTree}. prev = the 1.32.0 tree, already accepted by its own validator. Everything not on the change list must be identical. */
+  function vTree33(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t)) return ['tree is not an object'];
+    if (t.requiresContract !== ch.contract) return [`tree ${ch.treeTo} must carry requiresContract "${ch.contract}"`];
+    if (t.treeVersion !== ch.treeTo) return [`expected tree ${ch.treeTo}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== ch.treeFrom || prev.requiresContract !== ch.contract) return [`tree ${ch.treeTo} needs the ${ch.treeFrom} baseline`];
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const by = new Map(ch.nodeChanges.map(c => [c.id, c])), want = prev.nodes.map(o => { const c = by.get(o.id); if (!c) return o; if (c.created) { e.push(o.id + ': listed as new but already exists'); return o; }
+      const n = { ...o, cheatSheetId: c.sheetAfter }; if (o.cheatSheetId !== c.sheetBefore) e.push(o.id + ': primary sheet of the baseline differs');
+      for (const k of Object.keys(c.append)) if (!LISTS.includes(k)) e.push(`${o.id}: ${k} may not be appended`); else n[k] = [...o[k], ...c.append[k]];
+      return n; });
+    for (const c of ch.nodeChanges) if (c.created) want.push(c.created); else if (!prev.nodes.some(o => o.id === c.id)) e.push(c.id + ': changed node is not in the baseline');
+    if (want.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    for (const n of t.nodes) for (const k of LISTS) if (new Set(n[k]).size !== n[k].length) e.push(`${n.id}: duplicate entry in ${k}`);
+    return e;
+  }
+  /* deps: {canon, validateNavMap} */
+  function vNav33(m, prev, ch, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== ch.contract) return [`navigation map ${ch.treeTo} lacks the ${ch.contract} marker`];
+    if (m.treeVersion !== ch.treeTo || !isObj(prev) || prev.treeVersion !== ch.treeFrom) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors], want = {}; for (const [k, v] of Object.entries(prev.categories)) want[k] = [...v, ...(ch.navigationAppend[k] || [])];
+    if (!same({ ...prev, treeVersion: ch.treeTo, categories: want }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* ---------- SD release 1: curriculum 1.34.0. A separate validator; vTree33 and vNav33 are unchanged and still allow additions only. The one topic, the one retirement and the version step are written here, so a different change list is refused whatever it says. ---------- */
+  const R34 = { contract: '1.4.0', from: '1.33.0', to: '1.34.0', node: 'sd-caching', sheet: 'sheet-sdf-cache-guide', retired: ['check-sd-23', 'check-sd-24', 'check-sd-25'] }, PARTS34 = ['resources', 'checkIds'];
+  const only = (o, ks) => isObj(o) && Object.keys(o).sort().join() === [...ks].sort().join(), refs = a => Array.isArray(a) && a.every(x => typeof x === 'string' && x) && new Set(a).size === a.length;
+  function change34Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R34.contract || ch.treeFrom !== R34.from || ch.treeTo !== R34.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    if (!Array.isArray(ch.nodeChanges) || ch.nodeChanges.length !== 1) return ['the change list must change exactly one topic'];
+    const c = ch.nodeChanges[0]; if (!only(c, ['id', 'before', 'after', 'added', 'retiredFromTopic', 'sheetBefore', 'sheetAfter'])) return ['the topic change has missing or unexpected fields'];
+    if (c.id !== R34.node) return [`only ${R34.node} may change`];
+    if (![c.before, c.after, c.added].every(o => only(o, PARTS34) && PARTS34.every(k => refs(o[k]))) || !only(c.retiredFromTopic, ['checkIds']) || !refs(c.retiredFromTopic.checkIds)) return ['the topic change is malformed'];
+    const o = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes.find(n => n.id === c.id) : null; if (!o) return [c.id + ' is not in the baseline'];
+    const e = []; if (c.sheetBefore !== R34.sheet || c.sheetAfter !== R34.sheet || o.cheatSheetId !== R34.sheet) e.push('the primary sheet may not change');
+    for (const k of PARTS34) { if (!same(o[k], c.before[k], canon)) e.push(`${c.id}: ${k} of the baseline differ`);
+      if (!same(c.after[k].filter(x => !c.before[k].includes(x)), c.added[k], canon)) e.push(`${c.id}: the added ${k} are not listed correctly`);
+      if (!same(c.before[k].filter(x => !c.after[k].includes(x)), k === 'checkIds' ? R34.retired : [], canon)) e.push(`${c.id}: ${k} may retire only ${R34.retired.join(', ')}`); }
+    if (!same(c.retiredFromTopic.checkIds, R34.retired, canon)) e.push('the retired checks differ'); return e;
+  }
+  /* prev = the 1.33.0 tree, already accepted by its own chain. The whole tree must equal the baseline with this one change. */
+  function vTree34(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R34.contract) return [`tree ${R34.to} must carry requiresContract "${R34.contract}"`];
+    if (t.treeVersion !== R34.to) return [`expected tree ${R34.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R34.from || prev.requiresContract !== R34.contract) return [`tree ${R34.to} needs the ${R34.from} baseline`];
+    const ce = change34Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const c = ch.nodeChanges[0], want = { ...prev, treeVersion: R34.to, nodes: prev.nodes.map(n => n.id === c.id ? { ...n, resources: c.after.resources, checkIds: c.after.checkIds } : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav34(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R34.contract) return [`navigation map ${R34.to} lacks the ${R34.contract} marker`];
+    if (m.treeVersion !== R34.to || !isObj(tree) || tree.treeVersion !== R34.to || !isObj(prev) || prev.treeVersion !== R34.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R34.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* ---------- SD release 2 (A1): curriculum 1.35.0. Its own validator; the earlier ones are unchanged. It accepts exactly six additions, written here: each is the last resource of its topic, and the topic keeps its main sheet. ---------- */
+  const EST = 'sheet-sdf-estimation-reference', RD = 'sheet-sdf-scaling-reads', WR = 'sheet-sdf-scaling-writes';
+  const R35 = { contract: '1.4.0', from: '1.34.0', to: '1.35.0', add: [['sd-estimation', 'sheet-sdf-math', EST], ['sd-replication', 'sheet-sdf-replica-guide', RD], ['sd-caching', 'sheet-sdf-cache-guide', RD], ['sd-storage-indexing', 'sheet-sdf-engine-guide', RD], ['sd-partitioning', 'sheet-sdf-partition-guide', WR], ['sd-retries-backpressure', 'sheet-sdf-recovery-guide', WR]] };
+  function change35Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R35.contract || ch.treeFrom !== R35.from || ch.treeTo !== R35.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    if (!same(ch.nodeChanges, R35.add.map(([id, sheet, r]) => ({ id, sheetBefore: sheet, sheetAfter: sheet, append: { resources: [r] } })), canon)) return ['the change list differs from the six approved additions'];
+    const e = [], at = new Map(isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes.map(n => [n.id, n]) : []);
+    for (const [id, sheet, r] of R35.add) { const o = at.get(id); if (!o) e.push(id + ' is not in the baseline'); else { if (o.cheatSheetId !== sheet) e.push(id + ': the main sheet of the baseline differs'); if (o.resources.includes(r)) e.push(`${id}: ${r} is already listed`); } }
+    return e;
+  }
+  /* prev = the 1.34.0 tree, already accepted by its own chain. The whole tree must equal it with these six additions. */
+  function vTree35(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R35.contract) return [`tree ${R35.to} must carry requiresContract "${R35.contract}"`];
+    if (t.treeVersion !== R35.to) return [`expected tree ${R35.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R35.from || prev.requiresContract !== R35.contract) return [`tree ${R35.to} needs the ${R35.from} baseline`];
+    const ce = change35Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const add = new Map(R35.add.map(([id, , r]) => [id, r])), want = { ...prev, treeVersion: R35.to, nodes: prev.nodes.map(n => add.has(n.id) ? { ...n, resources: [...n.resources, add.get(n.id)] } : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav35(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R35.contract) return [`navigation map ${R35.to} lacks the ${R35.contract} marker`];
+    if (m.treeVersion !== R35.to || !isObj(tree) || tree.treeVersion !== R35.to || !isObj(prev) || prev.treeVersion !== R35.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R35.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* ---------- CP4 (stacks and queues): curriculum 1.36.0. Its own validator; the earlier ones are unchanged. Exactly two topics change: the lists below are added at the end, in this order, and the main sheet of both becomes sheet-stack-choose while sheet-deque stays as an ordinary sheet. ---------- */
+  const R36 = { contract: '1.4.0', from: '1.35.0', to: '1.36.0', sheetBefore: 'sheet-deque', sheetAfter: 'sheet-stack-choose', add: [
+    ['stack', { resources: ['card-stack-state', 'card-stack-eval', 'card-stack-nested', 'sheet-deque'], checkIds: ['check-stack-05', 'check-stack-06', 'check-stack-07', 'check-stack-08', 'check-stack-09'], drillIds: ['java-36a-peak', 'java-36a-minutes'] }],
+    ['queue', { resources: ['card-queue-ring', 'sheet-deque'], checkIds: ['check-queue-05', 'check-queue-06', 'check-queue-07'], drillIds: ['java-36b-line'] }]] };
+  function change36Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R36.contract || ch.treeFrom !== R36.from || ch.treeTo !== R36.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    if (!same(ch.nodeChanges, R36.add.map(([id, append]) => ({ id, append, sheetBefore: R36.sheetBefore, sheetAfter: R36.sheetAfter })), canon)) return ['the change list differs from the two approved topic changes'];
+    const e = [], at = new Map(isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes.map(n => [n.id, n]) : []);
+    for (const [id, append] of R36.add) { const o = at.get(id); if (!o) { e.push(id + ' is not in the baseline'); continue; } if (o.cheatSheetId !== R36.sheetBefore) e.push(id + ': the main sheet of the baseline differs'); for (const k of Object.keys(append)) for (const r of append[k]) if (o[k].includes(r)) e.push(`${id}: ${r} is already listed`); }
+    return e;
+  }
+  /* prev = the 1.35.0 tree, already accepted by its own chain. The whole tree must equal it with these two topic changes. */
+  function vTree36(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R36.contract) return [`tree ${R36.to} must carry requiresContract "${R36.contract}"`];
+    if (t.treeVersion !== R36.to) return [`expected tree ${R36.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R36.from || prev.requiresContract !== R36.contract) return [`tree ${R36.to} needs the ${R36.from} baseline`];
+    const ce = change36Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const add = new Map(R36.add), grow = (n, a) => ({ ...n, cheatSheetId: R36.sheetAfter, ...Object.fromEntries(Object.keys(a).map(k => [k, [...n[k], ...a[k]]])) }), want = { ...prev, treeVersion: R36.to, nodes: prev.nodes.map(n => add.has(n.id) ? grow(n, add.get(n.id)) : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav36(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R36.contract) return [`navigation map ${R36.to} lacks the ${R36.contract} marker`];
+    if (m.treeVersion !== R36.to || !isObj(tree) || tree.treeVersion !== R36.to || !isObj(prev) || prev.treeVersion !== R36.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R36.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
+  function installErrors(need, recs, items, rehash, rejected, badPacks) {
+    const out = [], rej = rejected || new Map();
+    for (const p of need) {
+      const rec = recs.find(r => r.id === p.packId), v = rec && (rec.installed || []).find(x => x.packVersion === p.version);
+      const miss = p.items.filter(([r]) => !items.has(r) && !rej.has(r)).length, bad = p.items.filter(([r, hh]) => rej.has(r) || items.has(r) && (items.get(r).contentHash !== hh || (rehash.has(r) && rehash.get(r) !== hh))).map(x => x[0]);
+      if (badPacks && badPacks.has(p.packId)) out.push(`${p.packId}: the stored version list failed its check (${badPacks.get(p.packId)})`);
+      if (v && v.hash !== p.hash) out.push(`${p.packId} ${p.version} is stored with different content`);
+      if (bad.length) out.push(`${p.packId}: ${bad.length} stored item${bad.length === 1 ? ' does' : 's do'} not match the approved content (${bad.slice(0, 3).join(', ')})`);
+      if (miss) out.push(`${p.packId} ${p.version}: ${miss} of ${p.items.length} items are not installed`); else if (!v) out.push(`${p.packId} ${p.version}: the install was not completed`);
+    }
+    return out;
+  }
+  /* C23-R1. One stored item record: its key, wrapper, embedded item, own hash and (when the version ships with the app) the approved hash and pack must all agree. key: the storage key; hash: recomputed from r.item; ok: {hash, packId} or undefined. Returns '' or the reason. */
+  const whole = n => Number.isSafeInteger(n) && n > 0;
+  function itemRecError(key, r, hash, ok) {
+    if (!isObj(r) || !isObj(r.item)) return 'the record is malformed';
+    if (typeof r.itemId !== 'string' || !whole(r.itemVersion) || typeof r.packId !== 'string' || typeof r.packVersion !== 'string') return 'the record is malformed';
+    if (r.id !== key || r.id !== `${r.itemId}@v${r.itemVersion}`) return 'its stored identity does not match its key';
+    if (r.item.id !== r.itemId || r.item.itemVersion !== r.itemVersion) return 'its stored identity does not match its content';
+    if (r.contentHash !== hash) return 'its content does not match its recorded hash';
+    if (ok && ok.hash !== hash) return 'its content does not match the approved content';
+    if (ok && ok.packId !== r.packId) return 'it names a different pack than the approved one';
+    return '';
+  }
+  /* C27: the key of a stored pack record. `<pack id>` is the record used up to C26, holding many versions; it is read as it is and never written again. `<pack id>@<version>` holds exactly one version, so no record grows with the number of versions. */
+  function packKey(key) { const s = String(key), i = s.indexOf('@'), v = i < 0 ? null : s.slice(i + 1); return { id: i < 0 ? s : s.slice(0, i), version: v, ok: i < 0 || i > 0 && /^\d+\.\d+\.\d+$/.test(v) }; }
+  /* C27: one logical record per pack from checked records of both forms. -> {packs, bad: Map(pack id -> reason)}. A version found in both forms counts once and must be the same version. */
+  function mergePacks(recs) {
+    const by = new Map(), bad = new Map(), two = recs.filter(r => packKey(r.id).version !== null).sort((a, b) => { const x = String(a.installed[0].importedAt), y = String(b.installed[0].importedAt); if (x !== y) return x < y ? -1 : 1; const p = a.installed[0].packVersion.split('.').map(Number), q = b.installed[0].packVersion.split('.').map(Number); return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; });
+    for (const r of [...recs.filter(r => packKey(r.id).version === null), ...two]) { const id = packKey(r.id).id, m = by.get(id) || by.set(id, { id, schemaVersion: 1, installed: [] }).get(id);
+      for (const v of r.installed) { const o = m.installed.find(x => x.packVersion === v.packVersion); if (!o) m.installed.push(v); else if (o.hash !== v.hash || o.itemRefs.join(' ') !== v.itemRefs.join(' ')) bad.set(id, `version ${v.packVersion} is recorded twice with different content`); } }
+    return { packs: [...by.values()].filter(p => !bad.has(p.id)), bad };
+  }
+  /* One stored pack record. ok: Map(version -> {hash, refs}) of approved versions; refs is the ordered list joined by a space. hashOwner: Map(approved pack hash -> pack id); a pack hash covers the pack id, so an approved hash under another id is a renamed record. */
+  function packRecError(key, r, ok, hashOwner) {
+    if (!isObj(r) || !Array.isArray(r.installed)) return 'the record is malformed';
+    const pk = packKey(key); if (r.id !== key || !pk.ok) return 'its stored identity does not match its key';
+    if (pk.version !== null && (r.installed.length !== 1 || !isObj(r.installed[0]) || r.installed[0].packVersion !== pk.version)) return 'it must hold exactly the version named by its key';
+    const seen = new Set();
+    for (const v of r.installed) {
+      if (!isObj(v) || typeof v.packVersion !== 'string' || typeof v.hash !== 'string' || !Array.isArray(v.itemRefs) || v.itemRefs.some(x => typeof x !== 'string' || !/^[^@\s]+@v[1-9]\d*$/.test(x)) || new Set(v.itemRefs).size !== v.itemRefs.length) return 'a version entry is malformed';
+      if (!/^sha256:[0-9a-f]{64}$/.test(v.hash)) return `version ${v.packVersion} has no valid hash`; /* C27-R1 (Q2) */
+      if (v.pack !== undefined && (!isObj(v.pack) || v.pack.items !== undefined || v.pack.packId !== pk.id || v.pack.packVersion !== v.packVersion || v.pack.title !== v.title || v.pack.visibility !== v.visibility)) return `the pack details of version ${v.packVersion} do not match it`;
+      if (seen.has(v.packVersion)) return `version ${v.packVersion} is listed twice`; seen.add(v.packVersion);
+      if (hashOwner && hashOwner.has(v.hash) && hashOwner.get(v.hash) !== pk.id) return `version ${v.packVersion} belongs to pack ${hashOwner.get(v.hash)}`;
+      for (const [n, x] of ok || []) if (x.hash === v.hash && n !== v.packVersion) return `version ${v.packVersion} carries the hash of version ${n}`; /* a pack hash covers its version */
+      const a = ok && ok.get(v.packVersion);
+      if (a && v.hash !== a.hash) return `version ${v.packVersion} does not match the approved pack`;
+      if (a && v.itemRefs.join(' ') !== a.refs) return `the item list of version ${v.packVersion} does not match the approved list`;
+    }
+    return '';
+  }
+  /* C23-R2. The relationship between a stored item and its owning pack. lists(records): Map(pack id -> Map(version -> Set(refs))) of checked pack records; known: the same for versions whose list is approved or being installed.
+     Returns {state, why}: 'active' = the named pack version contains the item and a completed install of that pack lists it; 'pending' = the named version is known to contain it, but no completed install lists it yet (an interrupted install); 'invalid' = the named version is unknown or does not contain it. */
+  const lists = recs => new Map(recs.map(r => [r.id, new Map(r.installed.map(v => [v.packVersion, new Set(v.itemRefs)]))]));
+  function itemOwner(r, stored, known) {
+    const own = stored.get(r.packId), k = known.get(r.packId), L = (own && own.get(r.packVersion)) || (k && k.get(r.packVersion));
+    if (!L) return { state: 'invalid', why: `its pack version ${r.packId} ${r.packVersion} is not recorded` };
+    if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
+    return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
+  }
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+})();
+if (typeof module !== 'undefined') module.exports = SUCC;

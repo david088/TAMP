@@ -1,0 +1,192 @@
+{
+  "status": "APPROVED FOR BUILDER INTEGRATION. Not installed, not published. Owner authorization required.",
+  "approvedManuscriptSHA256": "7301d748cede7ef9516a150b76cd088e139cbfb86879a1d1d817b8cc05e210ab",
+  "baseline": {
+    "artifactSHA256": "06091482aad19019ca755e0edab13bf4c315225e436d5449d3dbdec87fbaa4ad",
+    "contentHashes": {
+      "foundations": "sha256:6bf3dfd425ebf6f75e0f10db2f046b6b389b8484215b267d933bb70ab811d2f4",
+      "checks": "sha256:a7a9a3628e6e1a7b6feb0f0acf331929b7dc20913b48ed6c4e399ab66f3bee75",
+      "tree": "sha256:97816645f39cc022d917cd05025d8351ef79a6e37e562143a76966ad79994cbf",
+      "navmap": "sha256:fa99c17fd1b70115927229f38a13324b89ff6ad22e055a433c24304bfb64c621",
+      "change": "sha256:3694b687af8fa9419f7d92912da11d16f89b95f760ab911c9bd0b17f53c3c3d0"
+    },
+    "foundations": "1.34.0",
+    "checks": "1.33.0",
+    "tree": "1.34.0"
+  },
+  "items": [
+    {
+      "id": "sheet-sdf-estimation-reference",
+      "itemVersion": 1,
+      "draftHash": "sha256:6969ef3b9104a8bb17fd860e68278eb580af28d4507a4df0e8fc17ca743aa18e",
+      "home": "sd-estimation",
+      "alsoListedIn": [],
+      "references": [
+        "sheet-sdf-math",
+        "card-sdf-volume",
+        "card-sdf-budget"
+      ],
+      "characters": 4884,
+      "finalHash": "sha256:6a19a0ddf13e872884976af3ba2931091512235d0c794022dc1f7e18677387e6",
+      "status": "verified"
+    },
+    {
+      "id": "sheet-sdf-scaling-reads",
+      "itemVersion": 1,
+      "draftHash": "sha256:30460e5768b5aa18c9ca4947c22f5fbaf7f01c9d70a6368512a71b93e4ad18a3",
+      "home": "sd-replication",
+      "alsoListedIn": [
+        "sd-caching",
+        "sd-storage-indexing"
+      ],
+      "references": [
+        "card-sdf-indexes",
+        "card-sdf-herd",
+        "card-sdf-lag",
+        "card-sdf-session-floor"
+      ],
+      "characters": 6596,
+      "finalHash": "sha256:7cc45603b449f2c40f9a1f9c2923d90c4b0a5cc4840d5426ff07ce586660742e",
+      "status": "verified"
+    },
+    {
+      "id": "sheet-sdf-scaling-writes",
+      "itemVersion": 1,
+      "draftHash": "sha256:a18dfb7f288d26c8fe92efb234d5c46ce39b36fdb572e4b0716224f2bfb24a24",
+      "home": "sd-partitioning",
+      "alsoListedIn": [
+        "sd-retries-backpressure"
+      ],
+      "references": [
+        "card-sdf-wal",
+        "card-sdf-receipts",
+        "card-sdf-runs",
+        "card-sdf-skew",
+        "card-sdf-headroom"
+      ],
+      "characters": 6322,
+      "finalHash": "sha256:39366b1ec3ddb811e5bc3105e92614bda20d158cb00876a8101452c62b08a46b",
+      "status": "verified"
+    }
+  ],
+  "counts": {
+    "added": 3,
+    "changed": 0,
+    "removed": 0,
+    "placements": 6,
+    "topics": 99,
+    "checkChanges": 0
+  },
+  "files": {
+    "java-foundations-1.35.0.json": {
+      "bytes": 4536385,
+      "sha256": "a2e6e1956ab3234011ef5846d53ab91db8a1462368de9a3eec2f65939e3ec725",
+      "canonicalHash": "sha256:0330be83e33c50090fa620b464381a9b84633df916d6c41c92eeb26451b5b1d3"
+    },
+    "java-recall-1.33.0.json": {
+      "bytes": 1678426,
+      "sha256": "b15ed5107fe9f41d1a972e23c4f1f4a14eaee1b8d822e45e4bccf1425cf78e47",
+      "canonicalHash": "sha256:a7a9a3628e6e1a7b6feb0f0acf331929b7dc20913b48ed6c4e399ab66f3bee75"
+    },
+    "tree-1.35.0.json": {
+      "bytes": 115690,
+      "sha256": "eea7532ad1abbc9fb3f788b0d2de361066500c3dd79682714bf4a031870d7db9",
+      "canonicalHash": "sha256:68f036e867fc4305f1eb8873a09c63d7e2ac8e7dfee72d451621723d76546ef7"
+    },
+    "navmap-1.35.0.json": {
+      "bytes": 2812,
+      "sha256": "e0eaec6dba64fe1e976697c88a83f9fcc36a6fe8de25492fbd917d38b093d890",
+      "canonicalHash": "sha256:4b1e4ec6011b8e90f2f649fb521c04db9cfd874ba20ff7ce7380bd5672be843e"
+    },
+    "change-1.35.0.json": {
+      "bytes": 1520,
+      "sha256": "68c76a9131cf993d7c4d1a06cccc7415a5b049dd4a67492038a4ddaa3b4b14d5",
+      "canonicalHash": "sha256:f26a3f32dc7b6aefb84b16ef3e45ff2eaafeeef74b5e49add40008078054da38"
+    }
+  },
+  "contract": "1.4.0",
+  "treeFrom": "1.34.0",
+  "treeTo": "1.35.0",
+  "nodeChanges": [
+    {
+      "id": "sd-estimation",
+      "sheetBefore": "sheet-sdf-math",
+      "sheetAfter": "sheet-sdf-math",
+      "append": {
+        "resources": [
+          "sheet-sdf-estimation-reference"
+        ]
+      }
+    },
+    {
+      "id": "sd-replication",
+      "sheetBefore": "sheet-sdf-replica-guide",
+      "sheetAfter": "sheet-sdf-replica-guide",
+      "append": {
+        "resources": [
+          "sheet-sdf-scaling-reads"
+        ]
+      }
+    },
+    {
+      "id": "sd-caching",
+      "sheetBefore": "sheet-sdf-cache-guide",
+      "sheetAfter": "sheet-sdf-cache-guide",
+      "append": {
+        "resources": [
+          "sheet-sdf-scaling-reads"
+        ]
+      }
+    },
+    {
+      "id": "sd-storage-indexing",
+      "sheetBefore": "sheet-sdf-engine-guide",
+      "sheetAfter": "sheet-sdf-engine-guide",
+      "append": {
+        "resources": [
+          "sheet-sdf-scaling-reads"
+        ]
+      }
+    },
+    {
+      "id": "sd-partitioning",
+      "sheetBefore": "sheet-sdf-partition-guide",
+      "sheetAfter": "sheet-sdf-partition-guide",
+      "append": {
+        "resources": [
+          "sheet-sdf-scaling-writes"
+        ]
+      }
+    },
+    {
+      "id": "sd-retries-backpressure",
+      "sheetBefore": "sheet-sdf-recovery-guide",
+      "sheetAfter": "sheet-sdf-recovery-guide",
+      "append": {
+        "resources": [
+          "sheet-sdf-scaling-writes"
+        ]
+      }
+    }
+  ],
+  "navigationAppend": {},
+  "approval": {
+    "contentAuthor": "Content + QA (chatgpt-qa)",
+    "independentReviewer": "Learning Design (claude-content-lead)",
+    "date": "2026-12-29",
+    "scope": "Manuscript v0.2 and this package. Only verification metadata of three records changed after the candidate.",
+    "candidateFoundationsSHA256": "a6437d380331e4f64b8cee4d15145f299cf9b57099f61d6d37972ca09de1ed4c"
+  },
+  "storage": {
+    "limitBytesPerRecord": 262144,
+    "versionRecordBytes": 41170,
+    "references": 1354,
+    "newItemDocumentBytes": {
+      "sheet-sdf-estimation-reference": 8024,
+      "sheet-sdf-scaling-reads": 9187,
+      "sheet-sdf-scaling-writes": 9120
+    },
+    "backupGrowthBytes": 67505,
+    "method": "Computed. Item and reference sizes are measured from the final files. The fixed record overhead (522 bytes, and 291 to 305 per item) and the draft backup growth (66,638) come from the QA run on C28. Repeat on C28 at integration."
+  }
+}

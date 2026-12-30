@@ -1,0 +1,51 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.35.0",
+  "treeTo": "1.36.0",
+  "nodeChanges": [
+    {
+      "id": "stack",
+      "append": {
+        "resources": [
+          "card-stack-state",
+          "card-stack-eval",
+          "card-stack-nested",
+          "sheet-deque"
+        ],
+        "checkIds": [
+          "check-stack-05",
+          "check-stack-06",
+          "check-stack-07",
+          "check-stack-08",
+          "check-stack-09"
+        ],
+        "drillIds": [
+          "java-36a-peak",
+          "java-36a-minutes"
+        ]
+      },
+      "sheetBefore": "sheet-deque",
+      "sheetAfter": "sheet-stack-choose"
+    },
+    {
+      "id": "queue",
+      "append": {
+        "resources": [
+          "card-queue-ring",
+          "sheet-deque"
+        ],
+        "checkIds": [
+          "check-queue-05",
+          "check-queue-06",
+          "check-queue-07"
+        ],
+        "drillIds": [
+          "java-36b-line"
+        ]
+      },
+      "sheetBefore": "sheet-deque",
+      "sheetAfter": "sheet-stack-choose"
+    }
+  ],
+  "navigationAppend": {}
+}

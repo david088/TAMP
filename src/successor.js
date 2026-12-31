@@ -180,6 +180,46 @@ const SUCC = (() => {
     for (const [k, x] of Object.entries(R37.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R37.to} is not the approved one`;
     return JSON.stringify(got.packs) === JSON.stringify(R37.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R37.to} are not the approved ones`;
   }
+  /* ---------- CP5 (trees): curriculum 1.38.0. Its own validator; the earlier ones are unchanged. Exactly one topic changes: the lists below are added at the end, in this order, and its main sheet becomes sheet-tree-choose while sheet-tree-orders stays as an ordinary sheet. All six approved hashes are written here too. ---------- */
+  const R38 = { contract: '1.4.0', from: '1.37.0', to: '1.38.0', id: 'trees', sheetBefore: 'sheet-tree-orders', sheetAfter: 'sheet-tree-choose', append: { resources: ['card-tree-up', 'card-tree-down', 'card-tree-meet', 'card-tree-rebuild', 'sheet-tree-orders'],
+    checkIds: ['check-trees-05', 'check-trees-06', 'check-trees-07', 'check-trees-08', 'check-trees-09', 'check-trees-10', 'check-trees-11', 'check-trees-12'], drillIds: ['java-37a-cable', 'java-37b-limits', 'java-37c-records'] },
+    hashes: { change: 'cd33c96dd187b64fefe823205f3e852408e8539fed9ed74fee052a4f577c1590', tree: 'bab4db583ea07f267e87aac4e81bb01f181d7e9cc4cc557d97c5cda2ffc2f16b', navmap: '8228f119150c0f1c4227a00b35d3915c30b88bee2b83986bc44219e181bc4e62' },
+    packs: [['java-foundations', '1.38.0', '975fbcf25f4c8ea991a623fdcab06fe25647f20d9dfea66feef471ee2158de70'], ['java-recall', '1.36.0', 'b2aa8ecd468246a5957406f8a10a8431eeac916a852a8b12d29a942d9cc93323'], ['java-structures-guided', '1.22.0', '1ab3e122eb199818650ba87c05c4deb077548abb345c2a1faab417ee77eff224']] };
+  function change38Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R38.contract || ch.treeFrom !== R38.from || ch.treeTo !== R38.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    if (!same(ch.nodeChanges, [{ id: R38.id, append: R38.append, sheetBefore: R38.sheetBefore, sheetAfter: R38.sheetAfter }], canon)) return ['the change list differs from the approved topic change'];
+    const e = [], o = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes.find(n => n.id === R38.id) : null; if (!o) return [R38.id + ' is not in the baseline'];
+    if (o.cheatSheetId !== R38.sheetBefore) e.push(R38.id + ': the main sheet of the baseline differs'); for (const k of LISTS) for (const r of R38.append[k]) if (o[k].includes(r)) e.push(`${R38.id}: ${r} is already listed`);
+    return e;
+  }
+  /* prev = the 1.37.0 tree, already accepted by its own chain. The whole tree must equal it with this one topic change. */
+  function vTree38(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R38.contract) return [`tree ${R38.to} must carry requiresContract "${R38.contract}"`];
+    if (t.treeVersion !== R38.to) return [`expected tree ${R38.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R38.from || prev.requiresContract !== R38.contract) return [`tree ${R38.to} needs the ${R38.from} baseline`];
+    const ce = change38Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const want = { ...prev, treeVersion: R38.to, nodes: prev.nodes.map(n => n.id === R38.id ? { ...n, cheatSheetId: R38.sheetAfter, ...Object.fromEntries(LISTS.map(k => [k, [...n[k], ...R38.append[k]]])) } : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav38(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R38.contract) return [`navigation map ${R38.to} lacks the ${R38.contract} marker`];
+    if (m.treeVersion !== R38.to || !isObj(tree) || tree.treeVersion !== R38.to || !isObj(prev) || prev.treeVersion !== R38.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R38.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* The same test as frozen37, for 1.38.0. */
+  function frozen38(got) {
+    for (const [k, x] of Object.entries(R38.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R38.to} is not the approved one`;
+    return JSON.stringify(got.packs) === JSON.stringify(R38.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R38.to} are not the approved ones`;
+  }
   /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
   function installErrors(need, recs, items, rehash, rejected, badPacks) {
     const out = [], rej = rejected || new Map();
@@ -242,6 +282,6 @@ const SUCC = (() => {
     if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
     return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
   }
-  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
 })();
 if (typeof module !== 'undefined') module.exports = SUCC;

@@ -1,0 +1,4261 @@
+{
+  "schemaVersion": 1,
+  "treeVersion": "1.38.0",
+  "nodes": [
+    {
+      "id": "complexity",
+      "title": "Big-O and tight bounds",
+      "group": "dsa-core",
+      "order": 1,
+      "prereqs": [],
+      "skills": [
+        "complexity"
+      ],
+      "resources": [
+        "card-complexity",
+        "resource-mit",
+        "resource-search"
+      ],
+      "cheatSheetId": "sheet-cost",
+      "checkIds": [
+        "check-complexity-01",
+        "check-complexity-02",
+        "check-complexity-03",
+        "check-complexity-04"
+      ],
+      "drillIds": [
+        "java-repeat-checkin-001"
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays and prefix sums",
+      "group": "dsa-core",
+      "order": 2,
+      "prereqs": [
+        "complexity"
+      ],
+      "skills": [
+        "arrays"
+      ],
+      "resources": [
+        "card-arrays",
+        "resource-pre",
+        "resource-search",
+        "practice-running-sum-of-1d-array",
+        "practice-move-zeroes",
+        "card-array-growth",
+        "practice-3sum",
+        "practice-valid-sudoku",
+        "practice-longest-consecutive-sequence",
+        "practice-contains-duplicate",
+        "practice-product-of-array-except-self",
+        "practice-rotate-image",
+        "practice-spiral-matrix",
+        "practice-set-matrix-zeroes",
+        "practice-plus-one",
+        "practice-remove-duplicates-from-sorted-array",
+        "practice-find-the-duplicate-number",
+        "practice-majority-element",
+        "practice-rotate-array",
+        "practice-range-sum-query-2d-immutable",
+        "practice-design-hashset",
+        "practice-find-the-town-judge",
+        "practice-concatenation-of-array",
+        "practice-first-missing-positive",
+        "practice-majority-element-ii",
+        "practice-maximum-subarray",
+        "practice-best-time-to-buy-and-sell-stock",
+        "practice-transpose-matrix"
+      ],
+      "cheatSheetId": "sheet-index",
+      "checkIds": [
+        "check-arrays-01",
+        "check-arrays-02",
+        "check-arrays-03",
+        "check-arrays-04",
+        "check-arrays-05",
+        "check-arrays-06",
+        "check-arrays-07"
+      ],
+      "drillIds": [
+        "java-prior-balance-001",
+        "java-35c-tally-list"
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings and Unicode",
+      "group": "dsa-core",
+      "order": 3,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "strings"
+      ],
+      "resources": [
+        "card-strings",
+        "resource-str",
+        "practice-reverse-string",
+        "practice-first-unique-character-in-a-string",
+        "practice-longest-substring-without-repeating-characters",
+        "practice-group-anagrams",
+        "practice-minimum-window-substring",
+        "practice-valid-palindrome",
+        "practice-valid-anagram",
+        "practice-longest-repeating-character-replacement",
+        "practice-permutation-in-string",
+        "practice-multiply-strings",
+        "practice-alien-dictionary",
+        "practice-encode-and-decode-strings",
+        "practice-roman-to-integer",
+        "practice-add-binary",
+        "practice-simplify-path",
+        "practice-decode-string",
+        "practice-valid-palindrome-ii",
+        "practice-verifying-an-alien-dictionary",
+        "practice-merge-strings-alternately",
+        "practice-regular-expression-matching",
+        "practice-excel-sheet-column-title",
+        "practice-greatest-common-divisor-of-strings",
+        "practice-longest-common-prefix",
+        "practice-string-compression",
+        "practice-validate-ip-address",
+        "practice-shortest-distance-to-a-character"
+      ],
+      "cheatSheetId": "sheet-text",
+      "checkIds": [
+        "check-strings-01",
+        "check-strings-02",
+        "check-strings-03",
+        "check-strings-04"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "hash-map",
+      "title": "Hash maps",
+      "group": "dsa-core",
+      "order": 4,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "hash-map"
+      ],
+      "resources": [
+        "card-hash-map",
+        "resource-vish",
+        "practice-two-sum",
+        "card-hash-partner",
+        "card-hash-group",
+        "card-hash-runs",
+        "card-hash-probe",
+        "sheet-lookup",
+        "practice-longest-substring-without-repeating-characters",
+        "practice-valid-sudoku",
+        "practice-group-anagrams",
+        "practice-minimum-window-substring",
+        "practice-longest-consecutive-sequence",
+        "practice-contains-duplicate",
+        "practice-valid-anagram",
+        "practice-permutation-in-string",
+        "practice-subarray-sum-equals-k",
+        "practice-copy-list-with-random-pointer",
+        "practice-happy-number",
+        "practice-design-twitter",
+        "practice-detect-squares",
+        "practice-roman-to-integer",
+        "practice-majority-element",
+        "practice-contains-duplicate-ii",
+        "practice-design-hashset",
+        "practice-design-hashmap",
+        "practice-verifying-an-alien-dictionary",
+        "practice-majority-element-ii",
+        "practice-lfu-cache",
+        "practice-maximum-frequency-stack",
+        "practice-lru-cache",
+        "practice-top-k-frequent-elements",
+        "practice-destination-city"
+      ],
+      "cheatSheetId": "sheet-hash",
+      "checkIds": [
+        "check-hash-map-01",
+        "check-hash-map-02",
+        "check-hash-map-03",
+        "check-hash-map-04",
+        "check-hash-map-05",
+        "check-hash-map-06",
+        "check-hash-map-07",
+        "check-hash-map-08",
+        "check-hash-map-09",
+        "check-hash-map-10",
+        "check-hash-map-11",
+        "check-hash-map-12"
+      ],
+      "drillIds": [
+        "java-repeat-checkin-001",
+        "java-prior-balance-001",
+        "java-35c-route-shapes",
+        "java-35c-probe-set"
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stacks",
+      "group": "dsa-core",
+      "order": 5,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "stack"
+      ],
+      "resources": [
+        "card-stack",
+        "resource-usfa",
+        "practice-valid-parentheses",
+        "practice-evaluate-reverse-polish-notation",
+        "practice-min-stack",
+        "practice-valid-parenthesis-string",
+        "practice-simplify-path",
+        "practice-binary-tree-preorder-traversal",
+        "practice-binary-tree-postorder-traversal",
+        "practice-implement-stack-using-queues",
+        "practice-decode-string",
+        "practice-baseball-game",
+        "practice-asteroid-collision",
+        "practice-maximum-frequency-stack",
+        "practice-implement-queue-using-stacks",
+        "practice-daily-temperatures",
+        "card-stack-state",
+        "card-stack-eval",
+        "card-stack-nested",
+        "sheet-deque"
+      ],
+      "cheatSheetId": "sheet-stack-choose",
+      "checkIds": [
+        "check-stack-01",
+        "check-stack-02",
+        "check-stack-03",
+        "check-stack-04",
+        "check-stack-05",
+        "check-stack-06",
+        "check-stack-07",
+        "check-stack-08",
+        "check-stack-09"
+      ],
+      "drillIds": [
+        "java-36a-peak",
+        "java-36a-minutes"
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "Queues",
+      "group": "dsa-core",
+      "order": 6,
+      "prereqs": [
+        "stack"
+      ],
+      "skills": [
+        "queue"
+      ],
+      "resources": [
+        "card-queue",
+        "resource-usfq",
+        "practice-implement-queue-using-stacks",
+        "practice-walls-and-gates",
+        "practice-implement-stack-using-queues",
+        "practice-open-the-lock",
+        "practice-dota2-senate",
+        "practice-design-circular-queue",
+        "card-queue-ring",
+        "sheet-deque"
+      ],
+      "cheatSheetId": "sheet-stack-choose",
+      "checkIds": [
+        "check-queue-01",
+        "check-queue-02",
+        "check-queue-03",
+        "check-queue-04",
+        "check-queue-05",
+        "check-queue-06",
+        "check-queue-07"
+      ],
+      "drillIds": [
+        "java-36b-line"
+      ]
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two pointers",
+      "group": "dsa-core",
+      "order": 7,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "two-pointers"
+      ],
+      "resources": [
+        "card-two-pointers",
+        "resource-two",
+        "practice-two-sum-ii-input-array-is-sorted",
+        "card-pointer-discard",
+        "card-pointer-triplets",
+        "card-pointer-write",
+        "card-pointer-mirror",
+        "sheet-patterns",
+        "practice-container-with-most-water",
+        "practice-3sum",
+        "practice-valid-palindrome",
+        "practice-remove-duplicates-from-sorted-array",
+        "practice-happy-number",
+        "practice-find-the-duplicate-number",
+        "practice-rotate-array",
+        "practice-valid-palindrome-ii",
+        "practice-merge-strings-alternately",
+        "practice-4sum",
+        "practice-remove-element",
+        "practice-trapping-rain-water",
+        "practice-sort-colors",
+        "practice-merge-sorted-array",
+        "practice-move-zeroes",
+        "practice-reverse-string",
+        "practice-string-compression",
+        "practice-boats-to-save-people"
+      ],
+      "cheatSheetId": "sheet-pointer",
+      "checkIds": [
+        "check-two-pointers-01",
+        "check-two-pointers-02",
+        "check-two-pointers-03",
+        "check-two-pointers-04",
+        "check-two-pointers-05",
+        "check-two-pointers-06",
+        "check-two-pointers-07",
+        "check-two-pointers-08",
+        "check-two-pointers-09",
+        "check-two-pointers-10",
+        "check-two-pointers-11",
+        "check-two-pointers-12"
+      ],
+      "drillIds": [
+        "java-shared-slots-001",
+        "java-35b-exact-fit",
+        "java-35b-keep-copies"
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding windows",
+      "group": "dsa-core",
+      "order": 8,
+      "prereqs": [
+        "two-pointers"
+      ],
+      "skills": [
+        "sliding-window"
+      ],
+      "resources": [
+        "card-sliding-window",
+        "resource-win",
+        "practice-minimum-size-subarray-sum",
+        "card-window-fixed",
+        "card-window-valid",
+        "card-window-cover",
+        "card-window-count",
+        "sheet-patterns",
+        "practice-longest-substring-without-repeating-characters",
+        "practice-minimum-window-substring",
+        "practice-longest-repeating-character-replacement",
+        "practice-permutation-in-string",
+        "practice-contains-duplicate-ii",
+        "practice-longest-turbulent-subarray",
+        "practice-jump-game-vii",
+        "practice-best-time-to-buy-and-sell-stock",
+        "practice-sliding-window-maximum",
+        "practice-find-k-closest-elements",
+        "practice-longest-continuous-subarray-limit"
+      ],
+      "cheatSheetId": "sheet-window",
+      "checkIds": [
+        "check-sliding-window-01",
+        "check-sliding-window-02",
+        "check-sliding-window-03",
+        "check-sliding-window-04",
+        "check-sliding-window-05",
+        "check-sliding-window-06",
+        "check-sliding-window-07",
+        "check-sliding-window-08",
+        "check-sliding-window-09",
+        "check-sliding-window-10",
+        "check-sliding-window-11",
+        "check-sliding-window-12",
+        "check-sliding-window-13"
+      ],
+      "drillIds": [
+        "java-budget-window-001",
+        "java-35a-crowded",
+        "java-35a-trim"
+      ]
+    },
+    {
+      "id": "prefix-sum",
+      "title": "Prefix sums",
+      "group": "dsa-core",
+      "order": 9,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "prefix-sum"
+      ],
+      "resources": [
+        "resource-pre",
+        "practice-range-sum-query-immutable",
+        "card-arrays",
+        "card-prefix-count",
+        "card-prefix-products",
+        "card-prefix-grid",
+        "sheet-index",
+        "practice-product-of-array-except-self",
+        "practice-subarray-sum-equals-k",
+        "practice-range-sum-query-2d-immutable",
+        "practice-jump-game-vii",
+        "practice-corporate-flight-bookings",
+        "practice-longest-well-performing-interval"
+      ],
+      "cheatSheetId": "sheet-prefix",
+      "checkIds": [
+        "check-prefix-sum-01",
+        "check-prefix-sum-02",
+        "check-prefix-sum-03",
+        "check-prefix-sum-04",
+        "check-prefix-sum-05",
+        "check-prefix-sum-06",
+        "check-prefix-sum-07",
+        "check-prefix-sum-08",
+        "check-prefix-sum-09"
+      ],
+      "drillIds": [
+        "java-35c-ratio-runs"
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary search",
+      "group": "dsa-core",
+      "order": 10,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "binary-search"
+      ],
+      "resources": [
+        "resource-bs",
+        "resource-search",
+        "card-search-invariant",
+        "card-search-shape",
+        "sheet-search-templates",
+        "sheet-search-signals",
+        "resource-34a-col",
+        "resource-34a-mit",
+        "resource-33d-java",
+        "card-string-ends",
+        "practice-binary-search",
+        "practice-search-insert-position",
+        "practice-sqrtx",
+        "practice-valid-perfect-square",
+        "practice-find-smallest-letter-greater-than-target",
+        "practice-guess-number-higher-or-lower",
+        "practice-find-first-and-last-position-of-element-in-sorted-array",
+        "practice-find-k-closest-elements",
+        "practice-single-element-in-a-sorted-array",
+        "practice-find-peak-element",
+        "practice-peak-index-in-a-mountain-array",
+        "practice-search-in-rotated-sorted-array",
+        "practice-search-in-rotated-sorted-array-ii",
+        "practice-find-minimum-in-rotated-sorted-array",
+        "practice-search-a-2d-matrix",
+        "practice-search-a-2d-matrix-ii",
+        "practice-time-based-key-value-store",
+        "practice-find-minimum-in-rotated-sorted-array-ii",
+        "practice-find-in-mountain-array",
+        "practice-median-of-two-sorted-arrays"
+      ],
+      "cheatSheetId": "sheet-index",
+      "checkIds": [
+        "check-binary-search-01",
+        "check-binary-search-02",
+        "check-binary-search-03",
+        "check-binary-search-04",
+        "check-binary-search-05",
+        "check-binary-search-06",
+        "check-binary-search-07",
+        "check-binary-search-08"
+      ],
+      "drillIds": [
+        "java-reading-range-001",
+        "java-34a-expiry",
+        "java-34a-summit",
+        "java-34a-jitter"
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked lists",
+      "group": "dsa-core",
+      "order": 11,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "linked-list"
+      ],
+      "resources": [
+        "resource-visl",
+        "card-linked-list",
+        "resource-31-list",
+        "practice-reverse-linked-list",
+        "practice-middle-of-the-linked-list",
+        "practice-linked-list-cycle",
+        "practice-merge-two-sorted-lists",
+        "practice-remove-nth-node-from-end-of-list",
+        "practice-reorder-list",
+        "practice-sort-list",
+        "practice-reverse-nodes-in-k-group",
+        "practice-add-two-numbers",
+        "practice-copy-list-with-random-pointer",
+        "practice-find-the-duplicate-number",
+        "practice-design-twitter",
+        "practice-reverse-linked-list-ii",
+        "practice-design-hashmap",
+        "practice-lfu-cache",
+        "practice-insert-greatest-common-divisors-in-linked-list",
+        "practice-merge-k-sorted-lists",
+        "practice-lru-cache"
+      ],
+      "cheatSheetId": "sheet-list-links",
+      "checkIds": [
+        "check-linked-list-01",
+        "check-linked-list-02",
+        "check-linked-list-03"
+      ],
+      "drillIds": [
+        "java-31-run-tails"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "group": "dsa-core",
+      "order": 12,
+      "prereqs": [
+        "linked-list"
+      ],
+      "skills": [
+        "trees",
+        "bfs-dfs"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-trees",
+        "resource-31-tree",
+        "resource-31-vt",
+        "practice-maximum-depth-of-binary-tree",
+        "practice-invert-binary-tree",
+        "practice-binary-tree-inorder-traversal",
+        "practice-binary-tree-level-order-traversal",
+        "practice-binary-tree-right-side-view",
+        "practice-lowest-common-ancestor-of-a-binary-tree",
+        "practice-build-tree-preorder-inorder",
+        "practice-binary-tree-maximum-path-sum",
+        "practice-balanced-binary-tree",
+        "practice-diameter-of-binary-tree",
+        "practice-subtree-of-another-tree",
+        "practice-count-good-nodes-in-binary-tree",
+        "practice-binary-tree-preorder-traversal",
+        "practice-binary-tree-postorder-traversal",
+        "practice-house-robber-iii",
+        "practice-delete-leaves-with-a-given-value",
+        "practice-same-tree",
+        "practice-serialize-and-deserialize-binary-tree",
+        "practice-construct-quad-tree",
+        "card-tree-up",
+        "card-tree-down",
+        "card-tree-meet",
+        "card-tree-rebuild",
+        "sheet-tree-orders"
+      ],
+      "cheatSheetId": "sheet-tree-choose",
+      "checkIds": [
+        "check-trees-01",
+        "check-trees-02",
+        "check-trees-03",
+        "check-trees-04",
+        "check-trees-05",
+        "check-trees-06",
+        "check-trees-07",
+        "check-trees-08",
+        "check-trees-09",
+        "check-trees-10",
+        "check-trees-11",
+        "check-trees-12"
+      ],
+      "drillIds": [
+        "java-31-level-load",
+        "java-37a-cable",
+        "java-37b-limits",
+        "java-37c-records"
+      ]
+    },
+    {
+      "id": "heap",
+      "title": "Heaps",
+      "group": "dsa-core",
+      "order": 13,
+      "prereqs": [
+        "trees"
+      ],
+      "skills": [
+        "heap"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-heap",
+        "resource-31-pq",
+        "resource-31-vheap",
+        "practice-last-stone-weight",
+        "practice-kth-largest-element-in-a-stream",
+        "practice-kth-largest-element-in-an-array",
+        "practice-top-k-frequent-elements",
+        "practice-k-closest-points-to-origin",
+        "practice-task-scheduler",
+        "practice-merge-k-sorted-lists",
+        "practice-find-median-from-data-stream",
+        "practice-meeting-rooms-ii",
+        "practice-min-cost-to-connect-all-points",
+        "practice-design-twitter",
+        "practice-longest-happy-string",
+        "practice-ipo",
+        "practice-reorganize-string",
+        "practice-car-pooling",
+        "practice-single-threaded-cpu"
+      ],
+      "cheatSheetId": "sheet-heap-selection",
+      "checkIds": [
+        "check-heap-01",
+        "check-heap-02",
+        "check-heap-03",
+        "check-heap-04"
+      ],
+      "drillIds": [
+        "java-31-lowest-total"
+      ]
+    },
+    {
+      "id": "trie",
+      "title": "Tries",
+      "group": "dsa-core",
+      "order": 14,
+      "prereqs": [
+        "trees",
+        "strings"
+      ],
+      "skills": [
+        "trie"
+      ],
+      "resources": [
+        "resource-usfl",
+        "card-trie",
+        "resource-32-vi",
+        "resource-32-tr",
+        "practice-longest-common-prefix",
+        "practice-implement-trie-prefix-tree",
+        "practice-design-add-and-search-words-data-structure",
+        "practice-replace-words",
+        "practice-map-sum-pairs",
+        "practice-search-suggestions-system",
+        "practice-word-search-ii",
+        "practice-sum-of-prefix-scores-of-strings",
+        "practice-extra-characters-in-a-string"
+      ],
+      "cheatSheetId": "sheet-prefix-index",
+      "checkIds": [
+        "check-trie-01",
+        "check-trie-02",
+        "check-trie-03",
+        "check-trie-04"
+      ],
+      "drillIds": [
+        "java-32-routing-prefix"
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "group": "dsa-core",
+      "order": 15,
+      "prereqs": [
+        "queue",
+        "stack"
+      ],
+      "skills": [
+        "graphs",
+        "bfs-dfs"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-graphs",
+        "resource-32-vg",
+        "resource-32-g",
+        "practice-flood-fill",
+        "practice-island-perimeter",
+        "practice-number-of-islands",
+        "practice-max-area-of-island",
+        "practice-clone-graph",
+        "practice-rotting-oranges",
+        "practice-shortest-path-in-binary-matrix",
+        "practice-is-graph-bipartite",
+        "practice-shortest-bridge",
+        "practice-word-ladder",
+        "practice-surrounded-regions",
+        "practice-graph-valid-tree",
+        "practice-number-of-connected-components-in-an-undirected-graph",
+        "practice-pacific-atlantic-water-flow",
+        "practice-walls-and-gates",
+        "practice-min-cost-to-connect-all-points",
+        "practice-alien-dictionary",
+        "practice-longest-increasing-path-in-a-matrix",
+        "practice-evaluate-division",
+        "practice-open-the-lock",
+        "practice-find-the-town-judge",
+        "practice-reconstruct-itinerary",
+        "practice-critical-pseudo-critical-edges-mst",
+        "practice-greatest-common-divisor-traversal"
+      ],
+      "cheatSheetId": "sheet-graph-walks",
+      "checkIds": [
+        "check-graphs-01",
+        "check-graphs-02",
+        "check-graphs-03",
+        "check-graphs-04"
+      ],
+      "drillIds": [
+        "java-32-relay-wave"
+      ]
+    },
+    {
+      "id": "union-find",
+      "title": "Union-find",
+      "group": "dsa-core",
+      "order": 16,
+      "prereqs": [
+        "graphs"
+      ],
+      "skills": [
+        "union-find"
+      ],
+      "resources": [
+        "resource-usfl",
+        "resource-nista",
+        "card-union-find",
+        "resource-32-vu",
+        "resource-32-uf",
+        "practice-find-if-path-exists-in-graph",
+        "practice-number-of-provinces",
+        "practice-redundant-connection",
+        "practice-accounts-merge",
+        "practice-satisfiability-of-equality-equations",
+        "practice-most-stones-removed-with-same-row-or-column",
+        "practice-similar-string-groups",
+        "practice-making-a-large-island",
+        "practice-surrounded-regions",
+        "practice-graph-valid-tree",
+        "practice-number-of-connected-components-in-an-undirected-graph",
+        "practice-min-cost-to-connect-all-points",
+        "practice-evaluate-division",
+        "practice-critical-pseudo-critical-edges-mst",
+        "practice-greatest-common-divisor-traversal"
+      ],
+      "cheatSheetId": "sheet-merge-groups",
+      "checkIds": [
+        "check-union-find-01",
+        "check-union-find-02",
+        "check-union-find-03",
+        "check-union-find-04"
+      ],
+      "drillIds": [
+        "java-32-pair-gain"
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "group": "dsa-core",
+      "order": 17,
+      "prereqs": [
+        "stack"
+      ],
+      "skills": [
+        "recursion"
+      ],
+      "resources": [
+        "resource-nista",
+        "card-recursion",
+        "resource-33a-vr",
+        "resource-33a-r",
+        "resource-33a-j",
+        "practice-reverse-linked-list",
+        "practice-remove-linked-list-elements",
+        "practice-maximum-depth-of-binary-tree",
+        "practice-same-tree",
+        "practice-symmetric-tree",
+        "practice-path-sum",
+        "practice-powx-n",
+        "practice-construct-quad-tree",
+        "practice-different-ways-to-add-parentheses",
+        "practice-serialize-and-deserialize-binary-tree",
+        "practice-balanced-binary-tree",
+        "practice-diameter-of-binary-tree",
+        "practice-subtree-of-another-tree",
+        "practice-count-good-nodes-in-binary-tree",
+        "practice-decode-string",
+        "practice-insert-into-a-binary-search-tree",
+        "practice-delete-leaves-with-a-given-value",
+        "practice-reconstruct-itinerary"
+      ],
+      "cheatSheetId": "sheet-recursion",
+      "checkIds": [
+        "check-recursion-01",
+        "check-recursion-02",
+        "check-recursion-03",
+        "check-recursion-04"
+      ],
+      "drillIds": [
+        "java-33a-nested-reserve",
+        "java-33a-replay-ledger"
+      ]
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "group": "dsa-core",
+      "order": 18,
+      "prereqs": [
+        "complexity",
+        "arrays"
+      ],
+      "skills": [
+        "sorting"
+      ],
+      "resources": [
+        "resource-mit",
+        "resource-usfl",
+        "card-sort-choice",
+        "card-sort-order",
+        "resource-34b-vis",
+        "resource-34b-ods",
+        "resource-34b-list",
+        "resource-33d-java",
+        "resource-33e-cmp",
+        "practice-merge-sorted-array",
+        "practice-relative-sort-array",
+        "practice-sort-array-by-parity",
+        "practice-sort-the-people",
+        "practice-sort-colors",
+        "practice-sort-an-array",
+        "practice-largest-number",
+        "practice-sort-characters-by-frequency",
+        "practice-h-index",
+        "practice-wiggle-sort-ii",
+        "practice-sort-the-jumbled-numbers",
+        "practice-maximum-gap",
+        "practice-sort-list",
+        "practice-kth-largest-element-in-an-array",
+        "practice-count-of-smaller-numbers-after-self",
+        "practice-merge-k-sorted-lists",
+        "practice-reverse-pairs",
+        "practice-3sum",
+        "practice-meeting-rooms",
+        "practice-4sum"
+      ],
+      "cheatSheetId": "sheet-sort-java",
+      "checkIds": [
+        "check-sorting-01",
+        "check-sorting-02",
+        "check-sorting-03",
+        "check-sorting-04",
+        "check-sorting-05",
+        "check-sorting-06",
+        "check-sorting-07"
+      ],
+      "drillIds": [
+        "java-34b-dispatch",
+        "java-34b-drift",
+        "java-34b-bins"
+      ]
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy algorithms",
+      "group": "dsa-core",
+      "order": 19,
+      "prereqs": [
+        "sorting"
+      ],
+      "skills": [
+        "greedy"
+      ],
+      "resources": [
+        "resource-nista",
+        "card-greedy-proof",
+        "card-greedy-heap",
+        "sheet-greedy-java",
+        "resource-33e-sched",
+        "resource-33e-cmp",
+        "resource-31-pq",
+        "resource-33d-java",
+        "resource-33c-vf",
+        "practice-assign-cookies",
+        "practice-can-place-flowers",
+        "practice-lemonade-change",
+        "practice-maximum-units-on-a-truck",
+        "practice-minimum-number-of-moves-to-seat-everyone",
+        "practice-non-overlapping-intervals",
+        "practice-minimum-number-of-arrows-to-burst-balloons",
+        "practice-partition-labels",
+        "practice-jump-game",
+        "practice-jump-game-ii",
+        "practice-gas-station",
+        "practice-best-time-to-buy-and-sell-stock-ii",
+        "practice-reorganize-string",
+        "practice-queue-reconstruction-by-height",
+        "practice-two-city-scheduling",
+        "practice-hand-of-straights",
+        "practice-boats-to-save-people",
+        "practice-furthest-building-you-can-reach",
+        "practice-task-scheduler",
+        "practice-course-schedule-iii",
+        "practice-ipo",
+        "practice-candy",
+        "practice-minimum-number-of-refueling-stops",
+        "practice-container-with-most-water",
+        "practice-valid-parenthesis-string",
+        "practice-merge-triplets-to-form-target-triplet",
+        "practice-dota2-senate",
+        "practice-longest-happy-string",
+        "practice-maximum-subarray",
+        "practice-maximum-sum-circular-subarray"
+      ],
+      "cheatSheetId": "sheet-greedy-proof",
+      "checkIds": [
+        "check-greedy-01",
+        "check-greedy-02",
+        "check-greedy-03",
+        "check-greedy-04",
+        "check-greedy-05",
+        "check-greedy-06",
+        "check-greedy-07",
+        "check-greedy-08",
+        "check-greedy-09"
+      ],
+      "drillIds": [
+        "java-33e-rinse",
+        "java-33e-ports",
+        "java-33e-battery"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "group": "dsa-core",
+      "order": 20,
+      "prereqs": [
+        "recursion"
+      ],
+      "skills": [
+        "backtracking"
+      ],
+      "resources": [
+        "resource-nista",
+        "card-backtracking",
+        "card-pruning-and-duplicates",
+        "resource-33a-vb",
+        "resource-33a-br",
+        "resource-33a-b",
+        "practice-binary-watch",
+        "practice-sum-of-all-subset-xor-totals",
+        "practice-subsets",
+        "practice-combinations",
+        "practice-permutations",
+        "practice-subsets-ii",
+        "practice-permutations-ii",
+        "practice-combination-sum-ii",
+        "practice-letter-combinations-of-a-phone-number",
+        "practice-generate-parentheses",
+        "practice-palindrome-partitioning",
+        "practice-word-search",
+        "practice-n-queens",
+        "practice-sudoku-solver",
+        "practice-word-break-ii",
+        "practice-partition-to-k-equal-sum-subsets",
+        "practice-combination-sum",
+        "practice-n-queens-ii",
+        "practice-matchsticks-to-square"
+      ],
+      "cheatSheetId": "sheet-backtracking",
+      "checkIds": [
+        "check-backtracking-01",
+        "check-backtracking-02",
+        "check-backtracking-03",
+        "check-backtracking-04",
+        "check-backtracking-05",
+        "check-backtracking-06"
+      ],
+      "drillIds": [
+        "java-33a-quiet-bands",
+        "java-33a-calibration"
+      ]
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic programming",
+      "group": "dsa-core",
+      "order": 21,
+      "prereqs": [
+        "recursion"
+      ],
+      "skills": [
+        "dynamic-programming"
+      ],
+      "resources": [
+        "resource-mit",
+        "card-dynamic-programming",
+        "card-dp-evaluation",
+        "card-dp-linear",
+        "sheet-dp-linear",
+        "resource-33a-vr",
+        "resource-33b-mit",
+        "resource-33b-v2",
+        "resource-33b-v1",
+        "resource-33b-cp",
+        "resource-33b-kad",
+        "practice-fibonacci-number",
+        "practice-climbing-stairs",
+        "practice-n-th-tribonacci-number",
+        "practice-get-maximum-in-generated-array",
+        "practice-min-cost-climbing-stairs",
+        "practice-house-robber",
+        "practice-house-robber-ii",
+        "practice-delete-and-earn",
+        "practice-count-number-of-ways-to-place-houses",
+        "practice-maximum-subarray",
+        "practice-maximum-product-subarray",
+        "practice-maximum-sum-circular-subarray",
+        "practice-partition-array-for-maximum-sum",
+        "practice-minimum-cost-for-tickets",
+        "practice-solving-questions-with-brainpower",
+        "practice-minimum-cost-to-split-an-array",
+        "practice-best-time-to-buy-and-sell-stock-with-cooldown",
+        "practice-house-robber-iii",
+        "practice-integer-break",
+        "practice-burst-balloons",
+        "practice-stone-game",
+        "practice-longest-turbulent-subarray",
+        "practice-stone-game-ii",
+        "practice-stone-game-iii",
+        "practice-jump-game-vii",
+        "practice-decode-ways"
+      ],
+      "cheatSheetId": "sheet-dynamic-programming",
+      "checkIds": [
+        "check-dynamic-programming-01",
+        "check-dynamic-programming-02",
+        "check-dynamic-programming-03",
+        "check-dynamic-programming-04",
+        "check-dynamic-programming-05",
+        "check-dynamic-programming-06",
+        "check-dynamic-programming-07",
+        "check-dynamic-programming-08"
+      ],
+      "drillIds": [
+        "java-33b-rest-window",
+        "java-33b-beacon",
+        "java-33b-rewind"
+      ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "group": "dsa-core",
+      "order": 22,
+      "prereqs": [
+        "sorting"
+      ],
+      "skills": [
+        "intervals"
+      ],
+      "resources": [
+        "resource-nista",
+        "card-interval-merge",
+        "card-interval-sweep",
+        "sheet-sweep-java",
+        "resource-34b-book",
+        "resource-34b-tree",
+        "card-greedy-proof",
+        "card-greedy-heap",
+        "sheet-greedy-java",
+        "practice-determine-if-two-events-have-conflict",
+        "practice-number-of-students-doing-homework-at-a-given-time",
+        "practice-check-if-all-the-integers-in-a-range-are-covered",
+        "practice-merge-intervals",
+        "practice-insert-interval",
+        "practice-interval-list-intersections",
+        "practice-remove-covered-intervals",
+        "practice-my-calendar-i",
+        "practice-car-pooling",
+        "practice-divide-intervals-into-minimum-number-of-groups",
+        "practice-my-calendar-ii",
+        "practice-corporate-flight-bookings",
+        "practice-non-overlapping-intervals",
+        "practice-minimum-number-of-arrows-to-burst-balloons",
+        "practice-meeting-rooms-iii",
+        "practice-my-calendar-iii",
+        "practice-minimum-interval-to-include-each-query",
+        "practice-the-skyline-problem",
+        "practice-data-stream-as-disjoint-intervals",
+        "practice-number-of-flowers-in-full-bloom",
+        "practice-meeting-rooms",
+        "practice-meeting-rooms-ii"
+      ],
+      "cheatSheetId": "sheet-interval-ops",
+      "checkIds": [
+        "check-intervals-01",
+        "check-intervals-02",
+        "check-intervals-03",
+        "check-intervals-04",
+        "check-intervals-05",
+        "check-intervals-06",
+        "check-intervals-07",
+        "check-intervals-08"
+      ],
+      "drillIds": [
+        "java-34b-seals",
+        "java-34b-handoff",
+        "java-34b-watts"
+      ]
+    },
+    {
+      "id": "java-jvm",
+      "title": "Java and the JVM",
+      "group": "swe",
+      "order": 23,
+      "prereqs": [],
+      "skills": [
+        "java-jvm"
+      ],
+      "resources": [
+        "resource-jdk",
+        "card-jvm-export",
+        "card-jvm-resident",
+        "card-jvm-value",
+        "sheet-jvm-interview",
+        "resource-jvm-close",
+        "resource-jvm-io",
+        "resource-jvm-gc",
+        "resource-jvm-diag"
+      ],
+      "cheatSheetId": "sheet-jvm-guide",
+      "checkIds": [
+        "check-java-jvm-01",
+        "check-java-jvm-02",
+        "check-java-jvm-03",
+        "check-java-jvm-04",
+        "check-java-jvm-05",
+        "check-java-jvm-06",
+        "check-java-jvm-07",
+        "check-java-jvm-08"
+      ],
+      "drillIds": [
+        "backend-java-key",
+        "backend-java-close",
+        "backend-java-snapshot"
+      ]
+    },
+    {
+      "id": "java-concurrency",
+      "title": "Java concurrency",
+      "group": "swe",
+      "order": 24,
+      "prereqs": [
+        "java-jvm",
+        "concurrency-sync"
+      ],
+      "skills": [
+        "java-concurrency"
+      ],
+      "resources": [
+        "resource-jdk",
+        "card-jcon-publish",
+        "card-jcon-drain",
+        "card-jcon-stalls",
+        "sheet-jcon-interview",
+        "resource-jcon-pool",
+        "resource-jcon-stages",
+        "resource-jcon-condition",
+        "resource-jcon-virtual"
+      ],
+      "cheatSheetId": "sheet-jcon-guide",
+      "checkIds": [
+        "check-java-concurrency-01",
+        "check-java-concurrency-02",
+        "check-java-concurrency-03",
+        "check-java-concurrency-04",
+        "check-java-concurrency-05",
+        "check-java-concurrency-06",
+        "check-java-concurrency-07",
+        "check-java-concurrency-08"
+      ],
+      "drillIds": [
+        "backend-java-buffer",
+        "backend-java-registry",
+        "backend-java-batch"
+      ]
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "group": "swe",
+      "order": 25,
+      "prereqs": [
+        "java-jvm",
+        "api-design"
+      ],
+      "skills": [
+        "spring"
+      ],
+      "resources": [
+        "resource-sp",
+        "card-spr-graph",
+        "card-spr-proxy",
+        "card-spr-commit",
+        "sheet-spr-interview",
+        "resource-spr-core",
+        "resource-spr-transactions",
+        "resource-spr-boot",
+        "resource-spr-operations"
+      ],
+      "cheatSheetId": "sheet-spr-guide",
+      "checkIds": [
+        "check-spring-01",
+        "check-spring-02",
+        "check-spring-03",
+        "check-spring-04",
+        "check-spring-05",
+        "check-spring-06",
+        "check-spring-07",
+        "check-spring-08"
+      ],
+      "drillIds": [
+        "backend-java-wire",
+        "backend-java-chain"
+      ]
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "group": "swe",
+      "order": 26,
+      "prereqs": [],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "resource-pgd"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "group": "swe",
+      "order": 27,
+      "prereqs": [],
+      "skills": [
+        "kafka"
+      ],
+      "resources": [
+        "resource-ka"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "containers",
+      "title": "Containers and Kubernetes",
+      "group": "swe",
+      "order": 28,
+      "prereqs": [],
+      "skills": [
+        "containers"
+      ],
+      "resources": [
+        "resource-kud"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "embeddings",
+      "title": "Embeddings for AI backends",
+      "group": "ai-backend",
+      "order": 29,
+      "prereqs": [],
+      "skills": [
+        "embeddings"
+      ],
+      "resources": [
+        "resource-ai"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    },
+    {
+      "id": "bst",
+      "title": "Binary search trees",
+      "group": "dsa-core",
+      "order": 30,
+      "prereqs": [
+        "trees"
+      ],
+      "skills": [
+        "bst"
+      ],
+      "resources": [
+        "card-bst",
+        "resource-31-bst",
+        "resource-31-vbst",
+        "practice-search-in-a-binary-search-tree",
+        "practice-minimum-absolute-difference-in-bst",
+        "practice-range-sum-of-bst",
+        "practice-validate-binary-search-tree",
+        "practice-kth-smallest-element-in-a-bst",
+        "practice-lowest-common-ancestor-of-a-binary-search-tree",
+        "practice-delete-node-in-a-bst",
+        "practice-maximum-sum-bst-in-binary-tree",
+        "practice-insert-into-a-binary-search-tree"
+      ],
+      "cheatSheetId": "sheet-tree-orders",
+      "checkIds": [
+        "check-bst-01",
+        "check-bst-02",
+        "check-bst-03",
+        "check-bst-04"
+      ],
+      "drillIds": [
+        "java-31-floor-key"
+      ]
+    },
+    {
+      "id": "topological-sort",
+      "title": "Topological sorting",
+      "order": 31,
+      "prereqs": [
+        "graphs"
+      ],
+      "resources": [
+        "card-topological-sort",
+        "resource-32-vo",
+        "resource-32-top",
+        "practice-destination-city",
+        "practice-course-schedule",
+        "practice-course-schedule-ii",
+        "practice-find-eventual-safe-states",
+        "practice-course-schedule-iv",
+        "practice-minimum-height-trees",
+        "practice-sort-items-by-groups-respecting-dependencies",
+        "practice-build-a-matrix-with-conditions",
+        "practice-alien-dictionary"
+      ],
+      "checkIds": [
+        "check-topological-sort-01",
+        "check-topological-sort-02",
+        "check-topological-sort-03"
+      ],
+      "drillIds": [
+        "java-32-release-rounds"
+      ],
+      "skills": [
+        "topological-sort"
+      ],
+      "group": "dsa-core",
+      "cheatSheetId": "sheet-graph-walks"
+    },
+    {
+      "id": "shortest-paths",
+      "title": "Weighted shortest paths: Dijkstra, 0-1 BFS",
+      "order": 32,
+      "prereqs": [
+        "graphs",
+        "heap"
+      ],
+      "resources": [
+        "card-shortest-paths",
+        "card-zero-one-bfs",
+        "resource-32b-vd",
+        "resource-32b-pq",
+        "resource-32b-vz",
+        "resource-32b-zo",
+        "practice-shortest-distance-to-a-character",
+        "practice-minimum-time-visiting-all-points",
+        "practice-shortest-path-in-binary-matrix",
+        "practice-network-delay-time",
+        "practice-path-with-maximum-probability",
+        "practice-number-of-ways-to-arrive-at-destination",
+        "practice-minimum-cost-to-convert-string-i",
+        "practice-minimum-cost-path-with-edge-reversals",
+        "practice-path-with-minimum-effort",
+        "practice-find-minimum-time-to-reach-last-room-i",
+        "practice-find-minimum-time-to-reach-last-room-ii",
+        "practice-shortest-path-with-alternating-colors",
+        "practice-find-a-safe-walk-through-a-grid",
+        "practice-word-ladder",
+        "practice-swim-in-rising-water",
+        "practice-minimum-obstacle-removal-to-reach-corner",
+        "practice-minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+        "practice-reachable-nodes-in-subdivided-graph",
+        "practice-minimum-time-to-visit-a-cell-in-a-grid",
+        "practice-minimum-weighted-subgraph-with-the-required-paths",
+        "practice-design-graph-with-shortest-path-calculator"
+      ],
+      "checkIds": [
+        "check-shortest-paths-01",
+        "check-shortest-paths-02",
+        "check-shortest-paths-03",
+        "check-shortest-paths-04",
+        "check-shortest-paths-05",
+        "check-shortest-paths-06",
+        "check-shortest-paths-07"
+      ],
+      "drillIds": [
+        "java-32b-audit-trail",
+        "java-32b-port-tags"
+      ],
+      "skills": [
+        "shortest-path",
+        "graphs"
+      ],
+      "group": "dsa-core",
+      "cheatSheetId": "sheet-shortest-paths"
+    },
+    {
+      "id": "negative-weights",
+      "title": "Negative edges: Bellman-Ford and selection",
+      "order": 33,
+      "prereqs": [
+        "shortest-paths"
+      ],
+      "resources": [
+        "card-bellman-ford",
+        "card-path-selection",
+        "resource-32b-vbf",
+        "resource-32b-bf",
+        "resource-32b-vs",
+        "resource-32b-dag",
+        "practice-min-cost-climbing-stairs",
+        "practice-shortest-distance-after-road-addition-queries-i",
+        "practice-minimum-path-sum",
+        "practice-triangle",
+        "practice-minimum-falling-path-sum",
+        "practice-cheapest-flights-within-k-stops",
+        "practice-shortest-path-in-a-grid-with-obstacles-elimination",
+        "practice-minimum-cost-to-reach-destination-in-time",
+        "practice-minimum-falling-path-sum-ii"
+      ],
+      "checkIds": [
+        "check-negative-weights-01",
+        "check-negative-weights-02",
+        "check-negative-weights-03",
+        "check-negative-weights-04",
+        "check-negative-weights-05",
+        "check-negative-weights-06",
+        "check-negative-weights-07"
+      ],
+      "drillIds": [
+        "java-32b-credit-floor",
+        "java-32b-dispatch-policy"
+      ],
+      "skills": [
+        "bellman-ford",
+        "shortest-path"
+      ],
+      "group": "dsa-core",
+      "cheatSheetId": "sheet-negative-edges"
+    },
+    {
+      "id": "dp-grid",
+      "title": "Grid dynamic programming",
+      "group": "dsa-core",
+      "order": 34,
+      "prereqs": [
+        "dynamic-programming"
+      ],
+      "skills": [
+        "dynamic-programming"
+      ],
+      "resources": [
+        "card-dp-grid",
+        "resource-33b-dsv",
+        "resource-33b-grid",
+        "practice-create-grid-with-exactly-one-path",
+        "practice-unique-paths",
+        "practice-unique-paths-ii",
+        "practice-minimum-path-sum",
+        "practice-triangle",
+        "practice-minimum-falling-path-sum",
+        "practice-minimum-path-cost-in-a-grid",
+        "practice-maximum-number-of-moves-in-a-grid",
+        "practice-count-square-submatrices-with-all-ones",
+        "practice-maximal-square",
+        "practice-maximum-non-negative-product-in-a-matrix",
+        "practice-out-of-boundary-paths",
+        "practice-maximum-number-of-points-with-cost",
+        "practice-dungeon-game",
+        "practice-number-of-paths-with-max-score",
+        "practice-paths-in-matrix-whose-sum-is-divisible-by-k",
+        "practice-minimum-falling-path-sum-ii",
+        "practice-cherry-pickup-ii",
+        "practice-longest-increasing-path-in-a-matrix"
+      ],
+      "cheatSheetId": "sheet-dp-grid",
+      "checkIds": [
+        "check-dp-grid-01",
+        "check-dp-grid-02",
+        "check-dp-grid-03",
+        "check-dp-grid-04",
+        "check-dp-grid-05",
+        "check-dp-grid-06",
+        "check-dp-grid-07"
+      ],
+      "drillIds": [
+        "java-33b-single-stamp",
+        "java-33b-elbow"
+      ]
+    },
+    {
+      "id": "dp-knapsack",
+      "title": "Knapsack and coin change dynamic programming",
+      "group": "dsa-core",
+      "order": 35,
+      "prereqs": [
+        "dynamic-programming"
+      ],
+      "skills": [
+        "dynamic-programming"
+      ],
+      "resources": [
+        "card-knapsack-state",
+        "card-knapsack-subsets",
+        "card-knapsack-coins",
+        "card-knapsack-order",
+        "sheet-knapsack-methods",
+        "sheet-knapsack-traces",
+        "resource-33a-vr",
+        "resource-33c-cp",
+        "resource-33c-vf",
+        "resource-33c-grid",
+        "resource-33c-vs",
+        "resource-33c-notes",
+        "practice-distribute-candies-among-children-i",
+        "practice-check-if-number-is-a-sum-of-powers-of-three",
+        "practice-partition-equal-subset-sum",
+        "practice-last-stone-weight-ii",
+        "practice-ways-to-express-an-integer-as-sum-of-powers",
+        "practice-target-sum",
+        "practice-ones-and-zeroes",
+        "practice-coin-change",
+        "practice-coin-change-ii",
+        "practice-combination-sum-iv",
+        "practice-perfect-squares",
+        "practice-number-of-dice-rolls-with-target-sum",
+        "practice-closest-dessert-cost",
+        "practice-maximum-total-reward-using-operations-i",
+        "practice-shopping-offers",
+        "practice-maximum-value-of-k-coins-from-piles",
+        "practice-profitable-schemes",
+        "practice-number-of-ways-to-earn-points",
+        "practice-count-of-sub-multisets-with-bounded-sum",
+        "practice-painting-the-walls",
+        "practice-number-of-great-partitions",
+        "practice-split-array-with-same-average",
+        "practice-tallest-billboard"
+      ],
+      "cheatSheetId": "sheet-knapsack-guide",
+      "checkIds": [
+        "check-dp-knapsack-01",
+        "check-dp-knapsack-02",
+        "check-dp-knapsack-03",
+        "check-dp-knapsack-04",
+        "check-dp-knapsack-05",
+        "check-dp-knapsack-06",
+        "check-dp-knapsack-07",
+        "check-dp-knapsack-08",
+        "check-dp-knapsack-09",
+        "check-dp-knapsack-10",
+        "check-dp-knapsack-11",
+        "check-dp-knapsack-12",
+        "check-dp-knapsack-13",
+        "check-dp-knapsack-14",
+        "check-dp-knapsack-15"
+      ],
+      "drillIds": [
+        "java-33c-full-window",
+        "java-33c-paired-limits",
+        "java-33c-manifest",
+        "java-33c-odd-batches",
+        "java-33c-boost",
+        "java-33c-signed-ledgers"
+      ]
+    },
+    {
+      "id": "dp-strings",
+      "title": "String and subsequence dynamic programming",
+      "group": "dsa-core",
+      "order": 36,
+      "prereqs": [
+        "dynamic-programming"
+      ],
+      "skills": [
+        "dynamic-programming"
+      ],
+      "resources": [
+        "card-string-state",
+        "card-string-recover",
+        "card-string-ends",
+        "card-string-break",
+        "sheet-string-java",
+        "sheet-string-traces",
+        "resource-33d-vf",
+        "resource-33d-mit",
+        "resource-33d-notes",
+        "resource-33d-cp",
+        "resource-33d-wb",
+        "resource-33d-wv",
+        "resource-33d-java",
+        "practice-is-subsequence",
+        "practice-longest-continuous-increasing-subsequence",
+        "practice-longest-common-subsequence",
+        "practice-uncrossed-lines",
+        "practice-maximum-length-of-repeated-subarray",
+        "practice-delete-operation-for-two-strings",
+        "practice-minimum-ascii-delete-sum-for-two-strings",
+        "practice-edit-distance",
+        "practice-longest-increasing-subsequence",
+        "practice-number-of-longest-increasing-subsequence",
+        "practice-largest-divisible-subset",
+        "practice-longest-string-chain",
+        "practice-longest-arithmetic-subsequence",
+        "practice-longest-arithmetic-subsequence-of-given-difference",
+        "practice-length-of-longest-fibonacci-subsequence",
+        "practice-longest-palindromic-substring",
+        "practice-palindromic-substrings",
+        "practice-longest-palindromic-subsequence",
+        "practice-interleaving-string",
+        "practice-word-break",
+        "practice-extra-characters-in-a-string",
+        "practice-minimum-insertion-steps-to-make-a-string-palindrome",
+        "practice-distinct-subsequences",
+        "practice-shortest-common-supersequence",
+        "practice-russian-doll-envelopes",
+        "practice-maximum-height-by-stacking-cuboids",
+        "practice-minimum-number-of-removals-to-make-mountain-array",
+        "practice-find-the-longest-valid-obstacle-course-at-each-position",
+        "practice-concatenated-words",
+        "practice-word-break-ii",
+        "practice-regular-expression-matching"
+      ],
+      "cheatSheetId": "sheet-string-states",
+      "checkIds": [
+        "check-dp-strings-01",
+        "check-dp-strings-02",
+        "check-dp-strings-03",
+        "check-dp-strings-04",
+        "check-dp-strings-05",
+        "check-dp-strings-06",
+        "check-dp-strings-07",
+        "check-dp-strings-08",
+        "check-dp-strings-09",
+        "check-dp-strings-10",
+        "check-dp-strings-11",
+        "check-dp-strings-12",
+        "check-dp-strings-13",
+        "check-dp-strings-14",
+        "check-dp-strings-15"
+      ],
+      "drillIds": [
+        "java-33d-telemetry",
+        "java-33d-patch",
+        "java-33d-cooling",
+        "java-33d-echo",
+        "java-33d-beacon",
+        "java-33d-frames"
+      ]
+    },
+    {
+      "id": "algorithm-selection",
+      "title": "Choosing the algorithm",
+      "group": "dsa-core",
+      "order": 37,
+      "prereqs": [
+        "greedy",
+        "backtracking",
+        "dynamic-programming"
+      ],
+      "skills": [
+        "greedy",
+        "backtracking",
+        "dynamic-programming"
+      ],
+      "resources": [
+        "card-selection-compare",
+        "card-selection-budget",
+        "resource-33e-bt",
+        "resource-33d-wb",
+        "resource-33c-vf",
+        "practice-best-time-to-buy-and-sell-stock",
+        "practice-pascals-triangle",
+        "practice-combination-sum",
+        "practice-restore-ip-addresses",
+        "practice-matchsticks-to-square",
+        "practice-decode-ways",
+        "practice-coin-change",
+        "practice-partition-equal-subset-sum",
+        "practice-maximum-profit-in-job-scheduling",
+        "practice-n-queens-ii"
+      ],
+      "cheatSheetId": "sheet-algorithm-selection",
+      "checkIds": [
+        "check-algorithm-selection-01",
+        "check-algorithm-selection-02",
+        "check-algorithm-selection-03",
+        "check-algorithm-selection-04",
+        "check-algorithm-selection-05",
+        "check-algorithm-selection-06"
+      ],
+      "drillIds": [
+        "java-33e-relay",
+        "java-33e-pulses",
+        "java-33e-rebates"
+      ]
+    },
+    {
+      "id": "binary-search-answer",
+      "title": "Binary search on the answer",
+      "group": "dsa-core",
+      "order": 40,
+      "prereqs": [
+        "binary-search",
+        "greedy"
+      ],
+      "skills": [
+        "binary-search",
+        "greedy"
+      ],
+      "resources": [
+        "card-answer-predicate",
+        "card-answer-validation",
+        "resource-34a-cp",
+        "resource-34a-math",
+        "card-greedy-proof",
+        "card-heap",
+        "practice-first-bad-version",
+        "practice-count-negative-numbers-in-a-sorted-matrix",
+        "practice-capacity-to-ship-packages-within-d-days",
+        "practice-koko-eating-bananas",
+        "practice-find-the-smallest-divisor-given-a-threshold",
+        "practice-minimum-number-of-days-to-make-m-bouquets",
+        "practice-minimum-time-to-complete-trips",
+        "practice-magnetic-force-between-two-balls",
+        "practice-kth-smallest-element-in-a-sorted-matrix",
+        "practice-split-array-largest-sum",
+        "practice-kth-smallest-number-in-multiplication-table",
+        "practice-find-k-th-smallest-pair-distance"
+      ],
+      "cheatSheetId": "sheet-answer-design",
+      "checkIds": [
+        "check-binary-search-answer-01",
+        "check-binary-search-answer-02",
+        "check-binary-search-answer-03",
+        "check-binary-search-answer-04",
+        "check-binary-search-answer-05",
+        "check-binary-search-answer-06",
+        "check-binary-search-answer-07"
+      ],
+      "drillIds": [
+        "java-34a-archive",
+        "java-34a-anchors",
+        "java-34a-chimes"
+      ]
+    },
+    {
+      "id": "monotonic-stack",
+      "title": "Monotonic stack and deque",
+      "group": "dsa-core",
+      "order": 41,
+      "prereqs": [
+        "stack",
+        "queue",
+        "sliding-window"
+      ],
+      "skills": [
+        "stack",
+        "queue",
+        "sliding-window"
+      ],
+      "resources": [
+        "card-mono-neighbor",
+        "card-mono-ownership",
+        "card-mono-basin",
+        "card-mono-window",
+        "sheet-mono-select",
+        "sheet-mono-traces",
+        "resource-34c-vis",
+        "resource-34c-us",
+        "resource-34c-sw",
+        "resource-34c-mit",
+        "resource-34c-dq",
+        "resource-34c-ad",
+        "resource-31-pq",
+        "practice-next-greater-element-i",
+        "practice-final-prices-with-a-special-discount-in-a-shop",
+        "practice-minimum-size-subarray-sum",
+        "practice-daily-temperatures",
+        "practice-online-stock-span",
+        "practice-next-greater-element-ii",
+        "practice-car-fleet",
+        "practice-remove-k-digits",
+        "practice-remove-duplicate-letters",
+        "practice-sum-of-subarray-minimums",
+        "practice-sum-of-subarray-ranges",
+        "practice-132-pattern",
+        "practice-longest-continuous-subarray-limit",
+        "practice-jump-game-vi",
+        "practice-find-the-most-competitive-subsequence",
+        "practice-maximum-width-ramp",
+        "practice-steps-to-make-array-non-decreasing",
+        "practice-longest-well-performing-interval",
+        "practice-largest-rectangle-in-histogram",
+        "practice-maximal-rectangle",
+        "practice-trapping-rain-water",
+        "practice-sliding-window-maximum",
+        "practice-constrained-subsequence-sum",
+        "practice-shortest-subarray-with-sum-at-least-k",
+        "practice-number-of-visible-people-in-a-queue",
+        "practice-sum-of-total-strength-of-wizards",
+        "practice-maximum-score-of-a-good-subarray"
+      ],
+      "cheatSheetId": "sheet-mono-java",
+      "checkIds": [
+        "check-monotonic-stack-01",
+        "check-monotonic-stack-02",
+        "check-monotonic-stack-03",
+        "check-monotonic-stack-04",
+        "check-monotonic-stack-05",
+        "check-monotonic-stack-06",
+        "check-monotonic-stack-07",
+        "check-monotonic-stack-08",
+        "check-monotonic-stack-09",
+        "check-monotonic-stack-10",
+        "check-monotonic-stack-11",
+        "check-monotonic-stack-12",
+        "check-monotonic-stack-13",
+        "check-monotonic-stack-14",
+        "check-monotonic-stack-15"
+      ],
+      "drillIds": [
+        "java-34c-relay",
+        "java-34c-channels",
+        "java-34c-audit",
+        "java-34c-dispatch",
+        "java-34c-seal",
+        "java-34c-recovery"
+      ]
+    },
+    {
+      "id": "bit-manipulation",
+      "title": "Bit manipulation and bitmasks",
+      "group": "dsa-core",
+      "order": 42,
+      "prereqs": [
+        "complexity",
+        "arrays"
+      ],
+      "skills": [
+        "integer-arithmetic"
+      ],
+      "resources": [
+        "card-bit-width",
+        "card-bit-patterns",
+        "card-bit-xor",
+        "card-bit-subsets",
+        "sheet-bit-api",
+        "sheet-bit-select",
+        "resource-34d-vis",
+        "resource-34d-book",
+        "resource-34d-j15",
+        "resource-34d-integer",
+        "resource-34d-bitset",
+        "resource-pre",
+        "card-trie",
+        "practice-number-of-1-bits",
+        "practice-power-of-two",
+        "practice-power-of-four",
+        "practice-counting-bits",
+        "practice-hamming-distance",
+        "practice-binary-number-with-alternating-bits",
+        "practice-complement-of-base-10-integer",
+        "practice-single-number",
+        "practice-missing-number",
+        "practice-reverse-bits",
+        "practice-find-the-difference",
+        "practice-sum-of-two-integers",
+        "practice-bitwise-and-of-numbers-range",
+        "practice-single-number-ii",
+        "practice-single-number-iii",
+        "practice-total-hamming-distance",
+        "practice-subsets",
+        "practice-gray-code",
+        "practice-maximum-product-of-word-lengths",
+        "practice-utf-8-validation",
+        "practice-minimum-flips-to-make-a-or-b-equal-to-c",
+        "practice-maximum-xor-of-two-numbers-in-an-array",
+        "practice-xor-queries-of-a-subarray",
+        "practice-divide-two-integers",
+        "practice-minimize-xor",
+        "practice-maximum-number-of-achievable-transfer-requests",
+        "practice-number-of-valid-words-for-each-puzzle",
+        "practice-partition-to-k-equal-sum-subsets",
+        "practice-minimum-array-end"
+      ],
+      "cheatSheetId": "sheet-bit-java",
+      "checkIds": [
+        "check-bit-manipulation-01",
+        "check-bit-manipulation-02",
+        "check-bit-manipulation-03",
+        "check-bit-manipulation-04",
+        "check-bit-manipulation-05",
+        "check-bit-manipulation-06",
+        "check-bit-manipulation-07",
+        "check-bit-manipulation-08",
+        "check-bit-manipulation-09",
+        "check-bit-manipulation-10",
+        "check-bit-manipulation-11",
+        "check-bit-manipulation-12",
+        "check-bit-manipulation-13",
+        "check-bit-manipulation-14",
+        "check-bit-manipulation-15"
+      ],
+      "drillIds": [
+        "java-34d-stamp",
+        "java-34d-lane",
+        "java-34d-tariff",
+        "java-34d-overlay",
+        "java-34d-ballast",
+        "java-34d-badges"
+      ]
+    },
+    {
+      "id": "c-programming-memory",
+      "title": "C programming, pointers and memory",
+      "group": "systems",
+      "order": 43,
+      "prereqs": [
+        "complexity",
+        "arrays",
+        "bit-manipulation"
+      ],
+      "skills": [
+        "c-memory"
+      ],
+      "resources": [
+        "card-c-extent",
+        "card-c-device",
+        "card-c-ownership",
+        "sheet-c-interview",
+        "resource-c-std",
+        "resource-c-alloc",
+        "resource-c-vol",
+        "resource-c-mmio",
+        "resource-c-asan",
+        "resource-c-msan",
+        "practice-design-circular-queue",
+        "practice-string-compression"
+      ],
+      "cheatSheetId": "sheet-c-review",
+      "checkIds": [
+        "check-c-programming-memory-01",
+        "check-c-programming-memory-02",
+        "check-c-programming-memory-03",
+        "check-c-programming-memory-04",
+        "check-c-programming-memory-05",
+        "check-c-programming-memory-06",
+        "check-c-programming-memory-07",
+        "check-c-programming-memory-08"
+      ],
+      "drillIds": [
+        "sys-c-ring",
+        "sys-c-register",
+        "sys-c-label"
+      ]
+    },
+    {
+      "id": "cpp-modern-raii",
+      "title": "Modern C++ and RAII",
+      "group": "systems",
+      "order": 44,
+      "prereqs": [
+        "c-programming-memory",
+        "hash-map",
+        "complexity"
+      ],
+      "skills": [
+        "cpp-lifetime"
+      ],
+      "resources": [
+        "card-cpp-value",
+        "card-cpp-move",
+        "card-cpp-borrow",
+        "sheet-cpp-interview",
+        "resource-cpp-std",
+        "resource-cpp-guide",
+        "resource-cpp-abi",
+        "resource-cpp-asan",
+        "resource-cpp-java",
+        "practice-remove-element",
+        "practice-lru-cache"
+      ],
+      "cheatSheetId": "sheet-cpp-guide",
+      "checkIds": [
+        "check-cpp-modern-raii-01",
+        "check-cpp-modern-raii-02",
+        "check-cpp-modern-raii-03",
+        "check-cpp-modern-raii-04",
+        "check-cpp-modern-raii-05",
+        "check-cpp-modern-raii-06",
+        "check-cpp-modern-raii-07",
+        "check-cpp-modern-raii-08"
+      ],
+      "drillIds": [
+        "sys-cpp-owner",
+        "sys-cpp-guard",
+        "sys-cpp-repair"
+      ]
+    },
+    {
+      "id": "linux-os",
+      "title": "Linux and operating systems",
+      "group": "systems",
+      "order": 45,
+      "prereqs": [
+        "c-programming-memory"
+      ],
+      "skills": [
+        "os-linux"
+      ],
+      "resources": [
+        "card-os-execution",
+        "card-os-mapping",
+        "card-os-lifecycle",
+        "sheet-os-interview",
+        "resource-os-ost",
+        "resource-os-man",
+        "resource-os-pipe",
+        "resource-os-mm",
+        "resource-os-sig",
+        "resource-os-std",
+        "practice-single-threaded-cpu"
+      ],
+      "cheatSheetId": "sheet-os-guide",
+      "checkIds": [
+        "check-linux-os-01",
+        "check-linux-os-02",
+        "check-linux-os-03",
+        "check-linux-os-04",
+        "check-linux-os-05",
+        "check-linux-os-06",
+        "check-linux-os-07",
+        "check-linux-os-08"
+      ],
+      "drillIds": [
+        "sys-os-pipe",
+        "sys-os-page",
+        "sys-os-signal"
+      ]
+    },
+    {
+      "id": "computer-architecture",
+      "title": "Computer architecture and the memory hierarchy",
+      "group": "systems",
+      "order": 46,
+      "prereqs": [
+        "c-programming-memory",
+        "arrays",
+        "complexity",
+        "linux-os"
+      ],
+      "skills": [
+        "computer-architecture"
+      ],
+      "resources": [
+        "card-arch-execute",
+        "card-arch-cache",
+        "card-arch-sharing",
+        "sheet-arch-interview",
+        "resource-arch-cpu",
+        "resource-arch-mit",
+        "resource-arch-parallel",
+        "resource-arch-intel",
+        "resource-arch-bar",
+        "resource-arch-dma",
+        "practice-transpose-matrix"
+      ],
+      "cheatSheetId": "sheet-arch-guide",
+      "checkIds": [
+        "check-computer-architecture-01",
+        "check-computer-architecture-02",
+        "check-computer-architecture-03",
+        "check-computer-architecture-04",
+        "check-computer-architecture-05",
+        "check-computer-architecture-06",
+        "check-computer-architecture-07",
+        "check-computer-architecture-08"
+      ],
+      "drillIds": [
+        "sys-arch-cache",
+        "sys-arch-fields",
+        "sys-arch-walk"
+      ]
+    },
+    {
+      "id": "concurrency-sync",
+      "title": "Concurrency and synchronization",
+      "group": "systems",
+      "order": 47,
+      "prereqs": [
+        "c-programming-memory",
+        "linux-os",
+        "computer-architecture",
+        "cpp-modern-raii"
+      ],
+      "skills": [
+        "concurrency-sync"
+      ],
+      "resources": [
+        "card-conc-invariant",
+        "card-conc-queue",
+        "card-conc-progress",
+        "sheet-conc-interview",
+        "resource-conc-pos",
+        "resource-conc-c",
+        "resource-conc-cpp",
+        "resource-conc-java",
+        "resource-conc-util",
+        "resource-conc-ost",
+        "practice-print-in-order"
+      ],
+      "cheatSheetId": "sheet-conc-guide",
+      "checkIds": [
+        "check-concurrency-sync-01",
+        "check-concurrency-sync-02",
+        "check-concurrency-sync-03",
+        "check-concurrency-sync-04",
+        "check-concurrency-sync-05",
+        "check-concurrency-sync-06",
+        "check-concurrency-sync-07",
+        "check-concurrency-sync-08"
+      ],
+      "drillIds": [
+        "sys-conc-queue",
+        "sys-conc-counter",
+        "sys-conc-locks"
+      ]
+    },
+    {
+      "id": "networking-sockets",
+      "title": "Networking and sockets",
+      "group": "systems",
+      "order": 48,
+      "prereqs": [
+        "c-programming-memory",
+        "linux-os"
+      ],
+      "skills": [
+        "networking-sockets"
+      ],
+      "resources": [
+        "card-net-stack",
+        "card-net-frame",
+        "card-net-server",
+        "sheet-net-interview",
+        "resource-net-r9293",
+        "resource-net-r5681",
+        "resource-net-man",
+        "resource-net-tcp",
+        "resource-net-epoll",
+        "resource-net-rfc",
+        "practice-validate-ip-address"
+      ],
+      "cheatSheetId": "sheet-net-guide",
+      "checkIds": [
+        "check-networking-sockets-01",
+        "check-networking-sockets-02",
+        "check-networking-sockets-03",
+        "check-networking-sockets-04",
+        "check-networking-sockets-05",
+        "check-networking-sockets-06",
+        "check-networking-sockets-07",
+        "check-networking-sockets-08"
+      ],
+      "drillIds": [
+        "sys-net-parser",
+        "sys-net-codec",
+        "sys-net-echo"
+      ]
+    },
+    {
+      "id": "debugging-build-profiling",
+      "title": "Debugging, build tools and profiling",
+      "group": "systems",
+      "order": 49,
+      "prereqs": [
+        "c-programming-memory",
+        "linux-os"
+      ],
+      "skills": [
+        "debugging-profiling"
+      ],
+      "resources": [
+        "card-dbg-loop",
+        "card-dbg-build",
+        "card-dbg-profile",
+        "sheet-dbg-interview",
+        "resource-dbg-gdb",
+        "resource-dbg-lldb",
+        "resource-dbg-asan",
+        "resource-dbg-make",
+        "resource-dbg-cmake",
+        "resource-dbg-flame",
+        "practice-first-bad-version"
+      ],
+      "cheatSheetId": "sheet-dbg-guide",
+      "checkIds": [
+        "check-debugging-build-profiling-01",
+        "check-debugging-build-profiling-02",
+        "check-debugging-build-profiling-03",
+        "check-debugging-build-profiling-04",
+        "check-debugging-build-profiling-05",
+        "check-debugging-build-profiling-06",
+        "check-debugging-build-profiling-07",
+        "check-debugging-build-profiling-08"
+      ],
+      "drillIds": [
+        "sys-dbg-repair",
+        "sys-dbg-profile",
+        "sys-dbg-bisect"
+      ]
+    },
+    {
+      "id": "gpu-parallel",
+      "title": "GPU and parallel computing",
+      "group": "systems",
+      "order": 50,
+      "prereqs": [
+        "computer-architecture",
+        "concurrency-sync",
+        "c-programming-memory",
+        "prefix-sum"
+      ],
+      "skills": [
+        "gpu-parallel"
+      ],
+      "resources": [
+        "card-gpu-launch",
+        "card-gpu-memory",
+        "card-gpu-patterns",
+        "sheet-gpu-interview",
+        "resource-gpu-gpu",
+        "resource-gpu-best",
+        "resource-gpu-hip",
+        "resource-gpu-cl",
+        "resource-gpu-scan",
+        "resource-gpu-roof",
+        "practice-running-sum-of-1d-array"
+      ],
+      "cheatSheetId": "sheet-gpu-guide",
+      "checkIds": [
+        "check-gpu-parallel-01",
+        "check-gpu-parallel-02",
+        "check-gpu-parallel-03",
+        "check-gpu-parallel-04",
+        "check-gpu-parallel-05",
+        "check-gpu-parallel-06",
+        "check-gpu-parallel-07",
+        "check-gpu-parallel-08"
+      ],
+      "drillIds": [
+        "sys-gpu-grid",
+        "sys-gpu-scan",
+        "sys-gpu-lanes"
+      ]
+    },
+    {
+      "id": "java-collections",
+      "title": "Java collections",
+      "group": "swe",
+      "order": 51,
+      "prereqs": [
+        "java-jvm",
+        "hash-map"
+      ],
+      "skills": [
+        "java-collections"
+      ],
+      "resources": [
+        "card-jcol-index",
+        "card-jcol-edit",
+        "card-jcol-rank",
+        "sheet-jcol-interview",
+        "resource-jcol-map",
+        "resource-jcol-linkedhashmap",
+        "resource-jcol-treeset",
+        "resource-jcol-sequencedcollection"
+      ],
+      "cheatSheetId": "sheet-jcol-guide",
+      "checkIds": [
+        "check-java-collections-01",
+        "check-java-collections-02",
+        "check-java-collections-03",
+        "check-java-collections-04",
+        "check-java-collections-05",
+        "check-java-collections-06",
+        "check-java-collections-07",
+        "check-java-collections-08"
+      ],
+      "drillIds": [
+        "backend-java-lru",
+        "backend-java-prune",
+        "backend-java-alerts"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Software testing",
+      "group": "swe",
+      "order": 52,
+      "prereqs": [
+        "java-jvm"
+      ],
+      "skills": [
+        "testing"
+      ],
+      "resources": [
+        "card-test-seams",
+        "card-test-signal",
+        "sheet-test-interview",
+        "resource-test-junit",
+        "resource-test-mockito",
+        "resource-test-pit",
+        "resource-test-jqwik"
+      ],
+      "cheatSheetId": "sheet-test-guide",
+      "checkIds": [
+        "check-testing-01",
+        "check-testing-02",
+        "check-testing-03",
+        "check-testing-04",
+        "check-testing-05",
+        "check-testing-06"
+      ],
+      "drillIds": [
+        "backend-java-window",
+        "backend-java-quota"
+      ]
+    },
+    {
+      "id": "api-design",
+      "title": "API design",
+      "group": "swe",
+      "order": 53,
+      "prereqs": [
+        "networking-sockets"
+      ],
+      "skills": [
+        "api-design"
+      ],
+      "resources": [
+        "card-api-contract",
+        "card-api-replay",
+        "card-api-population",
+        "sheet-api-interview",
+        "resource-api-semantics",
+        "resource-api-problems",
+        "resource-api-key",
+        "resource-api-graphql"
+      ],
+      "cheatSheetId": "sheet-api-guide",
+      "checkIds": [
+        "check-api-design-01",
+        "check-api-design-02",
+        "check-api-design-03",
+        "check-api-design-04",
+        "check-api-design-05",
+        "check-api-design-06",
+        "check-api-design-07",
+        "check-api-design-08"
+      ],
+      "drillIds": [
+        "backend-java-replay",
+        "backend-java-seek"
+      ]
+    },
+    {
+      "id": "sd-framework",
+      "title": "Frame the design interview",
+      "group": "swe",
+      "order": 54,
+      "prereqs": [],
+      "skills": [
+        "system-design",
+        "communication",
+        "sd-requirements"
+      ],
+      "resources": [
+        "card-sdf-interview-start",
+        "card-sdf-interview-steps",
+        "card-sdf-interview-choose",
+        "card-sdf-promise",
+        "card-sdf-steer",
+        "sheet-sdf-interview",
+        "resource-sdf-objectives",
+        "resource-sdf-sizing",
+        "sheet-sdf-interview-practice",
+        "resource-sdf-prep-amazon",
+        "resource-sdf-hi-delivery"
+      ],
+      "cheatSheetId": "sheet-sdf-guide",
+      "checkIds": [
+        "check-sd-01",
+        "check-sd-02",
+        "check-sd-03",
+        "check-sd-04"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-estimation",
+      "title": "Estimate load and reliability",
+      "group": "swe",
+      "order": 55,
+      "prereqs": [],
+      "skills": [
+        "system-design",
+        "sd-estimation"
+      ],
+      "resources": [
+        "card-sdf-estimate-start",
+        "card-sdf-demand",
+        "card-sdf-volume",
+        "card-sdf-budget",
+        "resource-sdf-tail",
+        "resource-sdf-availability",
+        "resource-sdf-deadlines",
+        "sheet-sdf-estimation-reference",
+        "sheet-sdf-estimate-practice",
+        "resource-sdf-hi-numbers"
+      ],
+      "cheatSheetId": "sheet-sdf-math",
+      "checkIds": [
+        "check-sd-206",
+        "check-sd-207",
+        "check-sd-07",
+        "check-sd-208",
+        "check-sd-209",
+        "check-sd-210",
+        "check-sd-211"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-request-path",
+      "title": "Trace a request and model the data",
+      "group": "swe",
+      "order": 56,
+      "prereqs": [
+        "networking-sockets"
+      ],
+      "skills": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ],
+      "resources": [
+        "card-sdf-path-start",
+        "card-sdf-path-failures",
+        "card-sdf-path-data",
+        "card-sdf-trace",
+        "card-sdf-access",
+        "resource-sdf-monitoring",
+        "resource-sdf-traces",
+        "resource-sdf-model",
+        "sheet-sdf-path-practice",
+        "resource-sdf-hi-networking",
+        "resource-sdf-hi-modeling"
+      ],
+      "cheatSheetId": "sheet-sdf-path",
+      "checkIds": [
+        "check-sd-12",
+        "check-sd-13",
+        "check-sd-14",
+        "check-sd-15",
+        "check-sd-16"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-rate-limiting",
+      "title": "Rate limiting",
+      "group": "swe",
+      "order": 57,
+      "prereqs": [
+        "sd-estimation"
+      ],
+      "skills": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ],
+      "resources": [
+        "card-sdf-windows",
+        "card-sdf-bucket",
+        "card-sdf-quota",
+        "sheet-sdf-rate-interview",
+        "resource-sdf-meter",
+        "resource-sdf-counters",
+        "resource-sdf-atomic",
+        "resource-sdf-overload"
+      ],
+      "cheatSheetId": "sheet-sdf-rate-guide",
+      "checkIds": [
+        "check-sd-17",
+        "check-sd-18",
+        "check-sd-19",
+        "check-sd-20",
+        "check-sd-21",
+        "check-sd-22"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-caching",
+      "title": "Caching",
+      "group": "swe",
+      "order": 58,
+      "prereqs": [
+        "sd-request-path"
+      ],
+      "skills": [
+        "system-design",
+        "system-design-caching"
+      ],
+      "resources": [
+        "card-sdf-cache-start",
+        "card-sdf-cache-flow",
+        "card-sdf-cache-writes",
+        "card-sdf-cache-races",
+        "card-sdf-cache-stampede",
+        "card-sdf-cache-choose",
+        "card-sdf-freshness",
+        "card-sdf-herd",
+        "card-sdf-edge",
+        "sheet-sdf-cache-interview",
+        "sheet-sdf-cache-practice",
+        "resource-sdf-leases",
+        "resource-sdf-ring",
+        "resource-sdf-eviction",
+        "resource-sdf-cache-practice",
+        "resource-sdf-cache-http",
+        "resource-sdf-cache-persistence",
+        "resource-sdf-cache-hi",
+        "resource-sdf-cache-hi-reads",
+        "resource-sdf-cache-hi-distributed",
+        "sheet-sdf-scaling-reads"
+      ],
+      "cheatSheetId": "sheet-sdf-cache-guide",
+      "checkIds": [
+        "check-sd-201",
+        "check-sd-202",
+        "check-sd-203",
+        "check-sd-26",
+        "check-sd-27",
+        "check-sd-28",
+        "check-sd-204",
+        "check-sd-205"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-load-balancing",
+      "title": "Load balancing",
+      "group": "swe",
+      "order": 59,
+      "prereqs": [
+        "sd-request-path",
+        "networking-sockets"
+      ],
+      "skills": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ],
+      "resources": [
+        "card-sdf-routing",
+        "card-sdf-choices",
+        "card-sdf-capacity",
+        "sheet-sdf-balance-interview",
+        "resource-sdf-choices",
+        "resource-sdf-datacenter",
+        "resource-sdf-frontend",
+        "resource-sdf-probes"
+      ],
+      "cheatSheetId": "sheet-sdf-balance-guide",
+      "checkIds": [
+        "check-sd-29",
+        "check-sd-30",
+        "check-sd-31",
+        "check-sd-32",
+        "check-sd-33",
+        "check-sd-34"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-data-store-selection",
+      "title": "Choose a store by workload",
+      "group": "swe",
+      "order": 60,
+      "prereqs": [
+        "sd-estimation",
+        "sd-request-path"
+      ],
+      "skills": [
+        "system-design",
+        "sd-data-modeling"
+      ],
+      "resources": [
+        "card-sdf-authority",
+        "card-sdf-shape",
+        "card-sdf-rebuild",
+        "sheet-sdf-store-interview",
+        "resource-sdf-models",
+        "resource-sdf-bigtable",
+        "resource-sdf-projection",
+        "resource-sdf-object"
+      ],
+      "cheatSheetId": "sheet-sdf-store-guide",
+      "checkIds": [
+        "check-sd-35",
+        "check-sd-36",
+        "check-sd-37",
+        "check-sd-38",
+        "check-sd-39",
+        "check-sd-40"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-storage-indexing",
+      "title": "Storage engines and index design",
+      "group": "swe",
+      "order": 61,
+      "prereqs": [
+        "sd-data-store-selection",
+        "computer-architecture"
+      ],
+      "skills": [
+        "system-design",
+        "sd-data-modeling"
+      ],
+      "resources": [
+        "card-sdf-wal",
+        "card-sdf-pages",
+        "card-sdf-runs",
+        "card-sdf-indexes",
+        "sheet-sdf-engine-interview",
+        "resource-sdf-lsm",
+        "resource-sdf-cstore",
+        "resource-sdf-bloom",
+        "resource-sdf-sstable",
+        "sheet-sdf-scaling-reads"
+      ],
+      "cheatSheetId": "sheet-sdf-engine-guide",
+      "checkIds": [
+        "check-sd-41",
+        "check-sd-42",
+        "check-sd-43",
+        "check-sd-44",
+        "check-sd-45",
+        "check-sd-46",
+        "check-sd-47",
+        "check-sd-48"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-partitioning",
+      "title": "Partition keys and online moves",
+      "group": "swe",
+      "order": 62,
+      "prereqs": [
+        "sd-data-store-selection",
+        "sd-estimation"
+      ],
+      "skills": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ],
+      "resources": [
+        "card-sdf-skew",
+        "card-sdf-scatter",
+        "card-sdf-move",
+        "sheet-sdf-partition-interview",
+        "resource-sdf-shards",
+        "resource-sdf-stripes",
+        "resource-sdf-hotspot",
+        "resource-sdf-slots",
+        "sheet-sdf-scaling-writes"
+      ],
+      "cheatSheetId": "sheet-sdf-partition-guide",
+      "checkIds": [
+        "check-sd-49",
+        "check-sd-50",
+        "check-sd-51",
+        "check-sd-52",
+        "check-sd-53",
+        "check-sd-54"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-replication",
+      "title": "Replication, failover and recovery",
+      "group": "swe",
+      "order": 63,
+      "prereqs": [
+        "sd-data-store-selection",
+        "networking-sockets"
+      ],
+      "skills": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ],
+      "resources": [
+        "card-sdf-replicas",
+        "card-sdf-lag",
+        "card-sdf-restore",
+        "sheet-sdf-replica-interview",
+        "resource-sdf-dynamo",
+        "resource-sdf-standby",
+        "resource-sdf-pitr",
+        "resource-sdf-leadership",
+        "sheet-sdf-scaling-reads"
+      ],
+      "cheatSheetId": "sheet-sdf-replica-guide",
+      "checkIds": [
+        "check-sd-55",
+        "check-sd-56",
+        "check-sd-57",
+        "check-sd-58",
+        "check-sd-59",
+        "check-sd-60"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-messaging-models",
+      "title": "Queues, topics and retained logs",
+      "group": "swe",
+      "order": 64,
+      "prereqs": [
+        "sd-request-path",
+        "sd-storage-indexing"
+      ],
+      "skills": [
+        "system-design",
+        "sd-messaging-async"
+      ],
+      "resources": [
+        "card-sdf-channels",
+        "card-sdf-receipts",
+        "card-sdf-envelope",
+        "sheet-sdf-channels-interview",
+        "resource-sdf-competing",
+        "resource-sdf-claim",
+        "resource-sdf-visibility",
+        "resource-sdf-log-essay"
+      ],
+      "cheatSheetId": "sheet-sdf-channels-guide",
+      "checkIds": [
+        "check-sd-61",
+        "check-sd-62",
+        "check-sd-63",
+        "check-sd-64",
+        "check-sd-65",
+        "check-sd-66"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-delivery-ordering",
+      "title": "Delivery, order and duplicate effects",
+      "group": "swe",
+      "order": 65,
+      "prereqs": [
+        "sd-messaging-models",
+        "api-design"
+      ],
+      "skills": [
+        "system-design",
+        "sd-messaging-async"
+      ],
+      "resources": [
+        "card-sdf-path",
+        "card-sdf-order",
+        "card-sdf-checkpoint",
+        "card-sdf-dedupe",
+        "sheet-sdf-delivery-interview",
+        "resource-sdf-confirms",
+        "resource-sdf-log-boundary",
+        "resource-sdf-processed",
+        "resource-sdf-repeat"
+      ],
+      "cheatSheetId": "sheet-sdf-delivery-guide",
+      "checkIds": [
+        "check-sd-67",
+        "check-sd-68",
+        "check-sd-69",
+        "check-sd-70",
+        "check-sd-71",
+        "check-sd-72",
+        "check-sd-73",
+        "check-sd-74"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-outbox-events",
+      "title": "Publishing committed changes",
+      "group": "swe",
+      "order": 66,
+      "prereqs": [
+        "sd-delivery-ordering",
+        "sd-data-store-selection"
+      ],
+      "skills": [
+        "system-design",
+        "sd-messaging-async"
+      ],
+      "resources": [
+        "card-sdf-intent",
+        "card-sdf-relay",
+        "card-sdf-receiver",
+        "sheet-sdf-publication-interview",
+        "resource-sdf-outbox",
+        "resource-sdf-polling",
+        "resource-sdf-tailing",
+        "resource-sdf-event-meaning"
+      ],
+      "cheatSheetId": "sheet-sdf-publication-guide",
+      "checkIds": [
+        "check-sd-75",
+        "check-sd-76",
+        "check-sd-77",
+        "check-sd-78",
+        "check-sd-79",
+        "check-sd-80"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-retries-backpressure",
+      "title": "Retries, backpressure and consumer lag",
+      "group": "swe",
+      "order": 67,
+      "prereqs": [
+        "sd-messaging-models",
+        "sd-rate-limiting"
+      ],
+      "skills": [
+        "system-design",
+        "sd-scaling-bottlenecks"
+      ],
+      "resources": [
+        "card-sdf-amplification",
+        "card-sdf-quarantine",
+        "card-sdf-headroom",
+        "sheet-sdf-recovery-interview",
+        "resource-sdf-dead-letter",
+        "resource-sdf-queue-age",
+        "resource-sdf-jitter",
+        "resource-sdf-leveling",
+        "sheet-sdf-scaling-writes"
+      ],
+      "cheatSheetId": "sheet-sdf-recovery-guide",
+      "checkIds": [
+        "check-sd-81",
+        "check-sd-82",
+        "check-sd-83",
+        "check-sd-84",
+        "check-sd-85",
+        "check-sd-86"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-consistency-models",
+      "title": "What may a reader observe?",
+      "group": "swe",
+      "order": 68,
+      "prereqs": [
+        "sd-replication",
+        "sd-data-store-selection"
+      ],
+      "skills": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ],
+      "resources": [
+        "card-sdf-histories",
+        "card-sdf-session-floor",
+        "card-sdf-partition-choice",
+        "sheet-sdf-visibility-interview",
+        "resource-sdf-real-time",
+        "resource-sdf-sessions",
+        "resource-sdf-cap-paper",
+        "resource-sdf-pacelc"
+      ],
+      "cheatSheetId": "sheet-sdf-visibility-guide",
+      "checkIds": [
+        "check-sd-87",
+        "check-sd-88",
+        "check-sd-89",
+        "check-sd-90",
+        "check-sd-91",
+        "check-sd-92"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-quorums-consensus",
+      "title": "Quorums, consensus and safe leadership",
+      "group": "swe",
+      "order": 69,
+      "prereqs": [
+        "sd-consistency-models",
+        "sd-partitioning"
+      ],
+      "skills": [
+        "system-design",
+        "sd-storage-partitioning-replication"
+      ],
+      "resources": [
+        "card-sdf-intersection",
+        "card-sdf-term",
+        "card-sdf-fence",
+        "sheet-sdf-quorum-interview",
+        "resource-sdf-replica-set",
+        "resource-sdf-watch-scope",
+        "resource-sdf-stale-holder",
+        "resource-sdf-agreement"
+      ],
+      "cheatSheetId": "sheet-sdf-quorum-guide",
+      "checkIds": [
+        "check-sd-93",
+        "check-sd-94",
+        "check-sd-95",
+        "check-sd-96",
+        "check-sd-97",
+        "check-sd-98",
+        "check-sd-99"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-clocks-failures",
+      "title": "Clocks, causality and partial failure",
+      "group": "swe",
+      "order": 70,
+      "prereqs": [
+        "sd-consistency-models",
+        "sd-delivery-ordering"
+      ],
+      "skills": [
+        "system-design",
+        "sd-reliability-failure"
+      ],
+      "resources": [
+        "card-sdf-wall-time",
+        "card-sdf-causal-trace",
+        "card-sdf-silence",
+        "sheet-sdf-time-interview",
+        "resource-sdf-logical",
+        "resource-sdf-distributed-time",
+        "resource-sdf-uncertainty",
+        "resource-sdf-detectors"
+      ],
+      "cheatSheetId": "sheet-sdf-time-guide",
+      "checkIds": [
+        "check-sd-100",
+        "check-sd-101",
+        "check-sd-102",
+        "check-sd-103",
+        "check-sd-104",
+        "check-sd-105",
+        "check-sd-106"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-reliability-patterns",
+      "title": "Contain service failures and recover workflows",
+      "group": "swe",
+      "order": 71,
+      "prereqs": [
+        "sd-clocks-failures",
+        "sd-retries-backpressure"
+      ],
+      "skills": [
+        "system-design",
+        "sd-reliability-failure"
+      ],
+      "resources": [
+        "card-sdf-call-budget",
+        "card-sdf-isolate",
+        "card-sdf-cascade",
+        "card-sdf-compensate",
+        "sheet-sdf-resilience-interview",
+        "resource-sdf-load-control",
+        "resource-sdf-remedies",
+        "resource-sdf-metastability",
+        "resource-sdf-trial"
+      ],
+      "cheatSheetId": "sheet-sdf-resilience-guide",
+      "checkIds": [
+        "check-sd-107",
+        "check-sd-108",
+        "check-sd-109",
+        "check-sd-110",
+        "check-sd-111",
+        "check-sd-112",
+        "check-sd-113"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-multiregion-dr",
+      "title": "Regional authority and disaster recovery",
+      "group": "swe",
+      "order": 72,
+      "prereqs": [
+        "sd-quorums-consensus",
+        "sd-reliability-patterns"
+      ],
+      "skills": [
+        "system-design",
+        "sd-reliability-failure"
+      ],
+      "resources": [
+        "card-sdf-regions",
+        "card-sdf-cutover",
+        "card-sdf-rehearsal",
+        "sheet-sdf-regional-interview",
+        "resource-sdf-dr-options",
+        "resource-sdf-recovery-objectives",
+        "resource-sdf-static-stability",
+        "resource-sdf-game-day"
+      ],
+      "cheatSheetId": "sheet-sdf-regional-guide",
+      "checkIds": [
+        "check-sd-114",
+        "check-sd-115",
+        "check-sd-116",
+        "check-sd-117",
+        "check-sd-118",
+        "check-sd-119",
+        "check-sd-120"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-url-shortener",
+      "title": "Design a URL shortener",
+      "group": "swe",
+      "order": 73,
+      "prereqs": [
+        "sd-estimation",
+        "sd-caching",
+        "sd-data-store-selection",
+        "sd-partitioning"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-link-scope",
+        "card-sds-link-load",
+        "card-sds-link-contract",
+        "card-sds-link-design",
+        "card-sds-link-incident",
+        "card-sds-link-walk",
+        "sheet-sds-link-interview",
+        "sheet-sds-link-practice",
+        "sheet-sds-link-mistakes",
+        "resource-sds-mapping",
+        "resource-sds-targets",
+        "resource-sds-ranges",
+        "resource-sds-uri"
+      ],
+      "cheatSheetId": "sheet-sds-link-guide",
+      "checkIds": [
+        "check-sd-121",
+        "check-sd-122",
+        "check-sd-123",
+        "check-sd-124",
+        "check-sd-125",
+        "check-sd-126",
+        "check-sd-127",
+        "check-sd-128"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-rate-limiter",
+      "title": "Design a distributed rate limiter",
+      "group": "swe",
+      "order": 74,
+      "prereqs": [
+        "sd-rate-limiting",
+        "sd-consistency-models",
+        "sd-retries-backpressure"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-limit-scope",
+        "card-sds-limit-load",
+        "card-sds-limit-contract",
+        "card-sds-limit-design",
+        "card-sds-limit-incident",
+        "card-sds-limit-walk",
+        "sheet-sds-limit-interview",
+        "sheet-sds-limit-practice",
+        "sheet-sds-limit-mistakes",
+        "resource-sds-shared-limit",
+        "resource-sds-local-limit",
+        "resource-sds-decision-errors",
+        "resource-sds-rule-versions"
+      ],
+      "cheatSheetId": "sheet-sds-limit-guide",
+      "checkIds": [
+        "check-sd-129",
+        "check-sd-130",
+        "check-sd-131",
+        "check-sd-132",
+        "check-sd-133",
+        "check-sd-134",
+        "check-sd-135",
+        "check-sd-136"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-news-feed",
+      "title": "Design a news feed",
+      "group": "swe",
+      "order": 75,
+      "prereqs": [
+        "sd-caching",
+        "sd-partitioning",
+        "sd-outbox-events",
+        "sd-consistency-models"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-feed-scope",
+        "card-sds-feed-load",
+        "card-sds-feed-contract",
+        "card-sds-feed-design",
+        "card-sds-feed-incident",
+        "card-sds-feed-walk",
+        "sheet-sds-feed-interview",
+        "sheet-sds-feed-practice",
+        "sheet-sds-feed-mistakes",
+        "resource-sds-inboxes",
+        "resource-sds-feed-view",
+        "resource-sds-page-order",
+        "resource-sds-tuple"
+      ],
+      "cheatSheetId": "sheet-sds-feed-guide",
+      "checkIds": [
+        "check-sd-137",
+        "check-sd-138",
+        "check-sd-139",
+        "check-sd-140",
+        "check-sd-141",
+        "check-sd-142",
+        "check-sd-143",
+        "check-sd-144"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-chat",
+      "title": "Design a chat and messaging service",
+      "group": "swe",
+      "order": 76,
+      "prereqs": [
+        "sd-delivery-ordering",
+        "sd-consistency-models",
+        "sd-partitioning",
+        "sd-caching"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-chat-scope",
+        "card-sds-chat-load",
+        "card-sds-chat-contract",
+        "card-sds-chat-design",
+        "card-sds-chat-incident",
+        "card-sds-chat-walk",
+        "sheet-sds-chat-interview",
+        "sheet-sds-chat-practice",
+        "sheet-sds-chat-mistakes",
+        "resource-sds-chat-duplex",
+        "resource-sds-chat-stream",
+        "resource-sds-chat-history",
+        "resource-sds-chat-session"
+      ],
+      "cheatSheetId": "sheet-sds-chat-guide",
+      "checkIds": [
+        "check-sd-145",
+        "check-sd-146",
+        "check-sd-147",
+        "check-sd-148",
+        "check-sd-149",
+        "check-sd-150",
+        "check-sd-151",
+        "check-sd-152"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-notifications",
+      "title": "Design a notification service",
+      "group": "swe",
+      "order": 77,
+      "prereqs": [
+        "sd-outbox-events",
+        "sd-retries-backpressure",
+        "sd-rate-limiting"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-notify-scope",
+        "card-sds-notify-load",
+        "card-sds-notify-contract",
+        "card-sds-notify-design",
+        "card-sds-notify-incident",
+        "card-sds-notify-walk",
+        "sheet-sds-notify-interview",
+        "sheet-sds-notify-practice",
+        "sheet-sds-notify-mistakes",
+        "resource-sds-notify-push",
+        "resource-sds-notify-binding",
+        "resource-sds-notify-optout",
+        "resource-sds-notify-pacing"
+      ],
+      "cheatSheetId": "sheet-sds-notify-guide",
+      "checkIds": [
+        "check-sd-153",
+        "check-sd-154",
+        "check-sd-155",
+        "check-sd-156",
+        "check-sd-157",
+        "check-sd-158",
+        "check-sd-159",
+        "check-sd-160"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-file-sync",
+      "title": "Design distributed file storage and sync",
+      "group": "swe",
+      "order": 78,
+      "prereqs": [
+        "sd-storage-indexing",
+        "sd-replication",
+        "sd-consistency-models",
+        "sd-clocks-failures"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-sync-scope",
+        "card-sds-sync-load",
+        "card-sds-sync-contract",
+        "card-sds-sync-design",
+        "card-sds-sync-incident",
+        "card-sds-sync-walk",
+        "sheet-sds-sync-interview",
+        "sheet-sds-sync-practice",
+        "sheet-sds-sync-mistakes",
+        "resource-sds-sync-resume",
+        "resource-sds-sync-grants",
+        "resource-sds-sync-scan",
+        "resource-sds-sync-versions"
+      ],
+      "cheatSheetId": "sheet-sds-sync-guide",
+      "checkIds": [
+        "check-sd-161",
+        "check-sd-162",
+        "check-sd-163",
+        "check-sd-164",
+        "check-sd-165",
+        "check-sd-166",
+        "check-sd-167",
+        "check-sd-168"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-search",
+      "title": "Design a search service",
+      "group": "swe",
+      "order": 79,
+      "prereqs": [
+        "sd-storage-indexing",
+        "sd-partitioning",
+        "sd-caching",
+        "sd-outbox-events"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-search-scope",
+        "card-sds-search-load",
+        "card-sds-search-contract",
+        "card-sds-search-design",
+        "card-sds-search-incident",
+        "card-sds-search-walk",
+        "sheet-sds-search-interview",
+        "sheet-sds-search-practice",
+        "sheet-sds-search-mistakes",
+        "resource-sds-search-text",
+        "resource-sds-search-refresh",
+        "resource-sds-search-alias",
+        "resource-sds-search-rank"
+      ],
+      "cheatSheetId": "sheet-sds-search-guide",
+      "checkIds": [
+        "check-sd-169",
+        "check-sd-170",
+        "check-sd-171",
+        "check-sd-172",
+        "check-sd-173",
+        "check-sd-174",
+        "check-sd-175",
+        "check-sd-176"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-payments-ledger",
+      "title": "Design a payments and ledger system",
+      "group": "swe",
+      "order": 80,
+      "prereqs": [
+        "sd-outbox-events",
+        "sd-consistency-models",
+        "sd-delivery-ordering",
+        "sd-retries-backpressure"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-pay-scope",
+        "card-sds-pay-load",
+        "card-sds-pay-contract",
+        "card-sds-pay-design",
+        "card-sds-pay-incident",
+        "card-sds-pay-walk",
+        "sheet-sds-pay-interview",
+        "sheet-sds-pay-practice",
+        "sheet-sds-pay-mistakes",
+        "resource-sds-pay-journal",
+        "resource-sds-pay-retry",
+        "resource-sds-pay-callback",
+        "resource-sds-pay-hold"
+      ],
+      "cheatSheetId": "sheet-sds-pay-guide",
+      "checkIds": [
+        "check-sd-177",
+        "check-sd-178",
+        "check-sd-179",
+        "check-sd-180",
+        "check-sd-181",
+        "check-sd-182",
+        "check-sd-183",
+        "check-sd-184"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-ride-matching",
+      "title": "Design a ride matching service",
+      "group": "swe",
+      "order": 81,
+      "prereqs": [
+        "sd-partitioning",
+        "sd-caching",
+        "sd-clocks-failures",
+        "sd-replication"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-ride-scope",
+        "card-sds-ride-load",
+        "card-sds-ride-contract",
+        "card-sds-ride-design",
+        "card-sds-ride-incident",
+        "card-sds-ride-walk",
+        "sheet-sds-ride-interview",
+        "sheet-sds-ride-practice",
+        "sheet-sds-ride-mistakes",
+        "resource-sds-ride-neighbors",
+        "resource-sds-ride-distance",
+        "resource-sds-ride-assignment",
+        "resource-sds-ride-privacy"
+      ],
+      "cheatSheetId": "sheet-sds-ride-guide",
+      "checkIds": [
+        "check-sd-185",
+        "check-sd-186",
+        "check-sd-187",
+        "check-sd-188",
+        "check-sd-189",
+        "check-sd-190",
+        "check-sd-191",
+        "check-sd-192"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "sd-scenario-metrics-pipeline",
+      "title": "Design a metrics and telemetry pipeline",
+      "group": "swe",
+      "order": 82,
+      "prereqs": [
+        "sd-messaging-models",
+        "sd-storage-indexing",
+        "sd-partitioning",
+        "sd-retries-backpressure"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-sds-metrics-scope",
+        "card-sds-metrics-load",
+        "card-sds-metrics-contract",
+        "card-sds-metrics-design",
+        "card-sds-metrics-incident",
+        "card-sds-metrics-walk",
+        "sheet-sds-metrics-interview",
+        "sheet-sds-metrics-practice",
+        "sheet-sds-metrics-mistakes",
+        "resource-sds-metrics-labels",
+        "resource-sds-metrics-rules",
+        "resource-sds-metrics-time",
+        "resource-sds-metrics-sampling"
+      ],
+      "cheatSheetId": "sheet-sds-metrics-guide",
+      "checkIds": [
+        "check-sd-193",
+        "check-sd-194",
+        "check-sd-195",
+        "check-sd-196",
+        "check-sd-197",
+        "check-sd-198",
+        "check-sd-199",
+        "check-sd-200"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-composition-inheritance",
+      "title": "Composition, inheritance and substitution",
+      "group": "swe",
+      "order": 83,
+      "prereqs": [
+        "java-jvm"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-compose-1",
+        "card-lld-compose-2",
+        "card-lld-compose-3",
+        "card-lld-compose-4",
+        "card-lld-compose-5",
+        "sheet-lld-compose-interview",
+        "sheet-lld-compose-lab",
+        "resource-lld-compose-interfaces",
+        "resource-lld-compose-construction",
+        "resource-lld-compose-sealed",
+        "resource-lld-compose-switch"
+      ],
+      "cheatSheetId": "sheet-lld-compose-guide",
+      "checkIds": [
+        "check-lld-01",
+        "check-lld-02",
+        "check-lld-03",
+        "check-lld-04",
+        "check-lld-05",
+        "check-lld-06",
+        "check-lld-07",
+        "check-lld-08"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-solid-cohesion-coupling",
+      "title": "SOLID, cohesion and coupling",
+      "group": "swe",
+      "order": 84,
+      "prereqs": [
+        "lld-composition-inheritance"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-solid-1",
+        "card-lld-solid-2",
+        "card-lld-solid-3",
+        "card-lld-solid-4",
+        "card-lld-solid-5",
+        "sheet-lld-solid-interview",
+        "sheet-lld-solid-lab",
+        "resource-lld-solid-tell",
+        "resource-lld-solid-domain",
+        "resource-lld-solid-layers",
+        "resource-lld-solid-packages"
+      ],
+      "cheatSheetId": "sheet-lld-solid-guide",
+      "checkIds": [
+        "check-lld-09",
+        "check-lld-10",
+        "check-lld-11",
+        "check-lld-12",
+        "check-lld-13",
+        "check-lld-14",
+        "check-lld-15",
+        "check-lld-16"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-class-interface-design",
+      "title": "Designing classes and interfaces",
+      "group": "swe",
+      "order": 85,
+      "prereqs": [
+        "lld-solid-cohesion-coupling",
+        "java-collections"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-roles-1",
+        "card-lld-roles-2",
+        "card-lld-roles-3",
+        "card-lld-roles-4",
+        "card-lld-roles-5",
+        "sheet-lld-roles-interview",
+        "sheet-lld-roles-lab",
+        "resource-lld-roles-access",
+        "resource-lld-roles-iterable",
+        "resource-lld-roles-collection",
+        "resource-lld-roles-predicate"
+      ],
+      "cheatSheetId": "sheet-lld-roles-guide",
+      "checkIds": [
+        "check-lld-17",
+        "check-lld-18",
+        "check-lld-19",
+        "check-lld-20",
+        "check-lld-21",
+        "check-lld-22",
+        "check-lld-23",
+        "check-lld-24"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-design-patterns",
+      "title": "Choosing Java design patterns",
+      "group": "swe",
+      "order": 86,
+      "prereqs": [
+        "lld-class-interface-design"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-patterns-1",
+        "card-lld-patterns-2",
+        "card-lld-patterns-3",
+        "card-lld-patterns-4",
+        "card-lld-patterns-5",
+        "sheet-lld-patterns-interview",
+        "sheet-lld-patterns-lab",
+        "resource-lld-patterns-function",
+        "resource-lld-patterns-consumer",
+        "resource-lld-patterns-proxy",
+        "resource-lld-patterns-supplier"
+      ],
+      "cheatSheetId": "sheet-lld-patterns-guide",
+      "checkIds": [
+        "check-lld-25",
+        "check-lld-26",
+        "check-lld-27",
+        "check-lld-28",
+        "check-lld-29",
+        "check-lld-30",
+        "check-lld-31",
+        "check-lld-32"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-contracts-invariants-errors",
+      "title": "Contracts, invariants and errors",
+      "group": "swe",
+      "order": 87,
+      "prereqs": [
+        "lld-class-interface-design",
+        "api-design"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-contract-1",
+        "card-lld-contract-2",
+        "card-lld-contract-3",
+        "card-lld-contract-4",
+        "card-lld-contract-5",
+        "sheet-lld-contract-interview",
+        "sheet-lld-contract-lab",
+        "resource-lld-contract-objects",
+        "resource-lld-contract-throwable",
+        "resource-lld-contract-ordering",
+        "resource-lld-contract-binary"
+      ],
+      "cheatSheetId": "sheet-lld-contract-guide",
+      "checkIds": [
+        "check-lld-33",
+        "check-lld-34",
+        "check-lld-35",
+        "check-lld-36",
+        "check-lld-37",
+        "check-lld-38",
+        "check-lld-39",
+        "check-lld-40"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-injection-testability-refactoring",
+      "title": "Injection, testing and safe refactoring",
+      "group": "swe",
+      "order": 88,
+      "prereqs": [
+        "lld-design-patterns",
+        "lld-contracts-invariants-errors",
+        "testing"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-inject-1",
+        "card-lld-inject-2",
+        "card-lld-inject-3",
+        "card-lld-inject-4",
+        "card-lld-inject-5",
+        "sheet-lld-inject-interview",
+        "sheet-lld-inject-lab",
+        "resource-lld-inject-wiring",
+        "resource-lld-inject-extract",
+        "resource-lld-inject-replace",
+        "resource-lld-inject-parameters"
+      ],
+      "cheatSheetId": "sheet-lld-inject-guide",
+      "checkIds": [
+        "check-lld-41",
+        "check-lld-42",
+        "check-lld-43",
+        "check-lld-44",
+        "check-lld-45",
+        "check-lld-46",
+        "check-lld-47",
+        "check-lld-48"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-scenario-parking-lot",
+      "title": "Design a parking lot",
+      "group": "swe",
+      "order": 89,
+      "prereqs": [
+        "lld-class-interface-design",
+        "lld-design-patterns"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-lld-parking-1",
+        "card-lld-parking-2",
+        "card-lld-parking-3",
+        "card-lld-parking-4",
+        "card-lld-parking-5",
+        "card-lld-parking-6",
+        "sheet-lld-parking-interview",
+        "sheet-lld-parking-practice",
+        "sheet-lld-parking-mistakes",
+        "resource-lld-parking-instant",
+        "resource-lld-parking-duration",
+        "resource-lld-parking-set",
+        "resource-lld-parking-clock"
+      ],
+      "cheatSheetId": "sheet-lld-parking-guide",
+      "checkIds": [
+        "check-lld-49",
+        "check-lld-50",
+        "check-lld-51",
+        "check-lld-52",
+        "check-lld-53",
+        "check-lld-54",
+        "check-lld-55",
+        "check-lld-56"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-scenario-vending-machine",
+      "title": "Design a vending machine",
+      "group": "swe",
+      "order": 90,
+      "prereqs": [
+        "lld-design-patterns",
+        "lld-contracts-invariants-errors"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-lld-vend-1",
+        "card-lld-vend-2",
+        "card-lld-vend-3",
+        "card-lld-vend-4",
+        "card-lld-vend-5",
+        "card-lld-vend-6",
+        "sheet-lld-vend-interview",
+        "sheet-lld-vend-practice",
+        "sheet-lld-vend-mistakes",
+        "resource-lld-vend-enum",
+        "resource-lld-vend-guard",
+        "resource-lld-vend-overflow",
+        "resource-lld-vend-optional"
+      ],
+      "cheatSheetId": "sheet-lld-vend-guide",
+      "checkIds": [
+        "check-lld-57",
+        "check-lld-58",
+        "check-lld-59",
+        "check-lld-60",
+        "check-lld-61",
+        "check-lld-62",
+        "check-lld-63",
+        "check-lld-64"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-concurrency-design",
+      "title": "Concurrency design and verification",
+      "group": "swe",
+      "order": 91,
+      "prereqs": [
+        "java-concurrency",
+        "lld-contracts-invariants-errors"
+      ],
+      "skills": [
+        "system-design",
+        "lld-object-design"
+      ],
+      "resources": [
+        "card-lld-locks-1",
+        "card-lld-locks-2",
+        "card-lld-locks-3",
+        "card-lld-locks-4",
+        "card-lld-locks-5",
+        "sheet-lld-locks-interview",
+        "sheet-lld-locks-lab",
+        "resource-lld-locks-latch",
+        "resource-lld-locks-barrier",
+        "resource-lld-locks-stamps",
+        "resource-lld-locks-lock"
+      ],
+      "cheatSheetId": "sheet-lld-locks-guide",
+      "checkIds": [
+        "check-lld-65",
+        "check-lld-66",
+        "check-lld-67",
+        "check-lld-68",
+        "check-lld-69",
+        "check-lld-70",
+        "check-lld-71",
+        "check-lld-72"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-scenario-inventory-reservation",
+      "title": "Design concurrent inventory reservations",
+      "group": "swe",
+      "order": 92,
+      "prereqs": [
+        "lld-concurrency-design",
+        "lld-injection-testability-refactoring"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-lld-stock-1",
+        "card-lld-stock-2",
+        "card-lld-stock-3",
+        "card-lld-stock-4",
+        "card-lld-stock-5",
+        "card-lld-stock-6",
+        "sheet-lld-stock-interview",
+        "sheet-lld-stock-practice",
+        "sheet-lld-stock-mistakes",
+        "resource-lld-stock-reference",
+        "resource-lld-stock-map",
+        "resource-lld-stock-readers",
+        "resource-lld-stock-units"
+      ],
+      "cheatSheetId": "sheet-lld-stock-guide",
+      "checkIds": [
+        "check-lld-73",
+        "check-lld-74",
+        "check-lld-75",
+        "check-lld-76",
+        "check-lld-77",
+        "check-lld-78",
+        "check-lld-79",
+        "check-lld-80"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "lld-scenario-task-scheduler",
+      "title": "Design a task scheduler and worker lifecycle",
+      "group": "swe",
+      "order": 93,
+      "prereqs": [
+        "lld-concurrency-design",
+        "lld-injection-testability-refactoring"
+      ],
+      "skills": [
+        "system-design"
+      ],
+      "resources": [
+        "card-lld-tasks-1",
+        "card-lld-tasks-2",
+        "card-lld-tasks-3",
+        "card-lld-tasks-4",
+        "card-lld-tasks-5",
+        "card-lld-tasks-6",
+        "sheet-lld-tasks-interview",
+        "sheet-lld-tasks-practice",
+        "sheet-lld-tasks-mistakes",
+        "resource-lld-tasks-queue",
+        "resource-lld-tasks-scheduled",
+        "resource-lld-tasks-factory",
+        "resource-lld-tasks-rejection"
+      ],
+      "cheatSheetId": "sheet-lld-tasks-guide",
+      "checkIds": [
+        "check-lld-81",
+        "check-lld-82",
+        "check-lld-83",
+        "check-lld-84",
+        "check-lld-85",
+        "check-lld-86",
+        "check-lld-87",
+        "check-lld-88"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-sql-queries-joins",
+      "title": "Queries, joins and aggregation",
+      "group": "swe",
+      "order": 94,
+      "prereqs": [],
+      "skills": [
+        "sql",
+        "sql-joins"
+      ],
+      "resources": [
+        "card-db-query-1",
+        "card-db-query-2",
+        "card-db-query-3",
+        "card-db-query-4",
+        "card-db-query-5",
+        "sheet-db-query-interview",
+        "sheet-db-query-lab",
+        "sheet-db-query-answers",
+        "resource-db-query-queries-table-expressions",
+        "resource-db-query-functions-comparison",
+        "resource-db-query-queries-union",
+        "resource-db-query-functions-aggregate"
+      ],
+      "cheatSheetId": "sheet-db-query-guide",
+      "checkIds": [
+        "check-db-01",
+        "check-db-02",
+        "check-db-03",
+        "check-db-04",
+        "check-db-05",
+        "check-db-06",
+        "check-db-07",
+        "check-db-08"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-sql-subqueries-ctes",
+      "title": "Subqueries and common table expressions",
+      "group": "swe",
+      "order": 95,
+      "prereqs": [
+        "db-sql-queries-joins"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-subq-1",
+        "card-db-subq-2",
+        "card-db-subq-3",
+        "card-db-subq-4",
+        "card-db-subq-5",
+        "sheet-db-subq-interview",
+        "sheet-db-subq-lab",
+        "sheet-db-subq-answers",
+        "resource-db-subq-functions-subquery",
+        "resource-db-subq-queries-with",
+        "resource-db-subq-queries-select-lists",
+        "resource-db-subq-queries-values"
+      ],
+      "cheatSheetId": "sheet-db-subq-guide",
+      "checkIds": [
+        "check-db-09",
+        "check-db-10",
+        "check-db-11",
+        "check-db-12",
+        "check-db-13",
+        "check-db-14",
+        "check-db-15",
+        "check-db-16"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-sql-window-functions",
+      "title": "Window functions and ordered analysis",
+      "group": "swe",
+      "order": 96,
+      "prereqs": [
+        "db-sql-subqueries-ctes"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-window-1",
+        "card-db-window-2",
+        "card-db-window-3",
+        "card-db-window-4",
+        "card-db-window-5",
+        "sheet-db-window-interview",
+        "sheet-db-window-lab",
+        "sheet-db-window-answers",
+        "resource-db-window-tutorial-window",
+        "resource-db-window-functions-window",
+        "resource-db-window-sql-select",
+        "resource-db-window-sql-expressions"
+      ],
+      "cheatSheetId": "sheet-db-window-guide",
+      "checkIds": [
+        "check-db-17",
+        "check-db-18",
+        "check-db-19",
+        "check-db-20",
+        "check-db-21",
+        "check-db-22",
+        "check-db-23",
+        "check-db-24"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-schema-design-constraints",
+      "title": "Schema design and constraints",
+      "group": "swe",
+      "order": 97,
+      "prereqs": [
+        "db-sql-queries-joins"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-schema-1",
+        "card-db-schema-2",
+        "card-db-schema-3",
+        "card-db-schema-4",
+        "card-db-schema-5",
+        "sheet-db-schema-interview",
+        "sheet-db-schema-lab",
+        "sheet-db-schema-answers",
+        "resource-db-schema-ddl-constraints",
+        "resource-db-schema-ddl-identity-columns",
+        "resource-db-schema-datatype-numeric",
+        "resource-db-schema-datatype-datetime"
+      ],
+      "cheatSheetId": "sheet-db-schema-guide",
+      "checkIds": [
+        "check-db-25",
+        "check-db-26",
+        "check-db-27",
+        "check-db-28",
+        "check-db-29",
+        "check-db-30",
+        "check-db-31",
+        "check-db-32"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-transactions-isolation",
+      "title": "Transactions and isolation",
+      "group": "swe",
+      "order": 98,
+      "prereqs": [
+        "db-schema-design-constraints"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-txn-1",
+        "card-db-txn-2",
+        "card-db-txn-3",
+        "card-db-txn-4",
+        "card-db-txn-5",
+        "sheet-db-txn-interview",
+        "sheet-db-txn-lab",
+        "sheet-db-txn-answers",
+        "resource-db-txn-transaction-iso",
+        "resource-db-txn-explicit-locking",
+        "resource-db-txn-mvcc-serialization-failure-handling",
+        "resource-db-txn-sql-insert"
+      ],
+      "cheatSheetId": "sheet-db-txn-guide",
+      "checkIds": [
+        "check-db-33",
+        "check-db-34",
+        "check-db-35",
+        "check-db-36",
+        "check-db-37",
+        "check-db-38",
+        "check-db-39",
+        "check-db-40"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-indexing-query-plans",
+      "title": "Indexing and query plans",
+      "group": "swe",
+      "order": 99,
+      "prereqs": [
+        "db-schema-design-constraints",
+        "sd-storage-indexing"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-index-1",
+        "card-db-index-2",
+        "card-db-index-3",
+        "card-db-index-4",
+        "card-db-index-5",
+        "sheet-db-index-interview",
+        "sheet-db-index-lab",
+        "sheet-db-index-answers",
+        "resource-db-index-indexes-multicolumn",
+        "resource-db-index-indexes-index-only-scans",
+        "resource-db-index-using-explain",
+        "resource-db-index-indexes-types"
+      ],
+      "cheatSheetId": "sheet-db-index-guide",
+      "checkIds": [
+        "check-db-41",
+        "check-db-42",
+        "check-db-43",
+        "check-db-44",
+        "check-db-45",
+        "check-db-46",
+        "check-db-47",
+        "check-db-48"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "db-engineering-practice",
+      "title": "Database engineering practice",
+      "group": "swe",
+      "order": 100,
+      "prereqs": [
+        "db-transactions-isolation",
+        "db-indexing-query-plans"
+      ],
+      "skills": [
+        "sql"
+      ],
+      "resources": [
+        "card-db-ops-1",
+        "card-db-ops-2",
+        "card-db-ops-3",
+        "card-db-ops-4",
+        "card-db-ops-5",
+        "sheet-db-ops-interview",
+        "sheet-db-ops-lab",
+        "sheet-db-ops-answers",
+        "resource-db-ops-sql-altertable",
+        "resource-db-ops-sql-createindex",
+        "resource-db-ops-monitoring-stats",
+        "resource-db-ops-libpq-exec"
+      ],
+      "cheatSheetId": "sheet-db-ops-guide",
+      "checkIds": [
+        "check-db-49",
+        "check-db-50",
+        "check-db-51",
+        "check-db-52",
+        "check-db-53",
+        "check-db-54",
+        "check-db-55",
+        "check-db-56"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "math-matrix",
+      "title": "Matrix algorithms and integer mathematics · external practice only",
+      "group": "dsa-core",
+      "order": 101,
+      "prereqs": [
+        "arrays"
+      ],
+      "skills": [
+        "arrays",
+        "integer-arithmetic"
+      ],
+      "resources": [
+        "practice-rotate-image",
+        "practice-spiral-matrix",
+        "practice-set-matrix-zeroes",
+        "practice-plus-one",
+        "practice-reverse-integer",
+        "practice-happy-number",
+        "practice-multiply-strings",
+        "practice-detect-squares",
+        "practice-add-binary",
+        "practice-range-sum-query-2d-immutable",
+        "practice-excel-sheet-column-title",
+        "practice-greatest-common-divisor-of-strings",
+        "practice-greatest-common-divisor-traversal",
+        "practice-insert-greatest-common-divisors-in-linked-list",
+        "practice-powx-n",
+        "practice-transpose-matrix",
+        "practice-minimum-time-visiting-all-points"
+      ],
+      "cheatSheetId": null,
+      "checkIds": [],
+      "drillIds": []
+    }
+  ],
+  "requiresContract": "1.4.0"
+}

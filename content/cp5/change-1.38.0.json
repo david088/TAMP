@@ -1,0 +1,37 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.37.0",
+  "treeTo": "1.38.0",
+  "nodeChanges": [
+    {
+      "id": "trees",
+      "append": {
+        "resources": [
+          "card-tree-up",
+          "card-tree-down",
+          "card-tree-meet",
+          "card-tree-rebuild",
+          "sheet-tree-orders"
+        ],
+        "checkIds": [
+          "check-trees-05",
+          "check-trees-06",
+          "check-trees-07",
+          "check-trees-08",
+          "check-trees-09",
+          "check-trees-10",
+          "check-trees-11",
+          "check-trees-12"
+        ],
+        "drillIds": [
+          "java-37a-cable",
+          "java-37b-limits",
+          "java-37c-records"
+        ]
+      },
+      "sheetBefore": "sheet-tree-orders",
+      "sheetAfter": "sheet-tree-choose"
+    }
+  ],
+  "navigationAppend": {}
+}

@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-ui-c32`, curriculum 1.37.0 (31 December 2026). It adds beginner lessons and practice sheets for starting a system design interview, tracing a request and estimating load, six new estimation questions, safer restoring of older backups, and a collapsible sidebar.
+> **Status:** build `sim-cp5-c33`, curriculum 1.38.0 (31 December 2026). It adds four tree lessons, a sheet for planning a tree solution, eight knowledge checks and three guided exercises.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -31,10 +31,10 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 | Content | Count |
 |---|---:|
 | Topics | 99 |
-| Learning cards | 333 |
-| Sheets | 218 |
-| Knowledge checks | 707 |
-| Guided coding exercises | 113 |
+| Learning cards | 337 |
+| Sheets | 219 |
+| Knowledge checks | 715 |
+| Guided coding exercises | 116 |
 | Timed coding questions | 5 |
 | System design sessions | 2 |
 | External resource links | 350 |
@@ -42,7 +42,7 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 
 ## How it works
 
-- **One page:** the app is a single self-contained HTML file of about 11.6 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
+- **One page:** the app is a single self-contained HTML file of about 12.2 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
 - **Runs as a Claude artifact:** learner records are kept in the artifact's private database, separate from the page.
 - **AI only on request:** AI is used to grade a submission, and only after you ask for it.
 - **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
@@ -78,15 +78,10 @@ The answer keys and grading rubrics are in this repository, so reading `content/
 The tests are Node scripts. They need Playwright, and some expect Chrome at `/usr/bin/google-chrome`. For example, after building:
 
 ```bash
-export OUT=/tmp/tamp-tests LOGS=/tmp/tamp-tests
-mkdir -p $OUT && cp tests/fixtures/c30/f29.json $OUT/
-git worktree add /tmp/tamp-c30r2 867a24a && python3 /tmp/tamp-c30r2/build.py
-TAMP_DIST=/tmp/tamp-c30r2/build-out/index.html ./run31.sh dump
-export TAMP_DIST=$PWD/build-out/index.html
-./run31r1.sh mk && ./run31r1.sh "new cut bad rev"
+TAMP_DIST=$PWD/build-out/index.html node tests/c32.js
 ```
 
-The first part makes test stores with the previous build. `run31.sh` has more parts, listed at the top of `tests/c31.js`.
+The tests for curriculum 1.38.0 are in `tests/c33.js` (run by `run33.sh`) and `tests/tamper33.py`. `c33.js` needs prepared test stores that are not in this repository; the top of the file lists them.
 
 Tests named after an earlier build were written for that build and may not pass on this one.
 

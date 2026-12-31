@@ -45,7 +45,9 @@ function holdPage(on) { byId('main').inert = on; document.querySelector('.skip')
 function closeMenu() { holdPage(false); byId('rail').classList.remove('open'); byId('menu').setAttribute('aria-expanded', 'false'); }
 function wireShell() {
   const rail = byId('rail'), menu = byId('menu'), size = () => rail.style.setProperty('--menu-top', Math.ceil(document.querySelector('.boardbar').getBoundingClientRect().bottom) + 'px');
-  menu.onclick = () => { const open = rail.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); holdPage(open); if (open) { size(); rail.querySelector('button').focus(); } };
+  menu.onclick = () => { const open = rail.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); holdPage(open); if (open) { size(); rail.querySelector('.navrow').focus(); } };
+  const fold = shut => { const d = document.documentElement.dataset; if (shut) d.rail = 'closed'; else delete d.rail; try { localStorage.setItem('tamp.rail', shut ? 'closed' : 'open'); } catch (_) { /* this device refuses storage: the choice lasts until reload */ } byId(shut ? 'railShow' : 'railHide').focus(); }; /* only these two buttons change it */
+  byId('railHide').onclick = () => fold(true); byId('railShow').onclick = () => fold(false);
   addEventListener('resize', () => { if (innerWidth >= 900) closeMenu(); else if (rail.classList.contains('open')) size(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { closeMenu(); menu.focus(); } });
   document.addEventListener('click', e => { if (rail.classList.contains('open') && !rail.contains(e.target) && !e.target.closest('.boardbar')) { closeMenu(); menu.focus(); } });

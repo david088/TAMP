@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tamp</title>
 <meta name="claude:search" content="A private interview practice app for Java coding questions. You pick a question, work against a timer, submit code and an explanation, get a strict AI review with scores, evidence and a provisional verdict, and the app saves your history and a queue of weaknesses to rehearse. Plain, quiet layout with a tab bar.">
-<script>try { const c = localStorage.getItem('tamp.theme'); document.documentElement.dataset.uiTheme = c === 'light' || c === 'dark' ? c : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; } catch (_) { }</script>
+<script>try { const c = localStorage.getItem('tamp.theme'); document.documentElement.dataset.uiTheme = c === 'light' || c === 'dark' ? c : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; } catch (_) { }
+try { if (localStorage.getItem('tamp.rail') === 'closed') document.documentElement.dataset.rail = 'closed'; } catch (_) { }</script>
 <style>
 /*CSS*/</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
-<aside class="rail" id="rail"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tamp</div><nav id="nav" class="navgroups" aria-label="Primary"></nav><div class="navstatus" role="group" aria-label="Privacy, storage and AI status"><strong>Private to you</strong><span id="status">Starting&hellip;</span></div></aside>
-<div class="main"><header class="boardbar"><button type="button" class="btn menu" id="menu" aria-expanded="false" aria-controls="rail"><span aria-hidden="true">&#9776;</span> Menu</button><strong id="context">Tamp</strong><div class="theme"><label for="theme">Theme</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
+<aside class="rail" id="rail"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tamp<button type="button" class="railbtn" id="railHide" aria-expanded="true" aria-controls="rail" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.4" y="3.4" width="15.2" height="13.2" rx="2.4"/><path d="M6.2 7.8v4.4"/></svg></button></div><nav id="nav" class="navgroups" aria-label="Primary"></nav><div class="navstatus" role="group" aria-label="Privacy, storage and AI status"><strong>Private to you</strong><span id="status">Starting&hellip;</span></div></aside>
+<div class="main"><header class="boardbar"><button type="button" class="railbtn" id="railShow" aria-expanded="false" aria-controls="rail" aria-label="Expand sidebar" title="Expand sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.4" y="3.4" width="15.2" height="13.2" rx="2.4"/><path d="M6.2 7.8v4.4"/></svg></button><button type="button" class="btn menu" id="menu" aria-expanded="false" aria-controls="rail"><span aria-hidden="true">&#9776;</span> Menu</button><strong id="context">Tamp</strong><div class="theme"><label for="theme">Theme</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></header>
 <main id="main" tabindex="-1">
 <h1 class="sr" id="appTitle">Tamp</h1>
 <p id="warn" class="bad hidden" role="alert"></p>

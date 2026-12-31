@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-sd3-c31r1`, curriculum 1.37.0 (31 December 2026). It adds beginner lessons and practice sheets for starting a system design interview, tracing a request and estimating load, six new estimation questions, and safer restoring of older backups.
+> **Status:** build `sim-ui-c32`, curriculum 1.37.0 (31 December 2026). It adds beginner lessons and practice sheets for starting a system design interview, tracing a request and estimating load, six new estimation questions, safer restoring of older backups, and a collapsible sidebar.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `5cf8e54ecb4dcb303ecf08543fceab7f00f26f49a2d7c123735b19eff70a661a`.
+This writes `build-out/index.html`. For this build its SHA-256 is `06e9a91da898591ccf3cb0b9fd4b96cf4ef023366b65c01c62e8ea244ac7dcbb`.
 
 Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 

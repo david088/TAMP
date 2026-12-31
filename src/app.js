@@ -1,5 +1,5 @@
 /* ===== APP: platform, store, flows and UI (Phase 1 vertical slice) ===== */
-const APP = 'sim-sd3-c31r1', SCHEMA = 1;
+const APP = 'sim-ui-c32', SCHEMA = 1;
 const $ = id => document.getElementById(id);
 let db = null, user = null, sample = null, dl = null, uid = null, storeName = 'none';
 const mem = {};

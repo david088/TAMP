@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-cp4-c30r2`, curriculum 1.36.0 (30 December 2026). It adds the redesigned interface, caching and capacity estimation for system design, more practice problems, and the extended stacks and queues topics.
+> **Status:** build `sim-sd3-c31r1`, curriculum 1.37.0 (31 December 2026). It adds beginner lessons and practice sheets for starting a system design interview, tracing a request and estimating load, six new estimation questions, and safer restoring of older backups.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `065248c798d11204a6b982ec0adc746b42e0752f69e2ae3d8139dbe3aa415031`.
+This writes `build-out/index.html`. For this build its SHA-256 is `5cf8e54ecb4dcb303ecf08543fceab7f00f26f49a2d7c123735b19eff70a661a`.
 
 Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
@@ -78,9 +78,15 @@ The answer keys and grading rubrics are in this repository, so reading `content/
 The tests are Node scripts. They need Playwright, and some expect Chrome at `/usr/bin/google-chrome`. For example, after building:
 
 ```bash
-mkdir -p /tmp/tamp-logs
-OUT=$PWD/tests/fixtures/c30 LOGS=/tmp/tamp-logs TAMP_DIST=$PWD/build-out/index.html ./run30r2.sh "n m v t"
+export OUT=/tmp/tamp-tests LOGS=/tmp/tamp-tests
+mkdir -p $OUT && cp tests/fixtures/c30/f29.json $OUT/
+git worktree add /tmp/tamp-c30r2 867a24a && python3 /tmp/tamp-c30r2/build.py
+TAMP_DIST=/tmp/tamp-c30r2/build-out/index.html ./run31.sh dump
+export TAMP_DIST=$PWD/build-out/index.html
+./run31r1.sh mk && ./run31r1.sh "new cut bad rev"
 ```
+
+The first part makes test stores with the previous build. `run31.sh` has more parts, listed at the top of `tests/c31.js`.
 
 Tests named after an earlier build were written for that build and may not pass on this one.
 

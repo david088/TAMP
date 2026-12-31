@@ -1,0 +1,589 @@
+{
+  "changeManifest": "System design release 3, interview start",
+  "manifestVersion": 1,
+  "date": "2026-12-30",
+  "status": "FINAL. 23 records verified by tamp-independent-qa on 2026-12-30. Installation still needs owner authorization.",
+  "approvedDelta": {
+    "version": "0.2",
+    "archiveSHA256": "2a78b0a92e7b0d1ad4a2bc2d4786a87353d484d15a1396b7bc655b1af54ae246",
+    "manifestSHA256": "b04031fe4256d84bd945ec44b476b852eb00ab41132a5235f62f709113e38227",
+    "recordsSHA256": "e0e93035765ea354fcce77dec51c92922383fa2bd8aea8c03439775e2b84d9f3",
+    "topicChangesSHA256": "d14dbd46d30e028c057e297bbea030df916eddbded3ae437e0e7b27ab3b108a5"
+  },
+  "baseline": {
+    "build": "sim-cp4-c30r2",
+    "artifactSHA256": "065248c798d11204a6b982ec0adc746b42e0752f69e2ae3d8139dbe3aa415031",
+    "artifactBytes": 11614768,
+    "tree": "1.36.0",
+    "packs": {
+      "java-foundations": "1.36.0",
+      "java-recall": "1.34.0",
+      "java-structures-guided": "1.21.0"
+    },
+    "contentHashes": {
+      "foundations": "sha256:9078e3c916fe298a56741cab123e1739a7034f7cb651b2d7c2842c20049737e6",
+      "checks": "sha256:3473f216e43ef6be8e8ee3e3612f8794b2094a45eed602a5e4857e49277690c9",
+      "drills": "sha256:6605fe5874b196acdf5c4f62be78dccace0e8647e679dfd8de10204a454d00a0",
+      "tree": "sha256:225299c08e8411a141b6ab8c52e9c3a27aea5fa7defbe9233240d9b1d54e4452",
+      "navmap": "sha256:6d603db00e5b6df201526d25d2a36d442c5f3fcda3132d44f91aaaf04c307029",
+      "change": "sha256:41e4551fdd221564a1d65722d92781d6416755b35498deced5117f7768201203"
+    }
+  },
+  "contract": "1.4.0",
+  "treeFrom": "1.36.0",
+  "treeTo": "1.37.0",
+  "navigationAppend": {},
+  "nodeChanges": [
+    {
+      "id": "sd-framework",
+      "before": {
+        "resources": [
+          "card-sdf-promise",
+          "card-sdf-steer",
+          "sheet-sdf-interview",
+          "resource-sdf-objectives",
+          "resource-sdf-sizing"
+        ],
+        "checkIds": [
+          "check-sd-01",
+          "check-sd-02",
+          "check-sd-03",
+          "check-sd-04"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-interview-start",
+          "card-sdf-interview-steps",
+          "card-sdf-interview-choose",
+          "card-sdf-promise",
+          "card-sdf-steer",
+          "sheet-sdf-interview",
+          "resource-sdf-objectives",
+          "resource-sdf-sizing",
+          "sheet-sdf-interview-practice",
+          "resource-sdf-prep-amazon",
+          "resource-sdf-hi-delivery"
+        ],
+        "checkIds": [
+          "check-sd-01",
+          "check-sd-02",
+          "check-sd-03",
+          "check-sd-04"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-interview-start",
+          "card-sdf-interview-steps",
+          "card-sdf-interview-choose",
+          "sheet-sdf-interview-practice",
+          "resource-sdf-prep-amazon",
+          "resource-sdf-hi-delivery"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-guide",
+      "sheetAfter": "sheet-sdf-guide"
+    },
+    {
+      "id": "sd-request-path",
+      "before": {
+        "resources": [
+          "card-sdf-trace",
+          "card-sdf-access",
+          "resource-sdf-monitoring",
+          "resource-sdf-traces",
+          "resource-sdf-model"
+        ],
+        "checkIds": [
+          "check-sd-12",
+          "check-sd-13",
+          "check-sd-14",
+          "check-sd-15",
+          "check-sd-16"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-path-start",
+          "card-sdf-path-failures",
+          "card-sdf-path-data",
+          "card-sdf-trace",
+          "card-sdf-access",
+          "resource-sdf-monitoring",
+          "resource-sdf-traces",
+          "resource-sdf-model",
+          "sheet-sdf-path-practice",
+          "resource-sdf-hi-networking",
+          "resource-sdf-hi-modeling"
+        ],
+        "checkIds": [
+          "check-sd-12",
+          "check-sd-13",
+          "check-sd-14",
+          "check-sd-15",
+          "check-sd-16"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-path-start",
+          "card-sdf-path-failures",
+          "card-sdf-path-data",
+          "sheet-sdf-path-practice",
+          "resource-sdf-hi-networking",
+          "resource-sdf-hi-modeling"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-path",
+      "sheetAfter": "sheet-sdf-path"
+    },
+    {
+      "id": "sd-estimation",
+      "before": {
+        "resources": [
+          "card-sdf-volume",
+          "card-sdf-budget",
+          "resource-sdf-tail",
+          "resource-sdf-availability",
+          "resource-sdf-deadlines",
+          "sheet-sdf-estimation-reference"
+        ],
+        "checkIds": [
+          "check-sd-05",
+          "check-sd-06",
+          "check-sd-07",
+          "check-sd-08",
+          "check-sd-09",
+          "check-sd-10",
+          "check-sd-11"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-estimate-start",
+          "card-sdf-demand",
+          "card-sdf-volume",
+          "card-sdf-budget",
+          "resource-sdf-tail",
+          "resource-sdf-availability",
+          "resource-sdf-deadlines",
+          "sheet-sdf-estimation-reference",
+          "sheet-sdf-estimate-practice",
+          "resource-sdf-hi-numbers"
+        ],
+        "checkIds": [
+          "check-sd-206",
+          "check-sd-207",
+          "check-sd-07",
+          "check-sd-208",
+          "check-sd-209",
+          "check-sd-210",
+          "check-sd-211"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-estimate-start",
+          "card-sdf-demand",
+          "sheet-sdf-estimate-practice",
+          "resource-sdf-hi-numbers"
+        ],
+        "checkIds": [
+          "check-sd-206",
+          "check-sd-207",
+          "check-sd-208",
+          "check-sd-209",
+          "check-sd-210",
+          "check-sd-211"
+        ]
+      },
+      "retiredFromTopic": {
+        "checkIds": [
+          "check-sd-05",
+          "check-sd-06",
+          "check-sd-08",
+          "check-sd-09",
+          "check-sd-10",
+          "check-sd-11"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-math",
+      "sheetAfter": "sheet-sdf-math"
+    }
+  ],
+  "items": [
+    {
+      "id": "card-sdf-interview-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Start here: what a design interview asks of you",
+      "draftHash": "sha256:2ca31ca3b700f6c86422f2641dc8d51b0f4882b50224605ecb34e1145b08ad92",
+      "finalHash": "sha256:48645dc0328ab4b8ad58b53238175bd6cc18ac6e5021ad3426a1024512ad4ef2"
+    },
+    {
+      "id": "card-sdf-interview-steps",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "How it works: the steps and the clock",
+      "draftHash": "sha256:0ff8336e0267beacf907fa6342236d7d998177062d849f6df7eefb1bee68a72b",
+      "finalHash": "sha256:93a89d47b7532336d8a6085bd889ae2fc08e992345e5ce0d3c77d4095d97bdd2"
+    },
+    {
+      "id": "card-sdf-interview-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Choose what to go deep on, and what to drop",
+      "draftHash": "sha256:beab015c2bcefcd459d91109a406e13d8d1e78ffc2ea139b5c94d48f8f4c84e8",
+      "finalHash": "sha256:850fafa489737c9f792b5a69ed2890c15d71f2a431ded02899f6e2db791f534c"
+    },
+    {
+      "id": "card-sdf-path-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Start here: what happens after a click",
+      "draftHash": "sha256:0dea82554900c00360db1934f95c3e48d6849b565d6fd900eb0598a10844ed84",
+      "finalHash": "sha256:5e70ad4b6fd7e8b451a14832a8420dfbc0f07551ca587dc84cd50a926ee2e6f3"
+    },
+    {
+      "id": "card-sdf-path-failures",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "How it works: where a request can stop",
+      "draftHash": "sha256:4752e981d5fa730c64ed8b54fa25c9564109401b628465704da8798af15901c1",
+      "finalHash": "sha256:62777710be02ae72927015d0a293fcd6486817eb6a1ec5eed3821241acd938fc"
+    },
+    {
+      "id": "card-sdf-path-data",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "From questions to a first data model",
+      "draftHash": "sha256:fbadf13454ec22f21a804722fd082077856ebd9d7e6e3f13ec39ccb681a5baea",
+      "finalHash": "sha256:ccc3b7608ac5954eeea4cb988dd8e4c813e9a4722e01d5b16b4657a19c853f11"
+    },
+    {
+      "id": "card-sdf-estimate-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Start here: a number that changes a decision",
+      "draftHash": "sha256:c82ff5111e9b3d9980744e3cbfef2b448c1c64036bba7f4434543d13edad6a9c",
+      "finalHash": "sha256:8ca37ceb15cc394877f81b92ec04a1f28a1f379077b468be95bae79e2cfaef6f"
+    },
+    {
+      "id": "card-sdf-demand",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Demand is not capacity",
+      "draftHash": "sha256:202dd6685f1389e092421a143c6e926efb43ae2e433a7d5b6b814419c0740380",
+      "finalHash": "sha256:bf51a54d73be3dbacf5bf96d766caad7b40d65026865217ed3ed4b5d5a30132e"
+    },
+    {
+      "id": "sheet-sdf-interview-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Interview start practice • An opening, then three tasks",
+      "draftHash": "sha256:a0ebf1bbee909c9dba4f7d7c36aecfdf95b9577557261de90e96f7b7f9dfcc9e",
+      "finalHash": "sha256:c0f9036c70f94e98543f87ab54eb23890571969f7926533fd56ea546ea0be4c8"
+    },
+    {
+      "id": "sheet-sdf-path-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Request path practice • One spoken trace, then four tasks",
+      "draftHash": "sha256:f08981999908ffa34cc427d6f90b0bcd50f38fbdb77a00a826d56b9872188797",
+      "finalHash": "sha256:8f0bdca5c115920d0257a07a71b70733629d9024af90d4e3d99fe8a9d9a0579a"
+    },
+    {
+      "id": "sheet-sdf-estimate-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Estimation practice • One spoken estimate, then four tasks",
+      "draftHash": "sha256:02f749a4798f5b2fa34159d9a025ad7c9dc7efa39751ba384007bf609b07e630",
+      "finalHash": "sha256:73fda0254d7e7c69b6b10d443611f97d6f3545f46e15750b2cfb419d177a0304"
+    },
+    {
+      "id": "resource-sdf-prep-amazon",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Amazon • SDE II interview preparation",
+      "draftHash": "sha256:36022c85989e620d776fa482f01292204b020388be16f817e458465bfd4ac908",
+      "finalHash": "sha256:0c6fd0e9ed6c401de98f296a97914d3a3c30df220a7978e240f33c1f2d419aad"
+    },
+    {
+      "id": "resource-sdf-hi-delivery",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Hello Interview • Delivery Framework",
+      "draftHash": "sha256:29cc0a430b123964b6c73a9ae37523f5ab3bab5a5b348cd4b279652166242776",
+      "finalHash": "sha256:9c114a7aa87b072ed895398fe8def599d02bfb199c30b1ec8bc93f3ee41e7103"
+    },
+    {
+      "id": "resource-sdf-hi-networking",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Hello Interview • Networking Essentials",
+      "draftHash": "sha256:179482abffef6741862b69bc16a157bb9b51d58e746f2b024a27ff15df69815e",
+      "finalHash": "sha256:6cfd91b239c09d58f729af33900a56d3122586a35e52981c54afec652fcbdb2f"
+    },
+    {
+      "id": "resource-sdf-hi-modeling",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Hello Interview • Data Modeling",
+      "draftHash": "sha256:08927d0b708f954ab3f9e9cb212766b84bb9eaec3a95f963862eb443ef609c49",
+      "finalHash": "sha256:a12e5bb355875b982a90e417f33ed6926b185b40d8ddcf750901806d7e92a3d5"
+    },
+    {
+      "id": "resource-sdf-hi-numbers",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Premium • Hello Interview • Numbers to Know",
+      "draftHash": "sha256:53ae96101a9ed25fbdacfa549170c5da2ac4b7f2fd364c6a90c7cf3ea3af768d",
+      "finalHash": "sha256:971169e33a8942a49ee04a3495d6cd05710e5397654273dfee32c943577584fc"
+    },
+    {
+      "id": "sheet-sdf-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.37.0",
+      "type": "foundation",
+      "title": "Decision guide • From a vague prompt to a testable choice",
+      "draftHash": "sha256:c37767a8d35d37b12098e70bf2e9350370d224b7b247867bca4b48f2d0db7491",
+      "finalHash": "sha256:1a920805d88e5b4a6150d966abb178f62c74bb7a3253315887d333ce57000af7"
+    },
+    {
+      "id": "check-sd-206",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "The busy hours",
+      "draftHash": "sha256:3952b2900acf66f8d2117ac5f36f98b6a410e844afcdc7b067b6478b2344b43b",
+      "finalHash": "sha256:1c3d18356b80704a12f2cdefb9e6eaa622bd61e7e2ca7d90fcd4572e93eabcc8"
+    },
+    {
+      "id": "check-sd-207",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "Copies that change with age",
+      "draftHash": "sha256:895528b624929b73d087dbe9b7943201c8bd3398e27b6e0ecd12d4ee537eb630",
+      "finalHash": "sha256:a63abefe4556c14daa57c7600090b25e3e541362d5e2fa71181ff2fd9969f587"
+    },
+    {
+      "id": "check-sd-208",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "Larger reads",
+      "draftHash": "sha256:28fed745bed530476a07084eb32a00441afe89b7272996ded0cab6ad3b96244f",
+      "finalHash": "sha256:23cc2c0daec75f34752c8b395d958ab4e1d47a90f95ac796eb7dab2e132c1c80"
+    },
+    {
+      "id": "check-sd-209",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "Just enough workers",
+      "draftHash": "sha256:d7885d21c5496072f7351c316b97acc1534ff8d727e94ac128967bd81f31cdd7",
+      "finalHash": "sha256:8c49636596a9a16a474fc320a8d7783ae309388d7ae9e5be8bbc735938a2c53d"
+    },
+    {
+      "id": "check-sd-210",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "Two services in a row",
+      "draftHash": "sha256:35c95bf6753bfe8a7d08a2e3d9b272660014f0a7b6917425f32aebeea2d60b4a",
+      "finalHash": "sha256:11f89f4b5b97759b4d2d7657d61031721a28c2016b10d5e9e76275152e9e14b2"
+    },
+    {
+      "id": "check-sd-211",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.35.0",
+      "type": "mcq",
+      "title": "What is left of the budget",
+      "draftHash": "sha256:342d03371001c27a399033b554806dc76d5a80d87160b966ef83ce9beacb482a",
+      "finalHash": "sha256:60c64199e6ada89f05af4463631d2432ac18f2431aa283242601061e5c0bb297"
+    }
+  ],
+  "changedItems": [
+    {
+      "id": "sheet-sdf-guide",
+      "pack": "java-foundations",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:33d17108e6ef56d1fa71ed2e90637c7ab8c5b5c863d980691a128a46af965d41",
+      "draftHash": "sha256:c37767a8d35d37b12098e70bf2e9350370d224b7b247867bca4b48f2d0db7491",
+      "change": "Layout only. One heading and five lines became a table. The heading word sacrifice now reads What you give up. No other line changed.",
+      "finalHash": "sha256:1a920805d88e5b4a6150d966abb178f62c74bb7a3253315887d333ce57000af7"
+    }
+  ],
+  "historicalItemHashes": {
+    "sheet-sdf-guide@v2": "sha256:33d17108e6ef56d1fa71ed2e90637c7ab8c5b5c863d980691a128a46af965d41"
+  },
+  "retiredFromTopic": [
+    {
+      "id": "check-sd-05",
+      "replacedBy": "check-sd-206",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:1ad16ed23bcab9fd8ae2708d37e4f8ffa62ffba0253a528e6586777e3a3b4d1c",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-06",
+      "replacedBy": "check-sd-207",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:8a3b0c601e396df0f50743aa6eb7d9f7673b34bb13df3024f5f0185d37fab841",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-08",
+      "replacedBy": "check-sd-210",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:2ff75efbced26df2310f87a3d6ea136dfab5e7059a0cfce71f6ff592856285c9",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-09",
+      "replacedBy": "check-sd-208",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:cfaf8cedec65fc4e7068605097bb90cfb0f8b6fc16c8f51ce35d881ac9cc76a1",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-10",
+      "replacedBy": "check-sd-211",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:8d271b677d39dc137d26d4a3358cac0f506d6b8771a057bb8218b731ee1587b6",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-11",
+      "replacedBy": "check-sd-209",
+      "topic": "sd-estimation",
+      "itemVersion": 1,
+      "hash": "sha256:c35cd4212f7f30e556eefb4970b62ccf34e424b179f271a576e7aa96473a8116",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    }
+  ],
+  "retainedPacks": [
+    {
+      "packId": "java-structures-guided",
+      "version": "1.21.0",
+      "canonicalHash": "sha256:6605fe5874b196acdf5c4f62be78dccace0e8647e679dfd8de10204a454d00a0",
+      "records": 113
+    }
+  ],
+  "counts": {
+    "added": 22,
+    "lessons": 8,
+    "practiceSheets": 3,
+    "links": 5,
+    "checks": 6,
+    "guidedExercises": 0,
+    "changed": 1,
+    "removed": 0,
+    "retiredFromTopic": 6,
+    "topicsChanged": 3,
+    "topics": 99,
+    "externalProblemsChanged": 0
+  },
+  "priorPacksToAppend": [
+    {
+      "packId": "java-foundations",
+      "version": "1.36.0",
+      "hash": "sha256:9078e3c916fe298a56741cab123e1739a7034f7cb651b2d7c2842c20049737e6",
+      "refs": "card-complexity@v1 card-arrays@v1 card-strings@v1 card-hash-map@v1 card-stack@v1 card-queue@v1 card-two-pointers@v1 card-sliding-window@v1 sheet-cost@v1 sheet-index@v2 sheet-text@v1 sheet-lookup@v1 sheet-deque@v1 sheet-patterns@v1 practice-running-sum-of-1d-array@v1 practice-move-zeroes@v1 practice-reverse-string@v1 practice-first-unique-character-in-a-string@v1 practice-two-sum@v1 practice-valid-parentheses@v1 practice-implement-queue-using-stacks@v1 practice-two-sum-ii-input-array-is-sorted@v1 practice-minimum-size-subarray-sum@v1 practice-range-sum-query-immutable@v1 resource-search@v1 resource-usfa@v1 resource-usfq@v1 resource-vish@v1 resource-visl@v1 resource-mit@v1 resource-nista@v1 resource-usfl@v1 resource-bs@v1 resource-pre@v1 resource-two@v1 resource-win@v1 resource-str@v1 resource-jdk@v1 resource-sp@v1 resource-pgd@v1 resource-ka@v1 resource-kud@v1 resource-ai@v1 card-linked-list@v1 card-trees@v1 card-bst@v1 card-heap@v1 sheet-list-links@v1 sheet-tree-orders@v1 sheet-heap-selection@v1 resource-31-list@v1 resource-31-tree@v1 resource-31-vt@v1 resource-31-bst@v1 resource-31-vbst@v1 resource-31-pq@v1 resource-31-vheap@v1 practice-reverse-linked-list@v1 practice-middle-of-the-linked-list@v1 practice-linked-list-cycle@v1 practice-merge-two-sorted-lists@v1 practice-remove-nth-node-from-end-of-list@v1 practice-reorder-list@v1 practice-sort-list@v1 practice-reverse-nodes-in-k-group@v1 practice-maximum-depth-of-binary-tree@v1 practice-invert-binary-tree@v1 practice-binary-tree-inorder-traversal@v1 practice-binary-tree-level-order-traversal@v1 practice-binary-tree-right-side-view@v1 practice-lowest-common-ancestor-of-a-binary-tree@v1 practice-build-tree-preorder-inorder@v1 practice-binary-tree-maximum-path-sum@v1 practice-search-in-a-binary-search-tree@v1 practice-minimum-absolute-difference-in-bst@v1 practice-range-sum-of-bst@v1 practice-validate-binary-search-tree@v1 practice-kth-smallest-element-in-a-bst@v1 practice-lowest-common-ancestor-of-a-binary-search-tree@v1 practice-delete-node-in-a-bst@v1 practice-maximum-sum-bst-in-binary-tree@v1 practice-last-stone-weight@v1 practice-kth-largest-element-in-a-stream@v1 practice-kth-largest-element-in-an-array@v1 practice-top-k-frequent-elements@v1 practice-k-closest-points-to-origin@v1 practice-task-scheduler@v1 practice-merge-k-sorted-lists@v1 practice-find-median-from-data-stream@v1 card-graphs@v1 card-union-find@v1 card-trie@v1 card-topological-sort@v1 sheet-graph-walks@v1 sheet-merge-groups@v1 sheet-prefix-index@v1 resource-32-vg@v1 resource-32-g@v1 resource-32-vu@v1 resource-32-uf@v1 resource-32-vi@v1 resource-32-tr@v1 resource-32-vo@v1 resource-32-top@v1 practice-flood-fill@v1 practice-island-perimeter@v1 practice-number-of-islands@v1 practice-max-area-of-island@v1 practice-clone-graph@v1 practice-rotting-oranges@v1 practice-shortest-path-in-binary-matrix@v1 practice-is-graph-bipartite@v1 practice-shortest-bridge@v1 practice-word-ladder@v1 practice-find-if-path-exists-in-graph@v1 practice-number-of-provinces@v1 practice-redundant-connection@v1 practice-accounts-merge@v1 practice-satisfiability-of-equality-equations@v1 practice-most-stones-removed-with-same-row-or-column@v1 practice-similar-string-groups@v1 practice-making-a-large-island@v1 practice-longest-common-prefix@v1 practice-implement-trie-prefix-tree@v1 practice-design-add-and-search-words-data-structure@v1 practice-replace-words@v1 practice-map-sum-pairs@v1 practice-search-suggestions-system@v1 practice-word-search-ii@v1 practice-sum-of-prefix-scores-of-strings@v1 practice-destination-city@v1 practice-course-schedule@v1 practice-course-schedule-ii@v1 practice-find-eventual-safe-states@v1 practice-course-schedule-iv@v1 practice-minimum-height-trees@v1 practice-sort-items-by-groups-respecting-dependencies@v1 practice-build-a-matrix-with-conditions@v1 card-shortest-paths@v1 card-zero-one-bfs@v1 card-bellman-ford@v1 card-path-selection@v1 sheet-shortest-paths@v1 sheet-negative-edges@v1 resource-32b-vd@v1 resource-32b-pq@v1 resource-32b-vz@v1 resource-32b-zo@v1 resource-32b-vbf@v1 resource-32b-bf@v1 resource-32b-vs@v1 resource-32b-dag@v1 practice-shortest-distance-to-a-character@v1 practice-minimum-time-visiting-all-points@v1 practice-network-delay-time@v1 practice-path-with-maximum-probability@v1 practice-number-of-ways-to-arrive-at-destination@v1 practice-minimum-cost-to-convert-string-i@v1 practice-minimum-cost-path-with-edge-reversals@v1 practice-path-with-minimum-effort@v1 practice-find-minimum-time-to-reach-last-room-i@v1 practice-find-minimum-time-to-reach-last-room-ii@v1 practice-shortest-path-with-alternating-colors@v1 practice-find-a-safe-walk-through-a-grid@v1 practice-swim-in-rising-water@v1 practice-minimum-obstacle-removal-to-reach-corner@v1 practice-minimum-cost-to-make-at-least-one-valid-path-in-a-grid@v1 practice-reachable-nodes-in-subdivided-graph@v1 practice-minimum-time-to-visit-a-cell-in-a-grid@v1 practice-minimum-weighted-subgraph-with-the-required-paths@v1 practice-design-graph-with-shortest-path-calculator@v1 practice-min-cost-climbing-stairs@v1 practice-shortest-distance-after-road-addition-queries-i@v1 practice-minimum-path-sum@v1 practice-triangle@v1 practice-minimum-falling-path-sum@v1 practice-cheapest-flights-within-k-stops@v1 practice-shortest-path-in-a-grid-with-obstacles-elimination@v1 practice-minimum-cost-to-reach-destination-in-time@v1 practice-minimum-falling-path-sum-ii@v1 card-recursion@v1 card-backtracking@v1 card-pruning-and-duplicates@v1 sheet-recursion@v1 sheet-backtracking@v1 resource-33a-vr@v1 resource-33a-r@v1 resource-33a-j@v1 resource-33a-vb@v1 resource-33a-br@v1 resource-33a-b@v1 practice-remove-linked-list-elements@v1 practice-same-tree@v1 practice-symmetric-tree@v1 practice-path-sum@v1 practice-powx-n@v1 practice-construct-quad-tree@v1 practice-different-ways-to-add-parentheses@v1 practice-serialize-and-deserialize-binary-tree@v1 practice-binary-watch@v1 practice-sum-of-all-subset-xor-totals@v1 practice-subsets@v1 practice-combinations@v1 practice-permutations@v1 practice-subsets-ii@v1 practice-permutations-ii@v1 practice-combination-sum-ii@v1 practice-letter-combinations-of-a-phone-number@v1 practice-generate-parentheses@v1 practice-palindrome-partitioning@v1 practice-word-search@v1 practice-n-queens@v1 practice-sudoku-solver@v1 card-dynamic-programming@v1 card-dp-evaluation@v1 card-dp-linear@v1 card-dp-grid@v1 sheet-dynamic-programming@v1 sheet-dp-linear@v1 sheet-dp-grid@v1 resource-33b-mit@v1 resource-33b-v2@v1 resource-33b-v1@v1 resource-33b-cp@v1 resource-33b-kad@v1 resource-33b-dsv@v1 resource-33b-grid@v1 practice-fibonacci-number@v1 practice-climbing-stairs@v1 practice-n-th-tribonacci-number@v1 practice-get-maximum-in-generated-array@v1 practice-house-robber@v1 practice-house-robber-ii@v1 practice-delete-and-earn@v1 practice-count-number-of-ways-to-place-houses@v1 practice-maximum-subarray@v1 practice-maximum-product-subarray@v1 practice-maximum-sum-circular-subarray@v1 practice-partition-array-for-maximum-sum@v1 practice-minimum-cost-for-tickets@v1 practice-solving-questions-with-brainpower@v1 practice-minimum-cost-to-split-an-array@v1 practice-create-grid-with-exactly-one-path@v1 practice-unique-paths@v1 practice-unique-paths-ii@v1 practice-minimum-path-cost-in-a-grid@v1 practice-maximum-number-of-moves-in-a-grid@v1 practice-count-square-submatrices-with-all-ones@v1 practice-maximal-square@v1 practice-maximum-non-negative-product-in-a-matrix@v1 practice-out-of-boundary-paths@v1 practice-maximum-number-of-points-with-cost@v1 practice-dungeon-game@v1 practice-number-of-paths-with-max-score@v1 practice-paths-in-matrix-whose-sum-is-divisible-by-k@v1 practice-cherry-pickup-ii@v1 card-knapsack-state@v1 card-knapsack-subsets@v1 card-knapsack-coins@v1 card-knapsack-order@v1 sheet-knapsack-guide@v1 sheet-knapsack-methods@v1 sheet-knapsack-traces@v1 resource-33c-cp@v1 resource-33c-vf@v1 resource-33c-grid@v1 resource-33c-vs@v1 resource-33c-notes@v1 practice-distribute-candies-among-children-i@v1 practice-check-if-number-is-a-sum-of-powers-of-three@v1 practice-partition-equal-subset-sum@v1 practice-last-stone-weight-ii@v1 practice-ways-to-express-an-integer-as-sum-of-powers@v1 practice-target-sum@v1 practice-ones-and-zeroes@v1 practice-coin-change@v1 practice-coin-change-ii@v1 practice-combination-sum-iv@v1 practice-perfect-squares@v1 practice-number-of-dice-rolls-with-target-sum@v1 practice-closest-dessert-cost@v1 practice-maximum-total-reward-using-operations-i@v1 practice-shopping-offers@v1 practice-maximum-value-of-k-coins-from-piles@v1 practice-profitable-schemes@v1 practice-number-of-ways-to-earn-points@v1 practice-count-of-sub-multisets-with-bounded-sum@v1 practice-painting-the-walls@v1 practice-number-of-great-partitions@v1 practice-split-array-with-same-average@v1 practice-tallest-billboard@v1 card-string-state@v1 card-string-recover@v1 card-string-ends@v1 card-string-break@v1 sheet-string-states@v1 sheet-string-java@v1 sheet-string-traces@v1 resource-33d-vf@v1 resource-33d-mit@v1 resource-33d-notes@v1 resource-33d-cp@v1 resource-33d-wb@v1 resource-33d-wv@v1 resource-33d-java@v1 practice-is-subsequence@v1 practice-longest-continuous-increasing-subsequence@v1 practice-longest-common-subsequence@v1 practice-uncrossed-lines@v1 practice-maximum-length-of-repeated-subarray@v1 practice-delete-operation-for-two-strings@v1 practice-minimum-ascii-delete-sum-for-two-strings@v1 practice-edit-distance@v1 practice-longest-increasing-subsequence@v1 practice-number-of-longest-increasing-subsequence@v1 practice-largest-divisible-subset@v1 practice-longest-string-chain@v1 practice-longest-arithmetic-subsequence@v1 practice-longest-arithmetic-subsequence-of-given-difference@v1 practice-length-of-longest-fibonacci-subsequence@v1 practice-longest-palindromic-substring@v1 practice-palindromic-substrings@v1 practice-longest-palindromic-subsequence@v1 practice-interleaving-string@v1 practice-word-break@v1 practice-extra-characters-in-a-string@v1 practice-minimum-insertion-steps-to-make-a-string-palindrome@v1 practice-distinct-subsequences@v1 practice-shortest-common-supersequence@v1 practice-russian-doll-envelopes@v1 practice-maximum-height-by-stacking-cuboids@v1 practice-minimum-number-of-removals-to-make-mountain-array@v1 practice-find-the-longest-valid-obstacle-course-at-each-position@v1 practice-concatenated-words@v1 card-greedy-proof@v1 card-greedy-heap@v1 card-selection-compare@v1 card-selection-budget@v1 sheet-greedy-proof@v1 sheet-greedy-java@v1 sheet-algorithm-selection@v1 resource-33e-sched@v1 resource-33e-cmp@v1 resource-33e-bt@v1 practice-assign-cookies@v1 practice-can-place-flowers@v1 practice-lemonade-change@v1 practice-maximum-units-on-a-truck@v1 practice-minimum-number-of-moves-to-seat-everyone@v1 practice-non-overlapping-intervals@v1 practice-minimum-number-of-arrows-to-burst-balloons@v1 practice-partition-labels@v1 practice-jump-game@v1 practice-jump-game-ii@v1 practice-gas-station@v1 practice-best-time-to-buy-and-sell-stock-ii@v1 practice-reorganize-string@v1 practice-queue-reconstruction-by-height@v1 practice-two-city-scheduling@v1 practice-hand-of-straights@v1 practice-boats-to-save-people@v1 practice-furthest-building-you-can-reach@v1 practice-course-schedule-iii@v1 practice-ipo@v1 practice-candy@v1 practice-minimum-number-of-refueling-stops@v1 practice-best-time-to-buy-and-sell-stock@v1 practice-pascals-triangle@v1 practice-combination-sum@v1 practice-restore-ip-addresses@v1 practice-matchsticks-to-square@v1 practice-decode-ways@v1 practice-maximum-profit-in-job-scheduling@v1 practice-n-queens-ii@v1 card-search-invariant@v1 card-search-shape@v1 card-answer-predicate@v1 card-answer-validation@v1 sheet-search-templates@v1 sheet-search-signals@v1 sheet-answer-design@v1 resource-34a-col@v1 resource-34a-mit@v1 resource-34a-cp@v1 resource-34a-math@v1 practice-binary-search@v1 practice-search-insert-position@v1 practice-sqrtx@v1 practice-valid-perfect-square@v1 practice-find-smallest-letter-greater-than-target@v1 practice-guess-number-higher-or-lower@v1 practice-find-first-and-last-position-of-element-in-sorted-array@v1 practice-find-k-closest-elements@v1 practice-single-element-in-a-sorted-array@v1 practice-find-peak-element@v1 practice-peak-index-in-a-mountain-array@v1 practice-search-in-rotated-sorted-array@v1 practice-search-in-rotated-sorted-array-ii@v1 practice-find-minimum-in-rotated-sorted-array@v1 practice-search-a-2d-matrix@v1 practice-search-a-2d-matrix-ii@v1 practice-time-based-key-value-store@v1 practice-find-minimum-in-rotated-sorted-array-ii@v1 practice-find-in-mountain-array@v1 practice-median-of-two-sorted-arrays@v1 practice-first-bad-version@v1 practice-count-negative-numbers-in-a-sorted-matrix@v1 practice-capacity-to-ship-packages-within-d-days@v1 practice-koko-eating-bananas@v1 practice-find-the-smallest-divisor-given-a-threshold@v1 practice-minimum-number-of-days-to-make-m-bouquets@v1 practice-minimum-time-to-complete-trips@v1 practice-magnetic-force-between-two-balls@v1 practice-kth-smallest-element-in-a-sorted-matrix@v1 practice-split-array-largest-sum@v1 practice-kth-smallest-number-in-multiplication-table@v1 practice-find-k-th-smallest-pair-distance@v1 card-sort-choice@v1 card-sort-order@v1 sheet-sort-java@v1 card-interval-merge@v1 card-interval-sweep@v1 sheet-interval-ops@v1 sheet-sweep-java@v1 resource-34b-vis@v1 resource-34b-ods@v1 resource-34b-list@v1 resource-34b-book@v1 resource-34b-tree@v1 practice-merge-sorted-array@v1 practice-relative-sort-array@v1 practice-sort-array-by-parity@v1 practice-sort-the-people@v1 practice-sort-colors@v1 practice-sort-an-array@v1 practice-largest-number@v1 practice-sort-characters-by-frequency@v1 practice-h-index@v1 practice-wiggle-sort-ii@v1 practice-sort-the-jumbled-numbers@v1 practice-maximum-gap@v1 practice-count-of-smaller-numbers-after-self@v1 practice-reverse-pairs@v1 practice-determine-if-two-events-have-conflict@v1 practice-number-of-students-doing-homework-at-a-given-time@v1 practice-check-if-all-the-integers-in-a-range-are-covered@v1 practice-merge-intervals@v1 practice-insert-interval@v1 practice-interval-list-intersections@v1 practice-remove-covered-intervals@v1 practice-my-calendar-i@v1 practice-car-pooling@v1 practice-divide-intervals-into-minimum-number-of-groups@v1 practice-my-calendar-ii@v1 practice-corporate-flight-bookings@v1 practice-meeting-rooms-iii@v1 practice-my-calendar-iii@v1 practice-minimum-interval-to-include-each-query@v1 practice-the-skyline-problem@v1 practice-data-stream-as-disjoint-intervals@v1 practice-number-of-flowers-in-full-bloom@v1 card-mono-neighbor@v1 card-mono-ownership@v1 card-mono-basin@v1 card-mono-window@v1 sheet-mono-java@v1 sheet-mono-select@v1 sheet-mono-traces@v1 resource-34c-vis@v1 resource-34c-us@v1 resource-34c-sw@v1 resource-34c-mit@v1 resource-34c-dq@v1 resource-34c-ad@v1 practice-next-greater-element-i@v1 practice-final-prices-with-a-special-discount-in-a-shop@v1 practice-daily-temperatures@v1 practice-online-stock-span@v1 practice-next-greater-element-ii@v1 practice-car-fleet@v1 practice-remove-k-digits@v1 practice-remove-duplicate-letters@v1 practice-sum-of-subarray-minimums@v1 practice-sum-of-subarray-ranges@v1 practice-132-pattern@v1 practice-longest-continuous-subarray-limit@v1 practice-jump-game-vi@v1 practice-find-the-most-competitive-subsequence@v1 practice-maximum-width-ramp@v1 practice-steps-to-make-array-non-decreasing@v1 practice-longest-well-performing-interval@v1 practice-largest-rectangle-in-histogram@v1 practice-maximal-rectangle@v1 practice-trapping-rain-water@v1 practice-sliding-window-maximum@v1 practice-constrained-subsequence-sum@v1 practice-shortest-subarray-with-sum-at-least-k@v1 practice-number-of-visible-people-in-a-queue@v1 practice-sum-of-total-strength-of-wizards@v1 practice-maximum-score-of-a-good-subarray@v1 card-bit-width@v1 card-bit-patterns@v1 card-bit-xor@v1 card-bit-subsets@v1 sheet-bit-java@v1 sheet-bit-api@v1 sheet-bit-select@v1 resource-34d-vis@v1 resource-34d-book@v1 resource-34d-j15@v1 resource-34d-integer@v1 resource-34d-bitset@v1 practice-number-of-1-bits@v1 practice-power-of-two@v1 practice-power-of-four@v1 practice-counting-bits@v1 practice-hamming-distance@v1 practice-binary-number-with-alternating-bits@v1 practice-complement-of-base-10-integer@v1 practice-single-number@v1 practice-missing-number@v1 practice-reverse-bits@v1 practice-find-the-difference@v1 practice-sum-of-two-integers@v1 practice-bitwise-and-of-numbers-range@v1 practice-single-number-ii@v1 practice-single-number-iii@v1 practice-total-hamming-distance@v1 practice-gray-code@v1 practice-maximum-product-of-word-lengths@v1 practice-utf-8-validation@v1 practice-minimum-flips-to-make-a-or-b-equal-to-c@v1 practice-maximum-xor-of-two-numbers-in-an-array@v1 practice-xor-queries-of-a-subarray@v1 practice-divide-two-integers@v1 practice-minimize-xor@v1 practice-maximum-number-of-achievable-transfer-requests@v1 practice-number-of-valid-words-for-each-puzzle@v1 card-c-extent@v1 card-c-device@v1 card-c-ownership@v1 sheet-c-review@v1 sheet-c-interview@v1 resource-c-std@v1 resource-c-alloc@v1 resource-c-vol@v1 resource-c-mmio@v1 resource-c-asan@v1 resource-c-msan@v1 practice-design-circular-queue@v1 practice-string-compression@v1 card-cpp-value@v1 card-cpp-move@v1 card-cpp-borrow@v1 sheet-cpp-guide@v1 sheet-cpp-interview@v1 resource-cpp-std@v1 resource-cpp-guide@v1 resource-cpp-abi@v1 resource-cpp-asan@v1 resource-cpp-java@v1 practice-remove-element@v1 practice-lru-cache@v1 card-os-execution@v1 card-os-mapping@v1 card-os-lifecycle@v1 sheet-os-guide@v1 sheet-os-interview@v1 card-arch-execute@v1 card-arch-cache@v1 card-arch-sharing@v1 sheet-arch-guide@v1 sheet-arch-interview@v1 resource-os-ost@v1 resource-os-man@v1 resource-os-pipe@v1 resource-os-mm@v1 resource-os-sig@v1 resource-os-std@v1 resource-arch-cpu@v1 resource-arch-mit@v1 resource-arch-parallel@v1 resource-arch-intel@v1 resource-arch-bar@v1 resource-arch-dma@v1 practice-single-threaded-cpu@v1 practice-transpose-matrix@v1 card-conc-invariant@v1 card-conc-queue@v1 card-conc-progress@v1 sheet-conc-guide@v1 sheet-conc-interview@v1 card-net-stack@v1 card-net-frame@v1 card-net-server@v1 sheet-net-guide@v1 sheet-net-interview@v1 resource-conc-pos@v1 resource-conc-c@v1 resource-conc-cpp@v1 resource-conc-java@v1 resource-conc-util@v1 resource-conc-ost@v1 resource-net-r9293@v1 resource-net-r5681@v1 resource-net-man@v1 resource-net-tcp@v1 resource-net-epoll@v1 resource-net-rfc@v1 practice-print-in-order@v1 practice-validate-ip-address@v1 card-dbg-loop@v1 card-dbg-build@v1 card-dbg-profile@v1 sheet-dbg-guide@v1 sheet-dbg-interview@v1 card-gpu-launch@v1 card-gpu-memory@v1 card-gpu-patterns@v1 sheet-gpu-guide@v1 sheet-gpu-interview@v1 resource-dbg-gdb@v1 resource-dbg-lldb@v1 resource-dbg-asan@v1 resource-dbg-make@v1 resource-dbg-cmake@v1 resource-dbg-flame@v1 resource-gpu-gpu@v1 resource-gpu-best@v1 resource-gpu-hip@v1 resource-gpu-cl@v1 resource-gpu-scan@v1 resource-gpu-roof@v1 card-jvm-export@v1 card-jvm-resident@v1 card-jvm-value@v1 sheet-jvm-guide@v2 sheet-jvm-interview@v1 card-jcol-index@v1 card-jcol-edit@v1 card-jcol-rank@v1 sheet-jcol-guide@v2 sheet-jcol-interview@v1 resource-jvm-close@v1 resource-jvm-io@v1 resource-jvm-gc@v1 resource-jvm-diag@v1 resource-jcol-map@v1 resource-jcol-linkedhashmap@v1 resource-jcol-treeset@v1 resource-jcol-sequencedcollection@v1 card-jcon-publish@v1 card-jcon-drain@v1 card-jcon-stalls@v1 card-test-seams@v1 card-test-signal@v1 sheet-jcon-guide@v1 sheet-test-guide@v1 sheet-jcon-interview@v1 sheet-test-interview@v1 resource-jcon-pool@v1 resource-jcon-stages@v1 resource-jcon-condition@v1 resource-jcon-virtual@v1 resource-test-junit@v1 resource-test-mockito@v1 resource-test-pit@v1 resource-test-jqwik@v1 card-api-contract@v1 card-api-replay@v1 card-api-population@v1 card-spr-graph@v1 card-spr-proxy@v1 card-spr-commit@v1 sheet-api-guide@v1 sheet-spr-guide@v1 sheet-api-interview@v1 sheet-spr-interview@v1 resource-api-semantics@v1 resource-api-problems@v1 resource-api-key@v1 resource-api-graphql@v1 resource-spr-core@v1 resource-spr-transactions@v1 resource-spr-boot@v1 resource-spr-operations@v1 card-sdf-promise@v1 card-sdf-steer@v1 card-sdf-volume@v1 card-sdf-budget@v1 card-sdf-trace@v1 card-sdf-access@v1 sheet-sdf-guide@v2 sheet-sdf-math@v2 sheet-sdf-path@v2 sheet-sdf-interview@v2 resource-sdf-objectives@v1 resource-sdf-sizing@v1 resource-sdf-monitoring@v1 resource-sdf-tail@v1 resource-sdf-availability@v1 resource-sdf-deadlines@v1 resource-sdf-traces@v1 resource-sdf-model@v1 card-sdf-windows@v1 card-sdf-bucket@v1 card-sdf-quota@v1 sheet-sdf-rate-guide@v2 sheet-sdf-rate-interview@v2 card-sdf-freshness@v1 card-sdf-herd@v1 card-sdf-edge@v1 sheet-sdf-cache-guide@v3 sheet-sdf-cache-interview@v3 card-sdf-routing@v1 card-sdf-choices@v1 card-sdf-capacity@v1 sheet-sdf-balance-guide@v2 sheet-sdf-balance-interview@v2 resource-sdf-meter@v1 resource-sdf-counters@v1 resource-sdf-atomic@v1 resource-sdf-overload@v1 resource-sdf-leases@v1 resource-sdf-ring@v1 resource-sdf-eviction@v1 resource-sdf-cache-practice@v1 resource-sdf-choices@v1 resource-sdf-datacenter@v1 resource-sdf-frontend@v1 resource-sdf-probes@v1 card-sdf-authority@v1 card-sdf-shape@v1 card-sdf-rebuild@v1 sheet-sdf-store-guide@v2 sheet-sdf-store-interview@v2 card-sdf-wal@v1 card-sdf-pages@v1 card-sdf-runs@v1 card-sdf-indexes@v1 sheet-sdf-engine-guide@v2 sheet-sdf-engine-interview@v2 card-sdf-skew@v1 card-sdf-scatter@v1 card-sdf-move@v1 sheet-sdf-partition-guide@v2 sheet-sdf-partition-interview@v2 card-sdf-replicas@v1 card-sdf-lag@v1 card-sdf-restore@v1 sheet-sdf-replica-guide@v2 sheet-sdf-replica-interview@v2 resource-sdf-models@v1 resource-sdf-bigtable@v1 resource-sdf-projection@v1 resource-sdf-object@v1 resource-sdf-lsm@v1 resource-sdf-cstore@v1 resource-sdf-bloom@v1 resource-sdf-sstable@v1 resource-sdf-shards@v1 resource-sdf-stripes@v1 resource-sdf-hotspot@v1 resource-sdf-slots@v1 resource-sdf-dynamo@v1 resource-sdf-standby@v1 resource-sdf-pitr@v1 resource-sdf-leadership@v1 card-sdf-channels@v1 card-sdf-receipts@v1 card-sdf-envelope@v1 sheet-sdf-channels-guide@v2 sheet-sdf-channels-interview@v2 card-sdf-path@v1 card-sdf-order@v1 card-sdf-checkpoint@v1 card-sdf-dedupe@v1 sheet-sdf-delivery-guide@v2 sheet-sdf-delivery-interview@v2 card-sdf-intent@v1 card-sdf-relay@v1 card-sdf-receiver@v1 sheet-sdf-publication-guide@v2 sheet-sdf-publication-interview@v2 card-sdf-amplification@v1 card-sdf-quarantine@v1 card-sdf-headroom@v1 sheet-sdf-recovery-guide@v2 sheet-sdf-recovery-interview@v2 resource-sdf-competing@v1 resource-sdf-claim@v1 resource-sdf-visibility@v1 resource-sdf-log-essay@v1 resource-sdf-confirms@v1 resource-sdf-log-boundary@v1 resource-sdf-processed@v1 resource-sdf-repeat@v1 resource-sdf-outbox@v1 resource-sdf-polling@v1 resource-sdf-tailing@v1 resource-sdf-event-meaning@v1 resource-sdf-dead-letter@v1 resource-sdf-queue-age@v1 resource-sdf-jitter@v1 resource-sdf-leveling@v1 card-sdf-histories@v1 card-sdf-session-floor@v1 card-sdf-partition-choice@v1 sheet-sdf-visibility-guide@v2 sheet-sdf-visibility-interview@v2 card-sdf-intersection@v1 card-sdf-term@v1 card-sdf-fence@v1 sheet-sdf-quorum-guide@v2 sheet-sdf-quorum-interview@v2 card-sdf-wall-time@v1 card-sdf-causal-trace@v1 card-sdf-silence@v1 sheet-sdf-time-guide@v2 sheet-sdf-time-interview@v2 card-sdf-call-budget@v1 card-sdf-isolate@v1 card-sdf-cascade@v1 card-sdf-compensate@v1 sheet-sdf-resilience-guide@v2 sheet-sdf-resilience-interview@v2 card-sdf-regions@v1 card-sdf-cutover@v1 card-sdf-rehearsal@v1 sheet-sdf-regional-guide@v2 sheet-sdf-regional-interview@v2 resource-sdf-real-time@v1 resource-sdf-sessions@v1 resource-sdf-cap-paper@v1 resource-sdf-pacelc@v1 resource-sdf-replica-set@v1 resource-sdf-watch-scope@v1 resource-sdf-stale-holder@v1 resource-sdf-agreement@v1 resource-sdf-logical@v1 resource-sdf-distributed-time@v1 resource-sdf-uncertainty@v1 resource-sdf-detectors@v1 resource-sdf-load-control@v1 resource-sdf-remedies@v1 resource-sdf-metastability@v1 resource-sdf-trial@v1 resource-sdf-dr-options@v1 resource-sdf-recovery-objectives@v1 resource-sdf-static-stability@v1 resource-sdf-game-day@v1 card-sds-link-scope@v1 card-sds-link-load@v1 card-sds-link-contract@v1 card-sds-link-design@v1 card-sds-link-incident@v1 card-sds-link-walk@v1 sheet-sds-link-guide@v2 sheet-sds-link-interview@v2 sheet-sds-link-practice@v2 sheet-sds-link-mistakes@v2 card-sds-limit-scope@v1 card-sds-limit-load@v1 card-sds-limit-contract@v1 card-sds-limit-design@v1 card-sds-limit-incident@v1 card-sds-limit-walk@v1 sheet-sds-limit-guide@v2 sheet-sds-limit-interview@v2 sheet-sds-limit-practice@v2 sheet-sds-limit-mistakes@v2 card-sds-feed-scope@v1 card-sds-feed-load@v1 card-sds-feed-contract@v1 card-sds-feed-design@v1 card-sds-feed-incident@v1 card-sds-feed-walk@v1 sheet-sds-feed-guide@v2 sheet-sds-feed-interview@v2 sheet-sds-feed-practice@v2 sheet-sds-feed-mistakes@v2 resource-sds-mapping@v1 resource-sds-targets@v1 resource-sds-ranges@v1 resource-sds-uri@v1 resource-sds-shared-limit@v1 resource-sds-local-limit@v1 resource-sds-decision-errors@v1 resource-sds-rule-versions@v1 resource-sds-inboxes@v1 resource-sds-feed-view@v1 resource-sds-page-order@v1 resource-sds-tuple@v1 card-sds-chat-scope@v1 card-sds-chat-load@v1 card-sds-chat-contract@v1 card-sds-chat-design@v1 card-sds-chat-incident@v1 card-sds-chat-walk@v1 sheet-sds-chat-guide@v2 sheet-sds-chat-interview@v2 sheet-sds-chat-practice@v2 sheet-sds-chat-mistakes@v2 card-sds-notify-scope@v1 card-sds-notify-load@v1 card-sds-notify-contract@v1 card-sds-notify-design@v1 card-sds-notify-incident@v1 card-sds-notify-walk@v1 sheet-sds-notify-guide@v2 sheet-sds-notify-interview@v2 sheet-sds-notify-practice@v2 sheet-sds-notify-mistakes@v2 card-sds-sync-scope@v1 card-sds-sync-load@v1 card-sds-sync-contract@v1 card-sds-sync-design@v1 card-sds-sync-incident@v1 card-sds-sync-walk@v1 sheet-sds-sync-guide@v2 sheet-sds-sync-interview@v2 sheet-sds-sync-practice@v2 sheet-sds-sync-mistakes@v2 resource-sds-chat-duplex@v1 resource-sds-chat-stream@v1 resource-sds-chat-history@v1 resource-sds-chat-session@v1 resource-sds-notify-push@v1 resource-sds-notify-binding@v1 resource-sds-notify-optout@v1 resource-sds-notify-pacing@v1 resource-sds-sync-resume@v1 resource-sds-sync-grants@v1 resource-sds-sync-scan@v1 resource-sds-sync-versions@v1 card-sds-search-scope@v1 card-sds-search-load@v1 card-sds-search-contract@v1 card-sds-search-design@v1 card-sds-search-incident@v1 card-sds-search-walk@v1 sheet-sds-search-guide@v2 sheet-sds-search-interview@v2 sheet-sds-search-practice@v2 sheet-sds-search-mistakes@v2 card-sds-pay-scope@v1 card-sds-pay-load@v1 card-sds-pay-contract@v1 card-sds-pay-design@v1 card-sds-pay-incident@v1 card-sds-pay-walk@v1 sheet-sds-pay-guide@v2 sheet-sds-pay-interview@v2 sheet-sds-pay-practice@v2 sheet-sds-pay-mistakes@v2 card-sds-ride-scope@v1 card-sds-ride-load@v1 card-sds-ride-contract@v1 card-sds-ride-design@v1 card-sds-ride-incident@v1 card-sds-ride-walk@v1 sheet-sds-ride-guide@v2 sheet-sds-ride-interview@v2 sheet-sds-ride-practice@v2 sheet-sds-ride-mistakes@v2 card-sds-metrics-scope@v1 card-sds-metrics-load@v1 card-sds-metrics-contract@v1 card-sds-metrics-design@v1 card-sds-metrics-incident@v1 card-sds-metrics-walk@v1 sheet-sds-metrics-guide@v2 sheet-sds-metrics-interview@v2 sheet-sds-metrics-practice@v2 sheet-sds-metrics-mistakes@v2 resource-sds-search-text@v1 resource-sds-search-refresh@v1 resource-sds-search-alias@v1 resource-sds-search-rank@v1 resource-sds-pay-journal@v1 resource-sds-pay-retry@v1 resource-sds-pay-callback@v1 resource-sds-pay-hold@v1 resource-sds-ride-neighbors@v1 resource-sds-ride-distance@v1 resource-sds-ride-assignment@v1 resource-sds-ride-privacy@v1 resource-sds-metrics-labels@v1 resource-sds-metrics-rules@v1 resource-sds-metrics-time@v1 resource-sds-metrics-sampling@v1 card-lld-compose-1@v1 card-lld-compose-2@v1 card-lld-compose-3@v1 card-lld-compose-4@v1 card-lld-compose-5@v1 sheet-lld-compose-guide@v2 sheet-lld-compose-interview@v2 sheet-lld-compose-lab@v2 card-lld-solid-1@v1 card-lld-solid-2@v1 card-lld-solid-3@v1 card-lld-solid-4@v1 card-lld-solid-5@v1 sheet-lld-solid-guide@v2 sheet-lld-solid-interview@v2 sheet-lld-solid-lab@v2 card-lld-roles-1@v1 card-lld-roles-2@v1 card-lld-roles-3@v1 card-lld-roles-4@v1 card-lld-roles-5@v1 sheet-lld-roles-guide@v2 sheet-lld-roles-interview@v2 sheet-lld-roles-lab@v2 card-lld-patterns-1@v1 card-lld-patterns-2@v1 card-lld-patterns-3@v1 card-lld-patterns-4@v1 card-lld-patterns-5@v1 sheet-lld-patterns-guide@v2 sheet-lld-patterns-interview@v2 sheet-lld-patterns-lab@v2 card-lld-contract-1@v1 card-lld-contract-2@v1 card-lld-contract-3@v1 card-lld-contract-4@v1 card-lld-contract-5@v1 sheet-lld-contract-guide@v2 sheet-lld-contract-interview@v2 sheet-lld-contract-lab@v2 card-lld-inject-1@v1 card-lld-inject-2@v1 card-lld-inject-3@v1 card-lld-inject-4@v1 card-lld-inject-5@v1 sheet-lld-inject-guide@v2 sheet-lld-inject-interview@v2 sheet-lld-inject-lab@v2 resource-lld-compose-interfaces@v1 resource-lld-compose-construction@v1 resource-lld-compose-sealed@v1 resource-lld-compose-switch@v1 resource-lld-solid-tell@v1 resource-lld-solid-domain@v1 resource-lld-solid-layers@v1 resource-lld-solid-packages@v1 resource-lld-roles-access@v1 resource-lld-roles-iterable@v1 resource-lld-roles-collection@v1 resource-lld-roles-predicate@v1 resource-lld-patterns-function@v1 resource-lld-patterns-consumer@v1 resource-lld-patterns-proxy@v1 resource-lld-patterns-supplier@v1 resource-lld-contract-objects@v1 resource-lld-contract-throwable@v1 resource-lld-contract-ordering@v1 resource-lld-contract-binary@v1 resource-lld-inject-wiring@v1 resource-lld-inject-extract@v1 resource-lld-inject-replace@v1 resource-lld-inject-parameters@v1 card-lld-parking-1@v1 card-lld-parking-2@v1 card-lld-parking-3@v1 card-lld-parking-4@v2 card-lld-parking-5@v1 card-lld-parking-6@v1 sheet-lld-parking-guide@v2 sheet-lld-parking-interview@v2 sheet-lld-parking-practice@v2 sheet-lld-parking-mistakes@v2 card-lld-vend-1@v1 card-lld-vend-2@v1 card-lld-vend-3@v1 card-lld-vend-4@v1 card-lld-vend-5@v1 card-lld-vend-6@v1 sheet-lld-vend-guide@v2 sheet-lld-vend-interview@v2 sheet-lld-vend-practice@v2 sheet-lld-vend-mistakes@v2 card-lld-locks-1@v1 card-lld-locks-2@v1 card-lld-locks-3@v1 card-lld-locks-4@v1 card-lld-locks-5@v1 sheet-lld-locks-guide@v2 sheet-lld-locks-interview@v2 sheet-lld-locks-lab@v2 card-lld-stock-1@v1 card-lld-stock-2@v1 card-lld-stock-3@v1 card-lld-stock-4@v1 card-lld-stock-5@v1 card-lld-stock-6@v1 sheet-lld-stock-guide@v2 sheet-lld-stock-interview@v2 sheet-lld-stock-practice@v2 sheet-lld-stock-mistakes@v2 card-lld-tasks-1@v1 card-lld-tasks-2@v1 card-lld-tasks-3@v1 card-lld-tasks-4@v1 card-lld-tasks-5@v1 card-lld-tasks-6@v1 sheet-lld-tasks-guide@v2 sheet-lld-tasks-interview@v2 sheet-lld-tasks-practice@v2 sheet-lld-tasks-mistakes@v2 resource-lld-parking-instant@v1 resource-lld-parking-duration@v1 resource-lld-parking-set@v1 resource-lld-parking-clock@v1 resource-lld-vend-enum@v1 resource-lld-vend-guard@v1 resource-lld-vend-overflow@v1 resource-lld-vend-optional@v1 resource-lld-locks-latch@v1 resource-lld-locks-barrier@v1 resource-lld-locks-stamps@v1 resource-lld-locks-lock@v1 resource-lld-stock-reference@v1 resource-lld-stock-map@v1 resource-lld-stock-readers@v1 resource-lld-stock-units@v1 resource-lld-tasks-queue@v1 resource-lld-tasks-scheduled@v1 resource-lld-tasks-factory@v1 resource-lld-tasks-rejection@v1 card-db-query-1@v1 card-db-query-2@v1 card-db-query-3@v1 card-db-query-4@v1 card-db-query-5@v1 sheet-db-query-guide@v2 sheet-db-query-interview@v2 sheet-db-query-lab@v2 sheet-db-query-answers@v2 card-db-subq-1@v1 card-db-subq-2@v1 card-db-subq-3@v1 card-db-subq-4@v1 card-db-subq-5@v1 sheet-db-subq-guide@v2 sheet-db-subq-interview@v2 sheet-db-subq-lab@v2 sheet-db-subq-answers@v2 card-db-window-1@v1 card-db-window-2@v1 card-db-window-3@v1 card-db-window-4@v1 card-db-window-5@v1 sheet-db-window-guide@v2 sheet-db-window-interview@v2 sheet-db-window-lab@v2 sheet-db-window-answers@v2 card-db-schema-1@v1 card-db-schema-2@v1 card-db-schema-3@v1 card-db-schema-4@v1 card-db-schema-5@v1 sheet-db-schema-guide@v2 sheet-db-schema-interview@v2 sheet-db-schema-lab@v2 sheet-db-schema-answers@v2 card-db-txn-1@v1 card-db-txn-2@v1 card-db-txn-3@v1 card-db-txn-4@v1 card-db-txn-5@v1 sheet-db-txn-guide@v2 sheet-db-txn-interview@v2 sheet-db-txn-lab@v2 sheet-db-txn-answers@v2 card-db-index-1@v1 card-db-index-2@v1 card-db-index-3@v1 card-db-index-4@v1 card-db-index-5@v1 sheet-db-index-guide@v2 sheet-db-index-interview@v2 sheet-db-index-lab@v2 sheet-db-index-answers@v2 card-db-ops-1@v1 card-db-ops-2@v1 card-db-ops-3@v1 card-db-ops-4@v1 card-db-ops-5@v1 sheet-db-ops-guide@v2 sheet-db-ops-interview@v2 sheet-db-ops-lab@v2 sheet-db-ops-answers@v2 resource-db-query-queries-table-expressions@v1 resource-db-query-functions-comparison@v1 resource-db-query-queries-union@v1 resource-db-query-functions-aggregate@v1 resource-db-subq-functions-subquery@v1 resource-db-subq-queries-with@v1 resource-db-subq-queries-select-lists@v1 resource-db-subq-queries-values@v1 resource-db-window-tutorial-window@v1 resource-db-window-functions-window@v1 resource-db-window-sql-select@v1 resource-db-window-sql-expressions@v1 resource-db-schema-ddl-constraints@v1 resource-db-schema-ddl-identity-columns@v1 resource-db-schema-datatype-numeric@v1 resource-db-schema-datatype-datetime@v1 resource-db-txn-transaction-iso@v1 resource-db-txn-explicit-locking@v1 resource-db-txn-mvcc-serialization-failure-handling@v1 resource-db-txn-sql-insert@v1 resource-db-index-indexes-multicolumn@v1 resource-db-index-indexes-index-only-scans@v1 resource-db-index-using-explain@v1 resource-db-index-indexes-types@v1 resource-db-ops-sql-altertable@v1 resource-db-ops-sql-createindex@v1 resource-db-ops-monitoring-stats@v1 resource-db-ops-libpq-exec@v1 card-window-fixed@v1 card-window-valid@v1 card-window-cover@v1 card-window-count@v1 card-pointer-discard@v1 card-pointer-triplets@v1 card-pointer-write@v1 card-pointer-mirror@v1 card-array-growth@v1 card-hash-partner@v1 card-hash-group@v1 card-hash-runs@v1 card-hash-probe@v1 card-prefix-count@v1 card-prefix-products@v1 card-prefix-grid@v1 sheet-window@v1 sheet-pointer@v1 sheet-hash@v1 sheet-prefix@v1 practice-longest-substring-without-repeating-characters@v1 practice-container-with-most-water@v1 practice-3sum@v1 practice-valid-sudoku@v1 practice-group-anagrams@v1 practice-minimum-window-substring@v1 practice-valid-palindrome@v1 practice-longest-consecutive-sequence@v1 practice-contains-duplicate@v1 practice-product-of-array-except-self@v1 practice-valid-anagram@v1 practice-longest-repeating-character-replacement@v1 practice-permutation-in-string@v1 practice-rotate-image@v1 practice-spiral-matrix@v1 practice-set-matrix-zeroes@v1 practice-balanced-binary-tree@v1 practice-evaluate-reverse-polish-notation@v1 practice-min-stack@v1 practice-diameter-of-binary-tree@v1 practice-subtree-of-another-tree@v1 practice-count-good-nodes-in-binary-tree@v1 practice-add-two-numbers@v1 practice-plus-one@v1 practice-surrounded-regions@v1 practice-graph-valid-tree@v1 practice-number-of-connected-components-in-an-undirected-graph@v1 practice-pacific-atlantic-water-flow@v1 practice-meeting-rooms@v1 practice-meeting-rooms-ii@v1 practice-remove-duplicates-from-sorted-array@v1 practice-subarray-sum-equals-k@v1 practice-reverse-integer@v1 practice-copy-list-with-random-pointer@v1 practice-happy-number@v1 practice-walls-and-gates@v1 practice-find-the-duplicate-number@v1 practice-min-cost-to-connect-all-points@v1 practice-multiply-strings@v1 practice-alien-dictionary@v1 practice-encode-and-decode-strings@v1 practice-best-time-to-buy-and-sell-stock-with-cooldown@v1 practice-longest-increasing-path-in-a-matrix@v1 practice-design-twitter@v1 practice-valid-parenthesis-string@v1 practice-merge-triplets-to-form-target-triplet@v1 practice-detect-squares@v1 practice-roman-to-integer@v1 practice-add-binary@v1 practice-simplify-path@v1 practice-reverse-linked-list-ii@v1 practice-word-break-ii@v1 practice-binary-tree-preorder-traversal@v1 practice-binary-tree-postorder-traversal@v1 practice-majority-element@v1 practice-rotate-array@v1 practice-contains-duplicate-ii@v1 practice-implement-stack-using-queues@v1 practice-range-sum-query-2d-immutable@v1 practice-house-robber-iii@v1 practice-integer-break@v1 practice-decode-string@v1 practice-evaluate-division@v1 practice-valid-palindrome-ii@v1 practice-baseball-game@v1 practice-insert-into-a-binary-search-tree@v1 practice-design-hashset@v1 practice-design-hashmap@v1 practice-asteroid-collision@v1 practice-open-the-lock@v1 practice-verifying-an-alien-dictionary@v1 practice-find-the-town-judge@v1 practice-delete-leaves-with-a-given-value@v1 practice-merge-strings-alternately@v1 practice-concatenation-of-array@v1 practice-regular-expression-matching@v1 practice-burst-balloons@v1 practice-reconstruct-itinerary@v1 practice-4sum@v1 practice-first-missing-positive@v1 practice-excel-sheet-column-title@v1 practice-majority-element-ii@v1 practice-lfu-cache@v1 practice-dota2-senate@v1 practice-partition-to-k-equal-sum-subsets@v1 practice-stone-game@v1 practice-maximum-frequency-stack@v1 practice-longest-turbulent-subarray@v1 practice-greatest-common-divisor-of-strings@v1 practice-stone-game-ii@v1 practice-longest-happy-string@v1 practice-stone-game-iii@v1 practice-critical-pseudo-critical-edges-mst@v1 practice-jump-game-vii@v1 practice-greatest-common-divisor-traversal@v1 practice-insert-greatest-common-divisors-in-linked-list@v1 practice-minimum-array-end@v1 card-sdf-cache-start@v1 card-sdf-cache-flow@v1 card-sdf-cache-writes@v1 card-sdf-cache-races@v1 card-sdf-cache-stampede@v1 card-sdf-cache-choose@v1 sheet-sdf-cache-practice@v1 resource-sdf-cache-http@v1 resource-sdf-cache-persistence@v1 resource-sdf-cache-hi@v1 resource-sdf-cache-hi-reads@v1 resource-sdf-cache-hi-distributed@v1 sheet-sdf-estimation-reference@v1 sheet-sdf-scaling-reads@v1 sheet-sdf-scaling-writes@v1 card-stack-state@v1 card-stack-eval@v1 card-stack-nested@v1 card-queue-ring@v1 sheet-stack-choose@v1"
+    },
+    {
+      "packId": "java-recall",
+      "version": "1.34.0",
+      "hash": "sha256:3473f216e43ef6be8e8ee3e3612f8794b2094a45eed602a5e4857e49277690c9",
+      "refs": "check-complexity-01@v1 check-complexity-02@v1 check-complexity-03@v1 check-complexity-04@v1 check-arrays-01@v1 check-arrays-02@v1 check-arrays-03@v1 check-arrays-04@v1 check-strings-01@v1 check-strings-02@v1 check-strings-03@v1 check-strings-04@v1 check-hash-map-01@v1 check-hash-map-02@v1 check-hash-map-03@v1 check-hash-map-04@v1 check-stack-01@v1 check-stack-02@v1 check-stack-03@v1 check-stack-04@v1 check-queue-01@v1 check-queue-02@v1 check-queue-03@v1 check-queue-04@v1 check-two-pointers-01@v1 check-two-pointers-02@v1 check-two-pointers-03@v1 check-two-pointers-04@v1 check-sliding-window-01@v1 check-sliding-window-02@v1 check-sliding-window-03@v1 check-sliding-window-04@v1 check-linked-list-01@v1 check-linked-list-02@v1 check-linked-list-03@v1 check-trees-01@v1 check-trees-02@v1 check-trees-03@v1 check-trees-04@v1 check-bst-01@v1 check-bst-02@v1 check-bst-03@v1 check-bst-04@v1 check-heap-01@v1 check-heap-02@v1 check-heap-03@v1 check-heap-04@v1 check-graphs-01@v1 check-graphs-02@v1 check-graphs-03@v1 check-graphs-04@v1 check-union-find-01@v1 check-union-find-02@v1 check-union-find-03@v1 check-union-find-04@v1 check-trie-01@v1 check-trie-02@v1 check-trie-03@v1 check-trie-04@v1 check-topological-sort-01@v1 check-topological-sort-02@v1 check-topological-sort-03@v1 check-shortest-paths-01@v1 check-shortest-paths-02@v1 check-shortest-paths-03@v1 check-shortest-paths-04@v1 check-shortest-paths-05@v1 check-shortest-paths-06@v1 check-shortest-paths-07@v1 check-negative-weights-01@v1 check-negative-weights-02@v1 check-negative-weights-03@v1 check-negative-weights-04@v1 check-negative-weights-05@v1 check-negative-weights-06@v1 check-negative-weights-07@v1 check-recursion-01@v1 check-recursion-02@v1 check-recursion-03@v1 check-recursion-04@v1 check-backtracking-01@v1 check-backtracking-02@v1 check-backtracking-03@v1 check-backtracking-04@v1 check-backtracking-05@v1 check-backtracking-06@v1 check-dynamic-programming-01@v1 check-dynamic-programming-02@v1 check-dynamic-programming-03@v1 check-dynamic-programming-04@v1 check-dynamic-programming-05@v1 check-dynamic-programming-06@v1 check-dynamic-programming-07@v1 check-dynamic-programming-08@v1 check-dp-grid-01@v1 check-dp-grid-02@v1 check-dp-grid-03@v1 check-dp-grid-04@v1 check-dp-grid-05@v1 check-dp-grid-06@v1 check-dp-grid-07@v1 check-dp-knapsack-01@v1 check-dp-knapsack-02@v1 check-dp-knapsack-03@v1 check-dp-knapsack-04@v1 check-dp-knapsack-05@v1 check-dp-knapsack-06@v1 check-dp-knapsack-07@v1 check-dp-knapsack-08@v1 check-dp-knapsack-09@v1 check-dp-knapsack-10@v1 check-dp-knapsack-11@v1 check-dp-knapsack-12@v1 check-dp-knapsack-13@v1 check-dp-knapsack-14@v1 check-dp-knapsack-15@v1 check-dp-strings-01@v1 check-dp-strings-02@v1 check-dp-strings-03@v1 check-dp-strings-04@v1 check-dp-strings-05@v1 check-dp-strings-06@v1 check-dp-strings-07@v1 check-dp-strings-08@v1 check-dp-strings-09@v1 check-dp-strings-10@v1 check-dp-strings-11@v1 check-dp-strings-12@v1 check-dp-strings-13@v1 check-dp-strings-14@v1 check-dp-strings-15@v1 check-greedy-01@v1 check-greedy-02@v1 check-greedy-03@v1 check-greedy-04@v1 check-greedy-05@v1 check-greedy-06@v1 check-greedy-07@v1 check-greedy-08@v1 check-greedy-09@v1 check-algorithm-selection-01@v1 check-algorithm-selection-02@v1 check-algorithm-selection-03@v1 check-algorithm-selection-04@v1 check-algorithm-selection-05@v1 check-algorithm-selection-06@v1 check-binary-search-01@v1 check-binary-search-02@v1 check-binary-search-03@v1 check-binary-search-04@v1 check-binary-search-05@v1 check-binary-search-06@v1 check-binary-search-07@v1 check-binary-search-08@v1 check-binary-search-answer-01@v1 check-binary-search-answer-02@v1 check-binary-search-answer-03@v1 check-binary-search-answer-04@v1 check-binary-search-answer-05@v1 check-binary-search-answer-06@v1 check-binary-search-answer-07@v1 check-sorting-01@v1 check-sorting-02@v1 check-sorting-03@v1 check-sorting-04@v1 check-sorting-05@v1 check-sorting-06@v1 check-sorting-07@v1 check-intervals-01@v1 check-intervals-02@v1 check-intervals-03@v1 check-intervals-04@v1 check-intervals-05@v1 check-intervals-06@v1 check-intervals-07@v1 check-intervals-08@v1 check-monotonic-stack-01@v1 check-monotonic-stack-02@v1 check-monotonic-stack-03@v1 check-monotonic-stack-04@v1 check-monotonic-stack-05@v1 check-monotonic-stack-06@v1 check-monotonic-stack-07@v1 check-monotonic-stack-08@v1 check-monotonic-stack-09@v1 check-monotonic-stack-10@v1 check-monotonic-stack-11@v1 check-monotonic-stack-12@v1 check-monotonic-stack-13@v1 check-monotonic-stack-14@v1 check-monotonic-stack-15@v1 check-bit-manipulation-01@v1 check-bit-manipulation-02@v1 check-bit-manipulation-03@v1 check-bit-manipulation-04@v1 check-bit-manipulation-05@v1 check-bit-manipulation-06@v1 check-bit-manipulation-07@v1 check-bit-manipulation-08@v1 check-bit-manipulation-09@v1 check-bit-manipulation-10@v1 check-bit-manipulation-11@v1 check-bit-manipulation-12@v1 check-bit-manipulation-13@v1 check-bit-manipulation-14@v1 check-bit-manipulation-15@v1 check-c-programming-memory-01@v1 check-c-programming-memory-02@v1 check-c-programming-memory-03@v1 check-c-programming-memory-04@v1 check-c-programming-memory-05@v1 check-c-programming-memory-06@v1 check-c-programming-memory-07@v1 check-c-programming-memory-08@v1 check-cpp-modern-raii-01@v1 check-cpp-modern-raii-02@v1 check-cpp-modern-raii-03@v1 check-cpp-modern-raii-04@v1 check-cpp-modern-raii-05@v1 check-cpp-modern-raii-06@v1 check-cpp-modern-raii-07@v1 check-cpp-modern-raii-08@v1 check-linux-os-01@v1 check-linux-os-02@v1 check-linux-os-03@v1 check-linux-os-04@v1 check-linux-os-05@v1 check-linux-os-06@v1 check-linux-os-07@v1 check-linux-os-08@v1 check-computer-architecture-01@v1 check-computer-architecture-02@v1 check-computer-architecture-03@v1 check-computer-architecture-04@v1 check-computer-architecture-05@v1 check-computer-architecture-06@v1 check-computer-architecture-07@v1 check-computer-architecture-08@v1 check-concurrency-sync-01@v1 check-concurrency-sync-02@v1 check-concurrency-sync-03@v1 check-concurrency-sync-04@v1 check-concurrency-sync-05@v1 check-concurrency-sync-06@v1 check-concurrency-sync-07@v1 check-concurrency-sync-08@v1 check-networking-sockets-01@v1 check-networking-sockets-02@v1 check-networking-sockets-03@v1 check-networking-sockets-04@v1 check-networking-sockets-05@v1 check-networking-sockets-06@v1 check-networking-sockets-07@v1 check-networking-sockets-08@v1 check-debugging-build-profiling-01@v1 check-debugging-build-profiling-02@v1 check-debugging-build-profiling-03@v1 check-debugging-build-profiling-04@v1 check-debugging-build-profiling-05@v1 check-debugging-build-profiling-06@v1 check-debugging-build-profiling-07@v1 check-debugging-build-profiling-08@v1 check-gpu-parallel-01@v1 check-gpu-parallel-02@v1 check-gpu-parallel-03@v1 check-gpu-parallel-04@v1 check-gpu-parallel-05@v1 check-gpu-parallel-06@v1 check-gpu-parallel-07@v1 check-gpu-parallel-08@v1 check-java-jvm-01@v1 check-java-jvm-02@v1 check-java-jvm-03@v1 check-java-jvm-04@v1 check-java-jvm-05@v1 check-java-jvm-06@v1 check-java-jvm-07@v1 check-java-jvm-08@v1 check-java-collections-01@v1 check-java-collections-02@v1 check-java-collections-03@v1 check-java-collections-04@v1 check-java-collections-05@v1 check-java-collections-06@v1 check-java-collections-07@v1 check-java-collections-08@v1 check-java-concurrency-01@v1 check-java-concurrency-02@v1 check-java-concurrency-03@v1 check-java-concurrency-04@v1 check-java-concurrency-05@v1 check-java-concurrency-06@v1 check-java-concurrency-07@v1 check-java-concurrency-08@v1 check-testing-01@v1 check-testing-02@v1 check-testing-03@v1 check-testing-04@v1 check-testing-05@v1 check-testing-06@v1 check-api-design-01@v1 check-api-design-02@v1 check-api-design-03@v1 check-api-design-04@v1 check-api-design-05@v1 check-api-design-06@v1 check-api-design-07@v1 check-api-design-08@v1 check-spring-01@v1 check-spring-02@v1 check-spring-03@v1 check-spring-04@v1 check-spring-05@v1 check-spring-06@v1 check-spring-07@v1 check-spring-08@v1 check-sd-01@v1 check-sd-02@v1 check-sd-03@v1 check-sd-04@v1 check-sd-05@v1 check-sd-06@v1 check-sd-07@v1 check-sd-08@v1 check-sd-09@v1 check-sd-10@v1 check-sd-11@v1 check-sd-12@v1 check-sd-13@v1 check-sd-14@v1 check-sd-15@v1 check-sd-16@v1 check-sd-17@v1 check-sd-18@v1 check-sd-19@v1 check-sd-20@v1 check-sd-21@v1 check-sd-22@v1 check-sd-23@v1 check-sd-24@v1 check-sd-25@v1 check-sd-26@v1 check-sd-27@v2 check-sd-28@v2 check-sd-29@v1 check-sd-30@v1 check-sd-31@v1 check-sd-32@v1 check-sd-33@v1 check-sd-34@v1 check-sd-35@v1 check-sd-36@v1 check-sd-37@v1 check-sd-38@v1 check-sd-39@v1 check-sd-40@v1 check-sd-41@v1 check-sd-42@v1 check-sd-43@v1 check-sd-44@v1 check-sd-45@v1 check-sd-46@v1 check-sd-47@v1 check-sd-48@v1 check-sd-49@v1 check-sd-50@v1 check-sd-51@v1 check-sd-52@v1 check-sd-53@v1 check-sd-54@v1 check-sd-55@v1 check-sd-56@v1 check-sd-57@v1 check-sd-58@v1 check-sd-59@v1 check-sd-60@v1 check-sd-61@v1 check-sd-62@v1 check-sd-63@v1 check-sd-64@v1 check-sd-65@v1 check-sd-66@v1 check-sd-67@v1 check-sd-68@v1 check-sd-69@v1 check-sd-70@v1 check-sd-71@v1 check-sd-72@v1 check-sd-73@v1 check-sd-74@v1 check-sd-75@v1 check-sd-76@v1 check-sd-77@v1 check-sd-78@v1 check-sd-79@v1 check-sd-80@v1 check-sd-81@v1 check-sd-82@v1 check-sd-83@v1 check-sd-84@v1 check-sd-85@v1 check-sd-86@v1 check-sd-87@v1 check-sd-88@v1 check-sd-89@v1 check-sd-90@v1 check-sd-91@v1 check-sd-92@v1 check-sd-93@v1 check-sd-94@v1 check-sd-95@v1 check-sd-96@v1 check-sd-97@v1 check-sd-98@v1 check-sd-99@v1 check-sd-100@v1 check-sd-101@v1 check-sd-102@v1 check-sd-103@v1 check-sd-104@v1 check-sd-105@v1 check-sd-106@v1 check-sd-107@v1 check-sd-108@v1 check-sd-109@v1 check-sd-110@v1 check-sd-111@v1 check-sd-112@v1 check-sd-113@v1 check-sd-114@v1 check-sd-115@v1 check-sd-116@v1 check-sd-117@v1 check-sd-118@v1 check-sd-119@v1 check-sd-120@v1 check-sd-121@v1 check-sd-122@v1 check-sd-123@v1 check-sd-124@v1 check-sd-125@v1 check-sd-126@v1 check-sd-127@v1 check-sd-128@v1 check-sd-129@v1 check-sd-130@v1 check-sd-131@v1 check-sd-132@v1 check-sd-133@v1 check-sd-134@v1 check-sd-135@v1 check-sd-136@v1 check-sd-137@v1 check-sd-138@v1 check-sd-139@v1 check-sd-140@v1 check-sd-141@v1 check-sd-142@v1 check-sd-143@v1 check-sd-144@v1 check-sd-145@v1 check-sd-146@v1 check-sd-147@v1 check-sd-148@v1 check-sd-149@v1 check-sd-150@v1 check-sd-151@v1 check-sd-152@v1 check-sd-153@v1 check-sd-154@v1 check-sd-155@v1 check-sd-156@v1 check-sd-157@v1 check-sd-158@v1 check-sd-159@v1 check-sd-160@v1 check-sd-161@v1 check-sd-162@v1 check-sd-163@v1 check-sd-164@v1 check-sd-165@v1 check-sd-166@v1 check-sd-167@v1 check-sd-168@v1 check-sd-169@v1 check-sd-170@v1 check-sd-171@v1 check-sd-172@v1 check-sd-173@v1 check-sd-174@v1 check-sd-175@v1 check-sd-176@v1 check-sd-177@v1 check-sd-178@v1 check-sd-179@v1 check-sd-180@v1 check-sd-181@v1 check-sd-182@v1 check-sd-183@v1 check-sd-184@v1 check-sd-185@v1 check-sd-186@v1 check-sd-187@v1 check-sd-188@v1 check-sd-189@v1 check-sd-190@v1 check-sd-191@v1 check-sd-192@v1 check-sd-193@v1 check-sd-194@v1 check-sd-195@v1 check-sd-196@v1 check-sd-197@v1 check-sd-198@v1 check-sd-199@v1 check-sd-200@v1 check-lld-01@v1 check-lld-02@v1 check-lld-03@v1 check-lld-04@v1 check-lld-05@v1 check-lld-06@v1 check-lld-07@v1 check-lld-08@v1 check-lld-09@v1 check-lld-10@v1 check-lld-11@v1 check-lld-12@v1 check-lld-13@v1 check-lld-14@v1 check-lld-15@v1 check-lld-16@v1 check-lld-17@v1 check-lld-18@v1 check-lld-19@v1 check-lld-20@v1 check-lld-21@v1 check-lld-22@v1 check-lld-23@v1 check-lld-24@v1 check-lld-25@v1 check-lld-26@v1 check-lld-27@v1 check-lld-28@v1 check-lld-29@v1 check-lld-30@v1 check-lld-31@v1 check-lld-32@v1 check-lld-33@v1 check-lld-34@v1 check-lld-35@v1 check-lld-36@v1 check-lld-37@v1 check-lld-38@v1 check-lld-39@v1 check-lld-40@v1 check-lld-41@v1 check-lld-42@v1 check-lld-43@v1 check-lld-44@v1 check-lld-45@v1 check-lld-46@v1 check-lld-47@v1 check-lld-48@v1 check-lld-49@v1 check-lld-50@v1 check-lld-51@v1 check-lld-52@v1 check-lld-53@v1 check-lld-54@v1 check-lld-55@v1 check-lld-56@v1 check-lld-57@v1 check-lld-58@v1 check-lld-59@v1 check-lld-60@v1 check-lld-61@v1 check-lld-62@v1 check-lld-63@v1 check-lld-64@v1 check-lld-65@v1 check-lld-66@v1 check-lld-67@v1 check-lld-68@v1 check-lld-69@v1 check-lld-70@v1 check-lld-71@v1 check-lld-72@v1 check-lld-73@v1 check-lld-74@v1 check-lld-75@v1 check-lld-76@v1 check-lld-77@v1 check-lld-78@v1 check-lld-79@v1 check-lld-80@v1 check-lld-81@v1 check-lld-82@v1 check-lld-83@v1 check-lld-84@v1 check-lld-85@v1 check-lld-86@v1 check-lld-87@v1 check-lld-88@v1 check-db-01@v1 check-db-02@v1 check-db-03@v1 check-db-04@v1 check-db-05@v1 check-db-06@v1 check-db-07@v1 check-db-08@v1 check-db-09@v1 check-db-10@v1 check-db-11@v1 check-db-12@v1 check-db-13@v1 check-db-14@v1 check-db-15@v1 check-db-16@v1 check-db-17@v1 check-db-18@v1 check-db-19@v1 check-db-20@v1 check-db-21@v1 check-db-22@v1 check-db-23@v1 check-db-24@v1 check-db-25@v1 check-db-26@v1 check-db-27@v1 check-db-28@v1 check-db-29@v1 check-db-30@v1 check-db-31@v1 check-db-32@v1 check-db-33@v1 check-db-34@v1 check-db-35@v1 check-db-36@v1 check-db-37@v1 check-db-38@v1 check-db-39@v1 check-db-40@v1 check-db-41@v1 check-db-42@v1 check-db-43@v1 check-db-44@v1 check-db-45@v1 check-db-46@v1 check-db-47@v1 check-db-48@v1 check-db-49@v1 check-db-50@v1 check-db-51@v1 check-db-52@v1 check-db-53@v1 check-db-54@v1 check-db-55@v1 check-db-56@v1 check-sliding-window-05@v1 check-sliding-window-06@v1 check-sliding-window-07@v1 check-sliding-window-08@v1 check-sliding-window-09@v1 check-sliding-window-10@v1 check-sliding-window-11@v1 check-sliding-window-12@v1 check-sliding-window-13@v1 check-two-pointers-05@v1 check-two-pointers-06@v1 check-two-pointers-07@v1 check-two-pointers-08@v1 check-two-pointers-09@v1 check-two-pointers-10@v1 check-two-pointers-11@v1 check-two-pointers-12@v1 check-arrays-05@v1 check-arrays-06@v1 check-arrays-07@v1 check-hash-map-05@v1 check-hash-map-06@v1 check-hash-map-07@v1 check-hash-map-08@v1 check-hash-map-09@v1 check-hash-map-10@v1 check-hash-map-11@v1 check-hash-map-12@v1 check-prefix-sum-01@v1 check-prefix-sum-02@v1 check-prefix-sum-03@v1 check-prefix-sum-04@v1 check-prefix-sum-05@v1 check-prefix-sum-06@v1 check-prefix-sum-07@v1 check-prefix-sum-08@v1 check-prefix-sum-09@v1 check-sd-201@v1 check-sd-202@v1 check-sd-203@v1 check-sd-204@v1 check-sd-205@v1 check-stack-05@v1 check-stack-06@v1 check-stack-07@v1 check-stack-08@v1 check-stack-09@v1 check-queue-05@v1 check-queue-06@v1 check-queue-07@v1"
+    }
+  ],
+  "files": {
+    "java-foundations-1.37.0.json": {
+      "bytes": 4639564,
+      "sha256": "ceff66e3bc3dcb804054f750fb317fcf3bc3d6b82ab651bccd10f6d9dada21c9",
+      "canonicalHash": "sha256:d904cef85589b6a2316b6d71c15877bc41b6474310f84e9c561cc2b83a22d463"
+    },
+    "java-recall-1.35.0.json": {
+      "bytes": 1716755,
+      "sha256": "a0925e2317a0bb62c919f7cbf36a49b1b85cefc468536b6a70602f353eb7dfc0",
+      "canonicalHash": "sha256:3286188c139f654183ab835436d1ecd8df825cd33f2678e10f6ef7d5e4af785b"
+    },
+    "tree-1.37.0.json": {
+      "bytes": 116726,
+      "sha256": "11fc7d379f58e0dcae728dade451723359afeef2ac7765899884439a29b250db",
+      "canonicalHash": "sha256:6fd32bbf338affcf74a90f49d8c169724bfa26c110a495909c4c951411616c6b"
+    },
+    "navmap-1.37.0.json": {
+      "bytes": 2812,
+      "sha256": "ec0101593ef20cc22ada88674046165c9f9df61b08d847728a3d83f1677dff7c",
+      "canonicalHash": "sha256:1127fe9239af7ae1195caf1a9a3a4c2b51a17fca8efde257c769cc5d90de5d5c"
+    },
+    "change-1.37.0.json": {
+      "bytes": 4817,
+      "sha256": "b2c23aed5127814442c7fd8f1c6f2aafca384b1db3a997a150fb174b9f2b1539",
+      "canonicalHash": "sha256:08777114e09fa7df574a013e5bfb183eabe6e2190a40799ed7096fe1e3df61ea"
+    }
+  }
+}

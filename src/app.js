@@ -1,5 +1,5 @@
 /* ===== APP: platform, store, flows and UI (Phase 1 vertical slice) ===== */
-const APP = 'sim-cp5-c33', SCHEMA = 1;
+const APP = 'sim-sd4-c34r3', SCHEMA = 1;
 const $ = id => document.getElementById(id);
 let db = null, user = null, sample = null, dl = null, uid = null, storeName = 'none';
 const mem = {};
@@ -86,7 +86,7 @@ const KINDS = ['settings', 'items', 'rubrics', 'packs', 'vocab', 'attempts', 'su
 const fault = name => { if (faults[name]) { delete faults[name]; throw new Error('injected fault: ' + name); } };
 
 /* ---------- in-memory state loaded from the store ---------- */
-const S = { checks: [], tree: null, treeErrors: [], vocab: null, rubrics: new Map(), items: new Map(), packs: [], attempts: [], reviews: [], weaknesses: [], settings: null, active: null, aiMonth: 0, ready: false };
+const S = { checks: [], badChecks: [], tree: null, treeErrors: [], vocab: null, rubrics: new Map(), items: new Map(), packs: [], attempts: [], reviews: [], weaknesses: [], settings: null, active: null, aiMonth: 0, ready: false };
 const DEFAULT_SETTINGS = { id: 'current', schemaVersion: 1, availability: null, jobSearchMode: null, budgets: { activeWeaknessCap: 10, timedMinutes: { easy: 20, medium: 30, hard: 40 } }, stretchCap: 0.15 };
 const monthKey = () => 'ai-' + now().slice(0, 7);
 /* C23-R1: stored content is used only after its record passed SUCC.itemRecError / packRecError. A rejected record stays in storage untouched; it is kept apart (S.rejected, S.badPacks) and never selected, started, shown or used for a solution. */
@@ -94,8 +94,8 @@ const PACK_KEYS = ['foundations', 'checks', 'drills', 'pack', 'designPilot']; le
 async function approved() {
   if (!_appr) { const items = new Map(), packs = new Map(), heads = new Map(), addV = (id, v, x) => { if (!packs.has(id)) packs.set(id, new Map()); packs.get(id).set(v, x); };
     for (const k of PACK_KEYS) { const p = JSON.parse(BUNDLE[k]), refs = p.items.map(i => `${i.id}@v${i.itemVersion}`), hs = await Promise.all(p.items.map(chash)); p.items.forEach((item, i) => items.set(refs[i], { hash: hs[i], packId: p.packId, packVersion: p.packVersion, item })); addV(p.packId, p.packVersion, { hash: await chash(p), refs: refs.join(' ') }); heads.set(p.packId, packHead(p)); }
-    for (const [ref, x] of [...Object.entries(CH34().replaced), ...Object.entries(CH37().replaced)]) items.set(ref, { hash: await chash(x.item), packId: x.packId, packVersion: x.packVersion, item: x.item }); /* the versions replaced by SD releases 1 and 3 stay approved, for saved work and for earlier curricula */
-    for (const x of [...CH33().priorPacks, ...CH34().priorPacks, ...CH35().priorPacks, ...CH36().priorPacks, ...CH37().priorPacks, ...CH38().priorPacks]) addV(x.packId, x.version, { hash: x.hash, refs: x.refs });
+    for (const [ref, x] of [...Object.entries(CH34().replaced), ...Object.entries(CH37().replaced), ...Object.entries(CH39().replaced)]) items.set(ref, { hash: await chash(x.item), packId: x.packId, packVersion: x.packVersion, item: x.item }); /* the versions replaced by SD releases 1, 3 and 4 stay approved, for saved work and for earlier curricula */
+    for (const x of [...CH33().priorPacks, ...CH34().priorPacks, ...CH35().priorPacks, ...CH36().priorPacks, ...CH37().priorPacks, ...CH38().priorPacks, ...CH39().priorPacks]) addV(x.packId, x.version, { hash: x.hash, refs: x.refs });
     const known = new Map(), hashOwner = new Map(); for (const [id, m] of packs) { known.set(id, new Map([...m].map(([v, x]) => [v, new Set(x.refs.split(' '))]))); for (const x of m.values()) hashOwner.set(x.hash, id); }
     _appr = { items, packs, known, hashOwner, heads }; }
   return _appr;
@@ -126,11 +126,25 @@ async function vetContent(its, pks, extra) {
   for (const r of v.ok) { const o = SUCC.itemOwner(r, stored, known); if (o.state === 'active') ok.push(r); else if (o.state === 'pending') pending.set(r.id, r); else { v.bad.set(r.id, o.why); unowned.set(r.id, r); } }
   return { ok, pending, bad: v.bad, unowned, badPacks, packs };
 }
+/* C34-R1 (C34-H1): the questions, lessons and sheets that SD releases 1, 3 and 4 replaced or retired, and the items of release 4. A saved reference to one of them is used only when it names the item, a whole-number version and exactly the content hash of that version; a missing, empty or other hash is never filled in. The version of the pack it names is not compared: an earlier owner stays valid. References to other items are read as before. */
+const histIds = () => _hist || (_hist = new Set([...[CH34(), CH37(), CH39()].flatMap(c => Object.keys(c.replaced)).map(r => r.split('@')[0]), ...CH34N().retiredFromTopic.checkIds, ...RET37(), ...RET39(), ...CH39().items.map(([r]) => r.split('@')[0])]));
+function exactRef(q, stored) {
+  if (!q || !histIds().has(String(q.itemId))) return true; const k = `${q.itemId}@v${q.itemVersion}`, a = (_appr && _appr.items.get(k)) || null, s = a ? null : stored(k), h = a ? a.hash : s && s.contentHash;
+  return typeof q.itemId === 'string' && Number.isInteger(q.itemVersion) && typeof h === 'string' && h !== '' && q.contentHash === h;
+}
+/* A backup may not bring in such a reference. One that is stored here already, in the same form, does not block it: it is set apart when read (S.badChecks). */
+async function inexactIn(b) { await approved(); const its = new Map((b.records.items || []).map(r => [r.id, r])); return ['checks', 'attempts', 'reviews'].flatMap(k => (b.records[k] || []).filter(r => r.questionRef && !exactRef(r.questionRef, x => S.allItems.get(x) || its.get(x))).map(r => [k, r])); }
+async function refErrors(b) {
+  const e = [];
+  for (const [k, r] of await inexactIn(b)) { const cur = await get(k, r.id, { strict: true }); if (!cur || canonJSON(cur) !== canonJSON(r)) e.push(`${k}/${r.id}: its reference to ${r.questionRef.itemId} version ${r.questionRef.itemVersion} does not match the approved question; nothing was written`); }
+  return e;
+}
 /* The exact version a saved attempt or review is pinned to: the checked stored record, or, when that record cannot be used, the approved copy of the same version that ships with the app, or an intact record whose content is exactly what was pinned. For showing and finishing saved work only. null when none exists. */
 function pinned(q) {
+  if (!exactRef(q, k => S.allItems.get(k) || S.inactive.get(k))) return null; /* C34-R1: checked before any source is used */
   const k = `${q.itemId}@v${q.itemVersion}`, r = S.allItems.get(k); if (r) return r;
   const n = S.inactive.get(k); if (n && q.contentHash && q.contentHash === n.contentHash) return n;
-  const a = (S.rejected.has(k) || n || k in CH37().replaced) && _appr && _appr.items.get(k); /* a version replaced by SD release 3 is readable although a new installation never stored it */ if (!a || (q.contentHash && q.contentHash !== a.hash)) return null;
+  const a = (S.rejected.has(k) || n || k in CH37().replaced || k in CH39().replaced) && _appr && _appr.items.get(k); /* a version replaced by SD release 3 or 4 is readable although a new installation never stored it */ if (!a || (q.contentHash && q.contentHash !== a.hash)) return null;
   return { id: k, itemId: q.itemId, itemVersion: q.itemVersion, packId: a.packId, packVersion: a.packVersion, contentHash: a.hash, item: a.item };
 }
 const LOST_Q = 'Question not available (its stored copy failed a check)', pinTitle = q => { const s = pinned(q); return s ? s.item.title : LOST_Q; };
@@ -139,11 +153,12 @@ const solVersions = (ok, bad) => [...ok, ...[...bad.keys()].map(k => { const m =
 async function loadAll() {
   warnings.clear(); S.loadErr = true; // cleared only when every read finished; a plan is never derived from an incomplete read
   const [vs, rs, its, pks, ats, rvs, wks, st, ai, cks] = await Promise.all(['vocab', 'rubrics', 'items', 'packs', 'attempts', 'reviews', 'weaknesses', 'settings', 'aicalls', 'checks'].map(list));
-  S.checks = cks.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
+  cks.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
   S.vocab = vs.sort((a, b) => cmpVer(a.vocab.vocabVersion, b.vocab.vocabVersion)).pop()?.vocab || null;
   S.rubrics = new Map(); for (const r of rs.sort((a, b) => a.rubricVersion - b.rubricVersion)) S.rubrics.set(r.rubricId, r); // latest wins
   const vet = await vetContent(its, pks); S.rejected = vet.bad; S.badPacks = vet.badPacks; S.inactive = new Map([...vet.pending, ...vet.unowned]);
   S.allItems = new Map(vet.ok.map(i => [i.id, i]));
+  const isExact = c => exactRef(c.questionRef, k => S.allItems.get(k) || S.inactive.get(k)); S.checks = cks.filter(isExact); S.badChecks = cks.filter(c => !isExact(c)); /* C34-R1: kept in storage unchanged, but never a result, credit, history or review date */
   S.allRubrics = new Map(rs.map(r => [r.id, r]));
   S.packs = vet.packs; S.dsAttempts = ats.filter(isDA); S.attempts = ats.filter(r => !isDA(r)).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
   S.dsReviews = rvs.filter(r => r.profile === 'dd-review-1'); S.reviews = rvs.filter(r => r.profile !== 'dd-review-1').sort((a, b) => b.createdAt.localeCompare(a.createdAt)); S.weaknesses = wks.filter(w => !/^wk-design-/.test(String(w.id)) && w.kind !== 'design');
@@ -258,7 +273,7 @@ async function startAttempt(itemId, mode, opts) { /* opts.id lets a caller pre-r
   if (snap.item.rubricId && !rub) throw new Error(`rubric ${snap.item.rubricId} is not installed; install it in Content management first (no other rubric is substituted)`);
   const att = { id: (opts && opts.id) || newAttemptId(), schemaVersion: 1, questionRef: { itemId, itemVersion: snap.itemVersion, packId: snap.packId, packVersion: snap.packVersion, contentHash: snap.contentHash }, rubricRef: rub ? { rubricId: rub.rubricId, rubricVersion: rub.rubricVersion } : null, mode, aids: { hints: mode === 'guided', aiAssist: false, externalDocs: false }, spokenMode: 'text-only', startedAt: now(), status: 'in_progress' };
   const errs = vAttempt(att); if (errs.length) throw new Error(errs.join('; '));
-  const why = await releaseWhy(itemId); if (why) throw new Error(why); /* CP4, SD release 3, CP5: nothing is written for an item that is not in use */
+  const why = await releaseWhy(itemId); if (why) throw new Error(why); /* CP4, SD releases 3 and 4, CP5: nothing is written for an item that is not in use */
   await put('attempts', att); // saved before the first keystroke
   const d = { id: att.id, schemaVersion: 1, text: '', code: snap.item.starterCode || '', exec: { provenance: 'absent', result: 'unknown', where: '', log: '', counts: null }, execAt: null, limitSec: limitFor(snap.item, mode), savedAt: now() };
   await put('drafts', d); await loadAll(); if (!(opts && opts.keepActive)) S.active = att.id; return att;
@@ -563,7 +578,7 @@ async function restoreBackup(b, acct) {
   const errs = validBackup(b); if (errs.length) return { rejected: errs, phase: 'validation' };
   const ide = await identityErrors(b); if (ide.length) return { rejected: ide, phase: 'validation' };
   let dde; try { if (faults.restoreValidate) throw new Error(faults.restoreValidate); /* test hook (file: protocol only) */ dde = await ddBackupErrors(b); dde.push(...await dsBackupErrors(b)); dde.push(...await dsGradingBackupErrors(b)); dde.push(...await dsExposureErrors(b)); } catch (x) { const e = new Error(x.message); e.phase = 'validation'; throw e; } if (dde.length) return { rejected: dde, phase: 'validation' };
-  const own = await releaseConflicts(b); if (own.length) return { rejected: own, phase: 'validation' };
+  const rel = await releaseConflicts(b), own = [...rel, ...await refErrors(b)]; if (own.length) return { rejected: own, phase: 'validation', recoverable: !rel.length }; /* recoverable: the references are the only problem */
   let written = 0, skipped = 0; const conflicts = [], order = ['vocab', 'rubrics', 'items', 'packs'], ents = Object.entries(b.records).sort((a, c) => (order.indexOf(a[0]) + 1 || (a[0] === 'grading' ? 100 : 99)) - (order.indexOf(c[0]) + 1 || (c[0] === 'grading' ? 100 : 99))); // install order: grading jobs last, so a job (the commit point) is never restored before its review: vocabulary, rubric, items, pack, then the rest
   try {
   for (const [k, arr] of ents) for (const r of arr) {
@@ -573,6 +588,23 @@ async function restoreBackup(b, acct) {
   } catch (x) { const e = new Error(x.message); e.phase = 'persistence'; e.written = written; e.skipped = skipped; e.conflicts = conflicts; throw e; }
   let refreshError = null; try { await loadAll(); } catch (x) { refreshError = x.message; } return { written, skipped, conflicts, refreshError, phase: 'done' };
 }
+
+/* C34-R2 (C34-R1-R2): the supported way to get the valid records out of a backup that restoreBackup refuses only because of such references. They are never written: they and the records that belong to them (a question's pointer to that answer; the submissions, reviews, grading and drafts of that attempt) go unchanged into a separate file. Everything else takes the ordinary restore, with all its checks. The backup given is not modified. */
+const APART = 'tamp-set-apart';
+/* C34-R3: which records belong to those set apart, by record family and only through the keys the app itself uses. Text, code, logs, labels and other fields never count, whatever they contain.
+   drafts: the pointer chkp-{item} by its checkId; the draft of an attempt by its id; the hidden-title marker mixp-{attempt}. submissions, grading, reviews: by attemptId, or by the submission id {attempt}-s{n} or {attempt}-sfinal that is their own id or their submissionId/finalId. A review set apart alone takes only the grading job that produced it. */
+function ownedBy(bad) {
+  const of = k => new Set(bad.filter(([f]) => f === k).map(([, r]) => r.id)), checks = of('checks'), attempts = of('attempts'), jobs = new Set(bad.filter(([f, r]) => f === 'reviews' && r.submissionId && r.rubricRef && r.id === reviewId(r.submissionId, r.rubricRef.rubricId, r.rubricRef.rubricVersion, 1)).map(([, r]) => gradingJobId(r.submissionId, r.rubricRef.rubricId, r.rubricRef.rubricVersion)));
+  const sub = id => { const m = /^(.+)-s(?:\d+|final)$/.exec(typeof id === 'string' ? id : ''); return !!m && attempts.has(m[1]); }, att = r => attempts.has(r.attemptId);
+  return { drafts: r => (r.id.startsWith('chkp-') && checks.has(r.checkId)) || attempts.has(r.id) || (r.id.startsWith('mixp-') && attempts.has(r.id.slice(5))), submissions: r => att(r) || sub(r.id), grading: r => att(r) || sub(r.submissionId) || sub(r.finalId) || jobs.has(r.id), reviews: r => att(r) || sub(r.submissionId) || sub(r.finalId) };
+}
+async function splitBackup(b) {
+  const bad = await inexactIn(b), out = new Map(bad.map(([k, r]) => [r, k])); for (const [k, owned] of Object.entries(ownedBy(bad))) for (const r of b.records[k] || []) if (!out.has(r) && owned(r)) out.set(r, k);
+  const clean = { ...b, records: {} }, apart = {}; for (const [k, a] of Object.entries(b.records)) { clean.records[k] = a.filter(r => !out.has(r)); const x = a.filter(r => out.has(r)); if (x.length) apart[k] = x; }
+  const n = o => Object.values(o).reduce((s, a) => s + a.length, 0); if (b._counts) clean._counts = Object.fromEntries(Object.entries(b._counts).map(([k, c]) => [k, c - (apart[k] || []).length])); if (Object.prototype.hasOwnProperty.call(b, '_count')) clean._count = b._count - out.size;
+  return { clean, unmatched: bad.length, linked: out.size - bad.length, kept: n(clean.records), file: { format: APART, schemaVersion: 1, app: APP, createdAt: now(), note: 'Saved records whose question reference does not match the approved question, and the records that belong to them, exactly as they were in the backup. Tamp does not restore this file. Keep it with the backup.', backup: { app: b.app || null, exportedAt: b.exportedAt || null, records: n(b.records) }, unmatched: bad.map(([k, r]) => `${k}/${r.id}`), counts: Object.fromEntries(Object.entries(apart).map(([k, a]) => [k, a.length])), records: apart } };
+}
+async function recoverBackup(b, acct) { const errs = validBackup(b); if (errs.length) return { rejected: errs, phase: 'validation' }; /* the file must be complete before anything is taken out of it */ const s = await splitBackup(b); return { ...await restoreBackup(s.clean, acct), apart: s }; }
 
 /* ====================== UI ====================== */
 function h(tag, props, ...kids) {
@@ -662,7 +694,7 @@ function verBadge(item) {
 function loadNav() {
   S.nav = null;
   if (!S.tree) return;
-  try { const tv = S.tree.treeVersion, nk = { '1.38.0': 'navmap', '1.37.0': 'navmap137', '1.36.0': 'navmap136', '1.35.0': 'navmap135', '1.34.0': 'navmap134', '1.33.0': 'navmap133', '1.32.0': 'navmap132' }[tv] || 'navmap131', nm = JSON.parse(BUNDLE[nk]); if (nk !== 'navmap131' && nm.requiresContract !== DD.MARK) throw new Error('navigation map ' + tv + ' lacks the 1.4.0 marker'); const r = LEARN.validateNavMap(nm, S.tree); S.nav = r.ok ? r : { ok: false, errors: r.errors }; } catch (x) { S.nav = { ok: false, errors: [x.message] }; }
+  try { const tv = S.tree.treeVersion, nk = { '1.39.0': 'navmap', '1.38.0': 'navmap138', '1.37.0': 'navmap137', '1.36.0': 'navmap136', '1.35.0': 'navmap135', '1.34.0': 'navmap134', '1.33.0': 'navmap133', '1.32.0': 'navmap132' }[tv] || 'navmap131', nm = JSON.parse(BUNDLE[nk]); if (nk !== 'navmap131' && nm.requiresContract !== DD.MARK) throw new Error('navigation map ' + tv + ' lacks the 1.4.0 marker'); const r = LEARN.validateNavMap(nm, S.tree); S.nav = r.ok ? r : { ok: false, errors: r.errors }; } catch (x) { S.nav = { ok: false, errors: [x.message] }; }
 }
 const NAV_CATS = ['Data Structures', 'Algorithms', 'Engineering', 'Systems', 'System Design'];
 const todayOf = ts => LEARN.lnLocalDate(ts);
@@ -1054,13 +1086,14 @@ function dsGuidedTop(r, rubric) {
 }
 
 /* ====================== Phase 2: Foundations (contract 1.2.0) ====================== */
-let _ch33 = null, _ch34 = null, _ch35 = null, _ch36 = null, _ch37 = null, _ch38 = null, _rel = null, _need = null, _new33 = null, _had = null;
+let _ch33 = null, _ch34 = null, _ch35 = null, _ch36 = null, _ch37 = null, _ch38 = null, _ch39 = null, _rel = null, _need = null, _new33 = null, _had = null, _hist = null;
 const CH33 = () => _ch33 || (_ch33 = JSON.parse(BUNDLE.change133));
 const CH34 = () => _ch34 || (_ch34 = JSON.parse(BUNDLE.change134)), CH34N = () => CH34().change.nodeChanges[0]; /* {change: the approved change file, items: [[ref, hash]], packs, priorPacks, replaced: Map-like of the four replaced versions} */
 const CH35 = () => _ch35 || (_ch35 = JSON.parse(BUNDLE.change135)); /* {change: the approved change file, items: [[ref, hash]], packs, priorPacks} */
 const CH36 = () => _ch36 || (_ch36 = JSON.parse(BUNDLE.change136)); /* the same form, for CP4 */
 const CH37 = () => _ch37 || (_ch37 = JSON.parse(BUNDLE.change137)), RET37 = () => CH37().change.nodeChanges.flatMap(c => c.retiredFromTopic.checkIds); /* SD release 3; also replaced: the earlier decision guide */
-const CH38 = () => _ch38 || (_ch38 = JSON.parse(BUNDLE.change138)); /* CP5, the same form as CP4. This is the newest curriculum */
+const CH38 = () => _ch38 || (_ch38 = JSON.parse(BUNDLE.change138)); /* CP5, the same form as CP4 */
+const CH39 = () => _ch39 || (_ch39 = JSON.parse(BUNDLE.change139)), RET39 = () => CH39().change.nodeChanges.flatMap(c => c.retiredFromTopic.checkIds); /* SD release 4, the same form as release 3; replaced: six earlier lessons and sheets. This is the newest curriculum */
 /* 1.33.0 is used only when its tree and map match the authorized change AND its three packs are stored completely with the approved hashes. Until then the last valid pair stays in use and S.pending says why. */
 function tree33Structure(t) {
   const prev = JSON.parse(BUNDLE.tree132), ids = bundleIds(), base = DD.vTree14(prev, JSON.parse(BUNDLE.tree131), ids, S.vocab); if (base.length) return base;
@@ -1076,7 +1109,7 @@ function tree34Structure(t) {
   const n = SUCC.vNav34(JSON.parse(BUNDLE.navmap134), JSON.parse(BUNDLE.navmap133), t, { canon: canonJSON, validateNavMap: LEARN.validateNavMap }); return n;
 }
 const tree34Errors = t => { const e = tree34Structure(t); return e.length ? e : installed(CH34().change.treeTo); };
-/* 1.35.0 to 1.38.0: the same order. The version before need never have been installed. */
+/* 1.35.0 to 1.39.0: the same order. The version before need never have been installed. */
 function tree35Structure(t) {
   const prev = JSON.parse(BUNDLE.tree134), base = tree34Structure(prev); if (base.length) return base.map(x => 'baseline 1.34.0: ' + x);
   const e = SUCC.vTree35(t, prev, CH35().change, bundleIds(), S.vocab, { canon: canonJSON, vTree }); if (e.length) return e;
@@ -1095,44 +1128,51 @@ function tree37Structure(t) {
   const n = SUCC.vNav37(JSON.parse(BUNDLE.navmap137), JSON.parse(BUNDLE.navmap136), t, { canon: canonJSON, validateNavMap: LEARN.validateNavMap }); return n;
 }
 const tree37Errors = t => { const e = tree37Structure(t); return e.length ? e : installed(CH37().change.treeTo); };
-function tree38Errors(t) {
+function tree38Structure(t) {
   const prev = JSON.parse(BUNDLE.tree137), base = tree37Structure(prev); if (base.length) return base.map(x => 'baseline 1.37.0: ' + x);
   const e = SUCC.vTree38(t, prev, CH38().change, bundleIds(), S.vocab, { canon: canonJSON, vTree }); if (e.length) return e;
-  const n = SUCC.vNav38(JSON.parse(BUNDLE.navmap), JSON.parse(BUNDLE.navmap137), t, { canon: canonJSON, validateNavMap: LEARN.validateNavMap }); return n.length ? n : installed(CH38().change.treeTo);
+  const n = SUCC.vNav38(JSON.parse(BUNDLE.navmap138), JSON.parse(BUNDLE.navmap137), t, { canon: canonJSON, validateNavMap: LEARN.validateNavMap }); return n;
+}
+const tree38Errors = t => { const e = tree38Structure(t); return e.length ? e : installed(CH38().change.treeTo); };
+function tree39Errors(t) {
+  const prev = JSON.parse(BUNDLE.tree138), base = tree38Structure(prev); if (base.length) return base.map(x => 'baseline 1.38.0: ' + x);
+  const e = SUCC.vTree39(t, prev, CH39().change, bundleIds(), S.vocab, { canon: canonJSON, vTree }); if (e.length) return e;
+  const n = SUCC.vNav39(JSON.parse(BUNDLE.navmap), JSON.parse(BUNDLE.navmap138), t, { canon: canonJSON, validateNavMap: LEARN.validateNavMap }); return n.length ? n : installed(CH39().change.treeTo);
 }
 /* The complete pack set of each curriculum, with every item and its approved hash. Earlier ones are taken from their approved lists; the items replaced since then ship with this page. */
 async function packSets() {
   if (_need) return _need; const A = await approved(), set = async rows => { for (const [id, v] of rows) if (!A.packs.has(id) || !A.packs.get(id).has(v)) throw new Error(`the approved list of ${id} ${v} is missing`); return rows.map(([packId, version]) => { const x = A.packs.get(packId).get(version); return { packId, version, hash: x.hash, items: x.refs.split(' ').map(r => { const a = A.items.get(r); if (!a || a.packId !== packId) throw new Error(`the approved content of ${r} is missing`); return [r, a.hash]; }) }; }); };
   const g = CH34().packs, g35 = CH35().packs, g36 = CH36().packs, s36 = await set(g36), s35 = await set(g35), s34 = await set(g), s33 = await set([...CH34().priorPacks.map(x => [x.packId, x.version]), g.find(x => x[0] === 'java-structures-guided')]), agree = (s, items) => { const own = new Map(s.flatMap(p => p.items)); return items.every(([r, hh]) => own.get(r) === hh); };
   const g37 = CH37().packs, s37 = await set(g37), frozen = SUCC.frozen37({ change: await chash(CH37().change), tree: await chash(JSON.parse(BUNDLE.tree137)), navmap: await chash(JSON.parse(BUNDLE.navmap137)), packs: s37.map(p => [p.packId, p.version, p.hash]) });
-  const g38 = CH38().packs, s38 = await set(g38), frozen8 = SUCC.frozen38({ change: await chash(CH38().change), tree: await chash(JSON.parse(BUNDLE.tree)), navmap: await chash(JSON.parse(BUNDLE.navmap)), packs: s38.map(p => [p.packId, p.version, p.hash]) });
-  return _need = { '1.38.0': !frozen8 && agree(s38, CH38().items) && s38.every((p, i) => p.hash === g38[i][2]) ? s38 : null, '1.37.0': !frozen && agree(s37, CH37().items) && s37.every((p, i) => p.hash === g37[i][2]) ? s37 : null, '1.36.0': agree(s36, CH36().items) && s36.every((p, i) => p.hash === g36[i][2]) ? s36 : null, '1.35.0': agree(s35, CH35().items) && s35.every((p, i) => p.hash === g35[i][2]) ? s35 : null, '1.34.0': agree(s34, CH34().items) && s34.every((p, i) => p.hash === g[i][2]) ? s34 : null, '1.33.0': agree(s33, CH33().items) ? s33 : null };
+  const g38 = CH38().packs, s38 = await set(g38), frozen8 = SUCC.frozen38({ change: await chash(CH38().change), tree: await chash(JSON.parse(BUNDLE.tree138)), navmap: await chash(JSON.parse(BUNDLE.navmap138)), packs: s38.map(p => [p.packId, p.version, p.hash]) });
+  const g39 = CH39().packs, s39 = await set(g39), frozen9 = SUCC.frozen39({ change: await chash(CH39().change), tree: await chash(JSON.parse(BUNDLE.tree)), navmap: await chash(JSON.parse(BUNDLE.navmap)), packs: s39.map(p => [p.packId, p.version, p.hash]) });
+  return _need = { '1.39.0': !frozen9 && agree(s39, CH39().items) && s39.every((p, i) => p.hash === g39[i][2]) ? s39 : null, '1.38.0': !frozen8 && agree(s38, CH38().items) && s38.every((p, i) => p.hash === g38[i][2]) ? s38 : null, '1.37.0': !frozen && agree(s37, CH37().items) && s37.every((p, i) => p.hash === g37[i][2]) ? s37 : null, '1.36.0': agree(s36, CH36().items) && s36.every((p, i) => p.hash === g36[i][2]) ? s36 : null, '1.35.0': agree(s35, CH35().items) && s35.every((p, i) => p.hash === g35[i][2]) ? s35 : null, '1.34.0': agree(s34, CH34().items) && s34.every((p, i) => p.hash === g[i][2]) ? s34 : null, '1.33.0': agree(s33, CH33().items) ? s33 : null };
 }
 async function successorErrors(st = S) { /* -> {version: [what is missing]}; every record in S.allItems was hashed again by vetItems */
-  let need; try { need = await packSets(); } catch (x) { return { '1.38.0': [x.message], '1.37.0': [x.message], '1.36.0': [x.message], '1.35.0': [x.message], '1.34.0': [x.message], '1.33.0': [x.message] }; }
+  let need; try { need = await packSets(); } catch (x) { return { '1.39.0': [x.message], '1.38.0': [x.message], '1.37.0': [x.message], '1.36.0': [x.message], '1.35.0': [x.message], '1.34.0': [x.message], '1.33.0': [x.message] }; }
   return Object.fromEntries(Object.entries(need).map(([v, s]) => [v, s ? SUCC.installErrors(s, st.packs, st.allItems, new Map(), st.rejected, st.badPacks) : ['the bundled content does not match the approved change list']]));
 }
-/* The version of each question or lesson in use. Normally the newest stored one. The items of SD releases 1 to 3, CP4 and CP5 follow the curriculum: 1.34.0 and later use exactly the versions of release 1, 1.35.0 and later show the sheets of release 2, 1.36.0 and later show the sixteen items of CP4, 1.37.0 and later show the 22 items and the decision guide of release 3, and only 1.38.0 shows the sixteen items of CP5; any earlier curriculum uses the versions before it, and the added items stay out of sight. Saved work does not use this: see pinned(). */
-const inUse = (...cs) => !!S.tree && cs.some(c => c.change.treeTo === S.tree.treeVersion), has34 = () => inUse(CH34(), CH35(), CH36(), CH37(), CH38()); /* the curriculum in use includes SD release 1 */
+/* The version of each question or lesson in use. Normally the newest stored one. The items of SD releases 1 to 4, CP4 and CP5 follow the curriculum: 1.34.0 and later use exactly the versions of release 1, 1.35.0 and later show the sheets of release 2, 1.36.0 and later show the sixteen items of CP4, 1.37.0 and later show the 22 items and the decision guide of release 3, 1.38.0 and later show the sixteen items of CP5, and only 1.39.0 shows the 35 items and the six revised ones of release 4; any earlier curriculum uses the versions before it, and the added items stay out of sight. Saved work does not use this: see pinned(). */
+const inUse = (...cs) => !!S.tree && cs.some(c => c.change.treeTo === S.tree.treeVersion), has34 = () => inUse(CH34(), CH35(), CH36(), CH37(), CH38(), CH39()); /* the curriculum in use includes SD release 1 */
 function currentItems(recs) {
-  const out = new Map(), ref = r => { const m = /^(.+)@v(\d+)$/.exec(r); return [m[1], Number(m[2])]; }, use = new Map([...CH34().items, ...CH35().items, ...CH36().items, ...CH37().items, ...CH38().items].map(([r]) => [ref(r)[0], null])), cap = new Map(inUse(CH37(), CH38()) ? [] : Object.keys(CH37().replaced).map(ref));
-  for (const r of [...(has34() ? CH34().items.map(x => x[0]) : Object.keys(CH34().replaced)), ...(inUse(CH35(), CH36(), CH37(), CH38()) ? CH35().items.map(x => x[0]) : []), ...(inUse(CH36(), CH37(), CH38()) ? CH36().items.map(x => x[0]) : []), ...(inUse(CH37(), CH38()) ? CH37().items.map(x => x[0]) : []), ...(inUse(CH38()) ? CH38().items.map(x => x[0]) : [])]) { const [id, v] = ref(r); use.set(id, v); }
+  const out = new Map(), ref = r => { const m = /^(.+)@v(\d+)$/.exec(r); return [m[1], Number(m[2])]; }, use = new Map([...CH34().items, ...CH35().items, ...CH36().items, ...CH37().items, ...CH38().items, ...CH39().items].map(([r]) => [ref(r)[0], null])), cap = new Map([...(inUse(CH37(), CH38(), CH39()) ? [] : Object.keys(CH37().replaced)), ...(inUse(CH39()) ? [] : Object.keys(CH39().replaced))].map(ref));
+  for (const r of [...(has34() ? CH34().items.map(x => x[0]) : Object.keys(CH34().replaced)), ...(inUse(CH35(), CH36(), CH37(), CH38(), CH39()) ? CH35().items.map(x => x[0]) : []), ...(inUse(CH36(), CH37(), CH38(), CH39()) ? CH36().items.map(x => x[0]) : []), ...(inUse(CH37(), CH38(), CH39()) ? CH37().items.map(x => x[0]) : []), ...(inUse(CH38(), CH39()) ? CH38().items.map(x => x[0]) : []), ...(inUse(CH39()) ? CH39().items.map(x => x[0]) : [])]) { const [id, v] = ref(r); use.set(id, v); }
   for (const i of recs) { if (cap.has(i.itemId)) { if (i.itemVersion > cap.get(i.itemId)) continue; } else if (use.has(i.itemId)) { if (use.get(i.itemId) === i.itemVersion) out.set(i.itemId, i); continue; } const cur = out.get(i.itemId); if (!cur || i.itemVersion > cur.itemVersion) out.set(i.itemId, i); }
   return out;
 }
-/* CP4, SD release 3 and CP5: their items open only while the curriculum in use includes the release and is completely stored. The lists on screen can be old, so every action that would write or show a solution asks the database again first, for the curriculum in use. A check that release 3 retired is refused as soon as 1.37.0 or 1.38.0 is completely stored, also from a page that still shows 1.36.0. '' = allowed; otherwise the reason. Other items are not affected, and saved work stays readable. */
-function releaseOf(id) { if (!_rel) { const own = (c, in_) => c.items.map(([r]) => r.split('@')[0]).filter(i => !Object.keys(c.replaced || {}).some(r => r.startsWith(i + '@'))).map(i => [i, { ch: c, in: in_ }]); _rel = new Map([...own(CH36(), [CH36(), CH37(), CH38()]), ...own(CH37(), [CH37(), CH38()]), ...own(CH38(), [CH38()])]); } return _rel.get(id) || null; }
+/* CP4, SD releases 3 and 4 and CP5: their items open only while the curriculum in use includes the release and is completely stored. The lists on screen can be old, so every action that would write or show a solution asks the database again first, for the curriculum in use. A check that release 3 or 4 retired is refused as soon as that curriculum or a later one is completely stored, also from a page that still shows an earlier one. '' = allowed; otherwise the reason. Other items are not affected, and saved work stays readable. */
+function releaseOf(id) { if (!_rel) { const own = (c, in_) => c.items.map(([r]) => r.split('@')[0]).filter(i => !Object.keys(c.replaced || {}).some(r => r.startsWith(i + '@'))).map(i => [i, { ch: c, in: in_ }]); _rel = new Map([...own(CH36(), [CH36(), CH37(), CH38(), CH39()]), ...own(CH37(), [CH37(), CH38(), CH39()]), ...own(CH38(), [CH38(), CH39()]), ...own(CH39(), [CH39()])]); } return _rel.get(id) || null; }
 async function releaseWhy(id) {
-  const rel = releaseOf(id), old = !rel && RET37().includes(id); if (!rel && !old) return ''; const live = rel && inUse(...rel.in), no = rel && `this ${live ? 'needs curriculum ' + S.tree.treeVersion : 'belongs to curriculum ' + rel.ch.change.treeTo}, which is not completely installed. Open Content management and install the bundled content`, gone = `curriculum ${CH37().change.treeTo} replaced this question. Reload the page. Your earlier answers are kept`;
-  if (old && inUse(CH37(), CH38())) return gone;
+  const rel = releaseOf(id), old = rel ? null : RET37().includes(id) ? [CH37(), CH38(), CH39()] : RET39().includes(id) ? [CH39()] : null; if (!rel && !old) return ''; const live = rel && inUse(...rel.in), no = rel && `this ${live ? 'needs curriculum ' + S.tree.treeVersion : 'belongs to curriculum ' + rel.ch.change.treeTo}, which is not completely installed. Open Content management and install the bundled content`, gone = old && `curriculum ${old[0].change.treeTo} replaced this question. Reload the page. Your earlier answers are kept`;
+  if (old && inUse(...old)) return gone;
   if (rel && (!live || !S.items.has(id))) return no;
   try { const [v, k] = await Promise.all([list('items', { strict: true }), list('packs', { strict: true })]), x = await vetContent(v, k), e = await successorErrors({ packs: x.packs, allItems: new Map(x.ok.map(i => [i.id, i])), rejected: x.bad, badPacks: x.badPacks });
-    if (old) return [CH37(), CH38()].every(c => e[c.change.treeTo].length) ? '' : gone; return e[S.tree.treeVersion].length ? no + ', then reload the page' : ''; }
+    if (old) return old.every(c => e[c.change.treeTo].length) ? '' : gone; return e[S.tree.treeVersion].length ? no + ', then reload the page' : ''; }
   catch (x) { return `the installed content could not be checked (${x.message}). Reload the page and try again`; }
 }
-/* CP4, SD release 3, CP5: a restore is refused before its first write when the database already holds one of the records of CP4 (19), SD release 3 (25) or CP5 (19) with other content, or when one of these records has no valid installation time. A different valid installation time is not a conflict, nor (C31-R1) another approved version of the same pack under the conditions below. Learner records keep the existing rule: the stored one stays and the difference is reported. */
+/* CP4, SD release 3, CP5, SD release 4: a restore is refused before its first write when the database already holds one of the records of CP4 (19), SD release 3 (25), CP5 (19) or SD release 4 (43) with other content, or when one of these records has no valid installation time. A different valid installation time is not a conflict, nor (C31-R1) another approved version of the same pack under the conditions below. Learner records keep the existing rule: the stored one stays and the difference is reported. */
 async function releaseConflicts(b) {
-  const own = { items: new Set([CH36(), CH37(), CH38()].flatMap(c => c.items.map(x => x[0]))), packs: new Set([CH36(), CH37(), CH38()].flatMap(c => c.packs.map(([id, v]) => `${id}@${v}`))) }, out = [];
+  const own = { items: new Set([CH36(), CH37(), CH38(), CH39()].flatMap(c => c.items.map(x => x[0]))), packs: new Set([CH36(), CH37(), CH38(), CH39()].flatMap(c => c.packs.map(([id, v]) => `${id}@${v}`))) }, out = [];
   /* The installation time stands in two places only: on an item record itself, and on each entry of a pack record's installed list. Anything else called importedAt is content and is compared (C30-R1).
      C30-R2: both records must carry a time exactly as now() writes it, on a real calendar date; the round trip refuses 30 February. Otherwise the restore is refused, even when the two are equal. */
   const holders = (k, r) => k === 'items' ? [r] : Array.isArray(r.installed) ? r.installed : [null], stamp = t => typeof t === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(t) && Number.isFinite(Date.parse(t)) && new Date(t).toISOString() === t;
@@ -1157,13 +1197,14 @@ async function releaseConflicts(b) {
 }
 const activeChecks = () => new Set(S.tree ? S.tree.nodes.flatMap(n => n.checkIds) : []);
 /* Knowledge checks added by a release that this learner has not tried. "New" is shown only to a learner who had a version of the pack without that check. Derived on each view; nothing is stored. */
-const addedIn = id => { if (!_new33) _new33 = new Map([...CH33().nodeChanges.flatMap(c => ((c.append && c.append.checkIds) || []).map(i => [i, CH33().treeTo])), ...CH34N().added.checkIds.map(i => [i, CH34().change.treeTo]), ...CH36().change.nodeChanges.flatMap(c => c.append.checkIds.map(i => [i, CH36().change.treeTo])), ...CH37().change.nodeChanges.flatMap(c => c.added.checkIds.map(i => [i, CH37().change.treeTo])), ...CH38().change.nodeChanges.flatMap(c => c.append.checkIds.map(i => [i, CH38().change.treeTo]))]); return _new33.get(id) || null; };
+const addedIn = id => { if (!_new33) _new33 = new Map([...CH33().nodeChanges.flatMap(c => ((c.append && c.append.checkIds) || []).map(i => [i, CH33().treeTo])), ...CH34N().added.checkIds.map(i => [i, CH34().change.treeTo]), ...CH36().change.nodeChanges.flatMap(c => c.append.checkIds.map(i => [i, CH36().change.treeTo])), ...CH37().change.nodeChanges.flatMap(c => c.added.checkIds.map(i => [i, CH37().change.treeTo])), ...CH38().change.nodeChanges.flatMap(c => c.append.checkIds.map(i => [i, CH38().change.treeTo])), ...CH39().change.nodeChanges.flatMap(c => c.added.checkIds.map(i => [i, CH39().change.treeTo]))]); return _new33.get(id) || null; };
 const addedCheck = id => addedIn(id) !== null;
 function hadBefore(id) { const r = S.packs.find(p => p.id === 'java-recall'); if (!r) return false; if (!_had || _had.of !== r) _had = { of: r, sets: r.installed.map(v => new Set(v.itemRefs.map(x => x.slice(0, x.lastIndexOf('@'))))) }; return _had.sets.some(s => !s.has(id)); }
 const isNewCheck = id => addedCheck(id) && !lastCheck(id) && hadBefore(id);
 function newWork(n) { const ids = n.checkIds.filter(i => itemOf(i)), fresh = ids.filter(isNewCheck), old = ids.filter(i => !addedCheck(i)), ok = old.filter(i => checkState(i) === 'passed').length; return { fresh: fresh.length, from: [...new Set(fresh.map(addedIn))], old: old.length, ok, tried: old.filter(i => lastCheck(i)).length, onlyNew: fresh.length > 0 && old.length > 0 && ok === old.length }; }
-/* Saved answers to checks of this topic that SD release 1 retired or replaced, or that release 3 retired: the latest one for each earlier version. For reading only. */
-function pastChecks(n) { const was = Object.keys(CH34().replaced).filter(r => r.startsWith('check-')).map(r => r.split('@')[0]), ids = has34() && n.id === CH34N().id ? [...CH34N().retiredFromTopic.checkIds, ...was] : inUse(CH37(), CH38()) ? CH37().change.nodeChanges.filter(c => c.id === n.id).flatMap(c => c.retiredFromTopic.checkIds) : []; return ids.map(id => [...S.checks].reverse().find(c => c.questionRef.itemId === id && (!n.checkIds.includes(id) || CH34().replaced[`${id}@v${c.questionRef.itemVersion}`]))).filter(c => c && pinned(c.questionRef)); }
+/* Saved answers to checks of this topic that SD release 1 retired or replaced, or that release 3 or 4 retired: the latest one for each earlier version. For reading only. */
+function pastIds(n) { const was = Object.keys(CH34().replaced).filter(r => r.startsWith('check-')).map(r => r.split('@')[0]), of = c => c.change.nodeChanges.filter(x => x.id === n.id).flatMap(x => x.retiredFromTopic.checkIds), ids = [...(has34() && n.id === CH34N().id ? [...CH34N().retiredFromTopic.checkIds, ...was] : []), ...(inUse(CH37(), CH38(), CH39()) ? of(CH37()) : []), ...(inUse(CH39()) ? of(CH39()) : [])]; return ids; }
+function pastChecks(n) { return pastIds(n).map(id => [...S.checks].reverse().find(c => c.questionRef.itemId === id && (!n.checkIds.includes(id) || CH34().replaced[`${id}@v${c.questionRef.itemVersion}`]))).filter(c => c && pinned(c.questionRef)); }
 const nQ = k => `${k} new question${k === 1 ? '' : 's'}`;
 let _bids = null;
 function bundleIds() { if (!_bids) { _bids = new Set(); for (const k of ['pack', 'foundations', 'checks', 'drills']) JSON.parse(BUNDLE[k]).items.forEach(i => _bids.add(i.id)); } return _bids; }
@@ -1171,9 +1212,9 @@ function loadTree() {
   // newest bundled tree that validates against the installed vocabulary; an older tree is used only until vocabulary 1.2.0 is installed
   S.tree = null; S.treeErrors = []; S.pending = null;
   if (!S.vocab) { S.treeErrors = ['vocabulary not installed']; return; }
-  for (const k of ['tree', 'tree137', 'tree136', 'tree135', 'tree134', 'tree133', 'tree132', 'tree131', 'tree130', 'tree129', 'tree128', 'tree127', 'tree126', 'tree125', 'tree124', 'tree123', 'tree122', 'tree121', 'tree120', 'tree119', 'tree118', 'tree117', 'tree116', 'tree115', 'tree114', 'tree113', 'tree112', 'tree111', 'tree110', 'tree19', 'tree18', 'tree17', 'tree16', 'tree15', 'tree14', 'tree13', 'tree12', 'tree11', 'tree10']) {
-    try { const t = JSON.parse(BUNDLE[k]), errs = k === 'tree' ? tree38Errors(t) : k === 'tree137' ? tree37Errors(t) : k === 'tree136' ? tree36Errors(t) : k === 'tree135' ? tree35Errors(t) : k === 'tree134' ? tree34Errors(t) : k === 'tree133' ? tree33Errors(t) : k === 'tree132' ? DD.vTree14(t, JSON.parse(BUNDLE.tree131), bundleIds(), S.vocab) : vTree(t, bundleIds(), S.vocab); if (!errs.length) { S.tree = t; S.treeErrors = []; return; } if (k === 'tree') { S.treeErrors = errs; S.pending = { version: t.treeVersion, errors: errs }; } }
-    catch (x) { if (k === 'tree') { S.treeErrors = [x.message]; S.pending = { version: CH38().change.treeTo, errors: [x.message] }; } }
+  for (const k of ['tree', 'tree138', 'tree137', 'tree136', 'tree135', 'tree134', 'tree133', 'tree132', 'tree131', 'tree130', 'tree129', 'tree128', 'tree127', 'tree126', 'tree125', 'tree124', 'tree123', 'tree122', 'tree121', 'tree120', 'tree119', 'tree118', 'tree117', 'tree116', 'tree115', 'tree114', 'tree113', 'tree112', 'tree111', 'tree110', 'tree19', 'tree18', 'tree17', 'tree16', 'tree15', 'tree14', 'tree13', 'tree12', 'tree11', 'tree10']) {
+    try { const t = JSON.parse(BUNDLE[k]), errs = k === 'tree' ? tree39Errors(t) : k === 'tree138' ? tree38Errors(t) : k === 'tree137' ? tree37Errors(t) : k === 'tree136' ? tree36Errors(t) : k === 'tree135' ? tree35Errors(t) : k === 'tree134' ? tree34Errors(t) : k === 'tree133' ? tree33Errors(t) : k === 'tree132' ? DD.vTree14(t, JSON.parse(BUNDLE.tree131), bundleIds(), S.vocab) : vTree(t, bundleIds(), S.vocab); if (!errs.length) { S.tree = t; S.treeErrors = []; return; } if (k === 'tree') { S.treeErrors = errs; S.pending = { version: t.treeVersion, errors: errs }; } }
+    catch (x) { if (k === 'tree') { S.treeErrors = [x.message]; S.pending = { version: CH39().change.treeTo, errors: [x.message] }; } }
   }
 }
 /* 1.3.0: learning paths are display only. They load only when the tree in use is 1.13.0 or newer and the paths validate against it; otherwise they are hidden and everything else keeps working. */
@@ -1226,7 +1267,7 @@ function openCheck(itemId, nodeId) { return pend('open:' + itemId, { text: 'Open
     const snap = S.items.get(itemId); if (!snap || snap.item.type !== 'mcq' || snap.item.verification.status !== 'verified' || !activeChecks().has(itemId)) return toast('That check is not available.');
     const why = await releaseWhy(itemId); if (why) return toast('Not opened: ' + why + '.');
     let ptr = await get('drafts', 'chkp-' + itemId);
-    if (!ptr || ptr.itemVersion !== snap.itemVersion || S.checks.some(c => c.id === ptr.checkId)) { ptr = { id: 'chkp-' + itemId, schemaVersion: 1, checkId: newAttemptId(), itemId, itemVersion: snap.itemVersion, createdAt: now() }; await put('drafts', ptr); } // the id exists before the question is shown
+    if (!ptr || ptr.itemVersion !== snap.itemVersion || [...S.checks, ...S.badChecks].some(c => c.id === ptr.checkId)) { ptr = { id: 'chkp-' + itemId, schemaVersion: 1, checkId: newAttemptId(), itemId, itemVersion: snap.itemVersion, createdAt: now() }; await put('drafts', ptr); } // the id exists before the question is shown
     if (stale()) return; S.chk = { itemId, nodeId, checkId: ptr.checkId, contentHash: snap.contentHash }; setPage('check');
   } catch (x) { toast(x.message); }
 } }); }
@@ -1645,4 +1686,4 @@ async function dsFinalView(box, id, att, item, R) { /* C17: a short summary for 
   return h('details', { id: 'dsTech' }, h('summary', {}, 'Technical details'), h('h4', {}, 'Automatic checks (none are grades)'), h('ul', {}, fin.checks.map(r => h('li', { class: 'dsCk' }, r.id + ': ' + r.status + (r.detail ? ' \u00b7 ' + r.detail : '')))),
     h('h4', {}, 'Record'), h('ul', {}, row('Attempt', att.id), row('Final submission', fin.id), row('Submission key', fin.key), row('Item', b.itemId + ' v' + b.itemVersion + ', ' + b.contentHash), row('Rubric', b.rubricId + ' v' + b.rubricVersion + ', level ' + b.targetLevel), row('Engines', Object.entries(b.engines || {}).map(([k, v]) => k + ' ' + v).join(', '))));
 }
-if (location.protocol === 'file:') window.__t = { pinned, guidePanel, transferOf, LDI, SUCC, CH33, CH34, CH35, CH36, CH37, CH38, releaseWhy, tree36Structure, tree37Structure, tree37Errors, tree38Errors, newWork, isNewCheck, pastChecks, successorErrors, packSets, tree33Errors, tree34Errors, tree35Errors, tree36Errors, installNotice, recs, installStatus, planModel, mixedModel, nodeModels, codingNext, dsStudy, dsSteps, dsModelAnswer, heldLast, openAttempt, gradingJobId, saveDraft, submit, beginMixed, WC, BUNDLE, importAny, dsReload, dsReloadNow: dsReload, dsGradeNote, dsInstallInstructions2, dsInstrFor, DS_INSTRUCTIONS2_SHA, dsPlain, dsCheckSummary, setPage, DG, dsGradePanel, dsGrade, dsSt, dsAct, DSW, DS, DC, dsStore, dsDeps, dsStart, dsMigrate, isDA, S, planModel, mixedModel, timedPool, LEARN, readStats, put, get, list, loadAll, importAny, importVocab, importRubric, importPack, startAttempt, submit, gradeSubmission, reconcile, buildBackup, restoreBackup, dsInstallInstructions, DS_INSTRUCTIONS_SHA, dsExposureErrors, dsDesignProgress, dsGradingBackupErrors, dsGradingInputs, faults, clock, setPage, render, recommend, dueWeaknesses, recs, openCheck, answerCheck, loadTree, saveDraft, getAI: () => aiCallsThisPage, gradingContext, buildPrompt, selectable, canonJSON, vResponse, updateQueue, classifyRun, vRubric, runFixtures, computeVerdict };
+if (location.protocol === 'file:') window.__t = { pinned, splitBackup, recoverBackup, checkState, guidePanel, transferOf, LDI, SUCC, CH33, CH34, CH35, CH36, CH37, CH38, CH39, releaseWhy, tree36Structure, tree37Structure, tree38Structure, tree37Errors, tree38Errors, tree39Errors, newWork, isNewCheck, pastChecks, successorErrors, packSets, tree33Errors, tree34Errors, tree35Errors, tree36Errors, installNotice, recs, installStatus, planModel, mixedModel, nodeModels, codingNext, dsStudy, dsSteps, dsModelAnswer, heldLast, openAttempt, gradingJobId, saveDraft, submit, beginMixed, WC, BUNDLE, importAny, dsReload, dsReloadNow: dsReload, dsGradeNote, dsInstallInstructions2, dsInstrFor, DS_INSTRUCTIONS2_SHA, dsPlain, dsCheckSummary, setPage, DG, dsGradePanel, dsGrade, dsSt, dsAct, DSW, DS, DC, dsStore, dsDeps, dsStart, dsMigrate, isDA, S, planModel, mixedModel, timedPool, LEARN, readStats, put, get, list, loadAll, importAny, importVocab, importRubric, importPack, startAttempt, submit, gradeSubmission, reconcile, buildBackup, restoreBackup, dsInstallInstructions, DS_INSTRUCTIONS_SHA, dsExposureErrors, dsDesignProgress, dsGradingBackupErrors, dsGradingInputs, faults, clock, setPage, render, recommend, dueWeaknesses, recs, openCheck, answerCheck, loadTree, saveDraft, getAI: () => aiCallsThisPage, gradingContext, buildPrompt, selectable, canonJSON, vResponse, updateQueue, classifyRun, vRubric, runFixtures, computeVerdict };

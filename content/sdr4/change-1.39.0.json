@@ -1,0 +1,401 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.38.0",
+  "treeTo": "1.39.0",
+  "navigationAppend": {},
+  "nodeChanges": [
+    {
+      "id": "sd-caching",
+      "before": {
+        "resources": [
+          "card-sdf-cache-start",
+          "card-sdf-cache-flow",
+          "card-sdf-cache-writes",
+          "card-sdf-cache-races",
+          "card-sdf-cache-stampede",
+          "card-sdf-cache-choose",
+          "card-sdf-freshness",
+          "card-sdf-herd",
+          "card-sdf-edge",
+          "sheet-sdf-cache-interview",
+          "sheet-sdf-cache-practice",
+          "resource-sdf-leases",
+          "resource-sdf-ring",
+          "resource-sdf-eviction",
+          "resource-sdf-cache-practice",
+          "resource-sdf-cache-http",
+          "resource-sdf-cache-persistence",
+          "resource-sdf-cache-hi",
+          "resource-sdf-cache-hi-reads",
+          "resource-sdf-cache-hi-distributed",
+          "sheet-sdf-scaling-reads"
+        ],
+        "checkIds": [
+          "check-sd-201",
+          "check-sd-202",
+          "check-sd-203",
+          "check-sd-26",
+          "check-sd-27",
+          "check-sd-28",
+          "check-sd-204",
+          "check-sd-205"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-cache-start",
+          "card-sdf-cache-flow",
+          "card-sdf-cache-writes",
+          "card-sdf-cache-races",
+          "card-sdf-cache-stampede",
+          "card-sdf-cache-choose",
+          "card-sdf-freshness",
+          "card-sdf-herd",
+          "card-sdf-edge",
+          "sheet-sdf-cache-interview",
+          "sheet-sdf-cache-practice",
+          "resource-sdf-leases",
+          "resource-sdf-eviction",
+          "resource-sdf-cache-practice",
+          "resource-sdf-cache-http",
+          "resource-sdf-cache-persistence",
+          "resource-sdf-cache-hi",
+          "resource-sdf-cache-hi-reads",
+          "resource-sdf-cache-hi-distributed",
+          "sheet-sdf-scaling-reads"
+        ],
+        "checkIds": [
+          "check-sd-201",
+          "check-sd-202",
+          "check-sd-203",
+          "check-sd-27",
+          "check-sd-28",
+          "check-sd-204",
+          "check-sd-205"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [
+          "resource-sdf-ring"
+        ],
+        "checkIds": [
+          "check-sd-26"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-cache-guide",
+      "sheetAfter": "sheet-sdf-cache-guide"
+    },
+    {
+      "id": "sd-partitioning",
+      "before": {
+        "resources": [
+          "card-sdf-skew",
+          "card-sdf-scatter",
+          "card-sdf-move",
+          "sheet-sdf-partition-interview",
+          "resource-sdf-shards",
+          "resource-sdf-stripes",
+          "resource-sdf-hotspot",
+          "resource-sdf-slots",
+          "sheet-sdf-scaling-writes"
+        ],
+        "checkIds": [
+          "check-sd-49",
+          "check-sd-50",
+          "check-sd-51",
+          "check-sd-52",
+          "check-sd-53",
+          "check-sd-54"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-part-start",
+          "card-sdf-part-choose",
+          "card-sdf-placement",
+          "card-sdf-skew",
+          "card-sdf-scatter",
+          "card-sdf-move",
+          "sheet-sdf-partition-interview",
+          "resource-sdf-shards",
+          "resource-sdf-stripes",
+          "resource-sdf-hotspot",
+          "resource-sdf-slots",
+          "sheet-sdf-scaling-writes",
+          "sheet-sdf-part-practice",
+          "resource-sdf-ring",
+          "resource-sdf-hi-sharding",
+          "resource-sdf-hi-hashing"
+        ],
+        "checkIds": [
+          "check-sd-49",
+          "check-sd-212",
+          "check-sd-213",
+          "check-sd-214",
+          "check-sd-215",
+          "check-sd-53",
+          "check-sd-54"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-part-start",
+          "card-sdf-part-choose",
+          "card-sdf-placement",
+          "sheet-sdf-part-practice",
+          "resource-sdf-ring",
+          "resource-sdf-hi-sharding",
+          "resource-sdf-hi-hashing"
+        ],
+        "checkIds": [
+          "check-sd-212",
+          "check-sd-213",
+          "check-sd-214",
+          "check-sd-215"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-50",
+          "check-sd-51",
+          "check-sd-52"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-partition-guide",
+      "sheetAfter": "sheet-sdf-partition-guide"
+    },
+    {
+      "id": "sd-replication",
+      "before": {
+        "resources": [
+          "card-sdf-replicas",
+          "card-sdf-lag",
+          "card-sdf-restore",
+          "sheet-sdf-replica-interview",
+          "resource-sdf-dynamo",
+          "resource-sdf-standby",
+          "resource-sdf-pitr",
+          "resource-sdf-leadership",
+          "sheet-sdf-scaling-reads"
+        ],
+        "checkIds": [
+          "check-sd-55",
+          "check-sd-56",
+          "check-sd-57",
+          "check-sd-58",
+          "check-sd-59",
+          "check-sd-60"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-repl-start",
+          "card-sdf-repl-choose",
+          "card-sdf-replicas",
+          "card-sdf-lag",
+          "card-sdf-restore",
+          "sheet-sdf-replica-interview",
+          "resource-sdf-dynamo",
+          "resource-sdf-standby",
+          "resource-sdf-pitr",
+          "resource-sdf-leadership",
+          "sheet-sdf-scaling-reads",
+          "sheet-sdf-repl-practice"
+        ],
+        "checkIds": [
+          "check-sd-216",
+          "check-sd-217",
+          "check-sd-218",
+          "check-sd-58",
+          "check-sd-59",
+          "check-sd-219"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-repl-start",
+          "card-sdf-repl-choose",
+          "sheet-sdf-repl-practice"
+        ],
+        "checkIds": [
+          "check-sd-216",
+          "check-sd-217",
+          "check-sd-218",
+          "check-sd-219"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-55",
+          "check-sd-56",
+          "check-sd-57",
+          "check-sd-60"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-replica-guide",
+      "sheetAfter": "sheet-sdf-replica-guide"
+    },
+    {
+      "id": "sd-consistency-models",
+      "before": {
+        "resources": [
+          "card-sdf-histories",
+          "card-sdf-session-floor",
+          "card-sdf-partition-choice",
+          "sheet-sdf-visibility-interview",
+          "resource-sdf-real-time",
+          "resource-sdf-sessions",
+          "resource-sdf-cap-paper",
+          "resource-sdf-pacelc"
+        ],
+        "checkIds": [
+          "check-sd-87",
+          "check-sd-88",
+          "check-sd-89",
+          "check-sd-90",
+          "check-sd-91",
+          "check-sd-92"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-consist-start",
+          "card-sdf-consist-choose",
+          "card-sdf-histories",
+          "card-sdf-session-floor",
+          "card-sdf-partition-choice",
+          "sheet-sdf-visibility-interview",
+          "resource-sdf-real-time",
+          "resource-sdf-sessions",
+          "resource-sdf-cap-paper",
+          "resource-sdf-pacelc",
+          "sheet-sdf-consist-practice",
+          "resource-sdf-hi-cap"
+        ],
+        "checkIds": [
+          "check-sd-220",
+          "check-sd-221",
+          "check-sd-89",
+          "check-sd-222",
+          "check-sd-223",
+          "check-sd-92"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-consist-start",
+          "card-sdf-consist-choose",
+          "sheet-sdf-consist-practice",
+          "resource-sdf-hi-cap"
+        ],
+        "checkIds": [
+          "check-sd-220",
+          "check-sd-221",
+          "check-sd-222",
+          "check-sd-223"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-87",
+          "check-sd-88",
+          "check-sd-90",
+          "check-sd-91"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-visibility-guide",
+      "sheetAfter": "sheet-sdf-visibility-guide"
+    },
+    {
+      "id": "sd-storage-indexing",
+      "before": {
+        "resources": [
+          "card-sdf-wal",
+          "card-sdf-pages",
+          "card-sdf-runs",
+          "card-sdf-indexes",
+          "sheet-sdf-engine-interview",
+          "resource-sdf-lsm",
+          "resource-sdf-cstore",
+          "resource-sdf-bloom",
+          "resource-sdf-sstable",
+          "sheet-sdf-scaling-reads"
+        ],
+        "checkIds": [
+          "check-sd-41",
+          "check-sd-42",
+          "check-sd-43",
+          "check-sd-44",
+          "check-sd-45",
+          "check-sd-46",
+          "check-sd-47",
+          "check-sd-48"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-index-start",
+          "card-sdf-index-choose",
+          "card-sdf-wal",
+          "card-sdf-pages",
+          "card-sdf-runs",
+          "card-sdf-indexes",
+          "sheet-sdf-engine-interview",
+          "resource-sdf-lsm",
+          "resource-sdf-cstore",
+          "resource-sdf-bloom",
+          "resource-sdf-sstable",
+          "sheet-sdf-scaling-reads",
+          "sheet-sdf-index-practice",
+          "resource-sdf-hi-indexing"
+        ],
+        "checkIds": [
+          "check-sd-224",
+          "check-sd-225",
+          "check-sd-226",
+          "check-sd-227",
+          "check-sd-45",
+          "check-sd-46",
+          "check-sd-228",
+          "check-sd-229"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-index-start",
+          "card-sdf-index-choose",
+          "sheet-sdf-index-practice",
+          "resource-sdf-hi-indexing"
+        ],
+        "checkIds": [
+          "check-sd-224",
+          "check-sd-225",
+          "check-sd-226",
+          "check-sd-227",
+          "check-sd-228",
+          "check-sd-229"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-41",
+          "check-sd-42",
+          "check-sd-43",
+          "check-sd-44",
+          "check-sd-47",
+          "check-sd-48"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-engine-guide",
+      "sheetAfter": "sheet-sdf-engine-guide"
+    }
+  ]
+}

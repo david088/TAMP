@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-cp5-c33`, curriculum 1.38.0 (31 December 2026). It adds four tree lessons, a sheet for planning a tree solution, eight knowledge checks and three guided exercises.
+> **Status:** build `sim-sd4-c34r3`, curriculum 1.39.0 (1 January 2027). It adds nine system design lessons and four practice sheets on caching, partitioning, replication, consistency and storage indexing, and replaces 18 knowledge checks. It also adds a stricter check of restored answers and a way to recover the other records when a backup contains altered answers.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -31,18 +31,18 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 | Content | Count |
 |---|---:|
 | Topics | 99 |
-| Learning cards | 337 |
-| Sheets | 219 |
+| Learning cards | 354 |
+| Sheets | 226 |
 | Knowledge checks | 715 |
 | Guided coding exercises | 116 |
 | Timed coding questions | 5 |
 | System design sessions | 2 |
-| External resource links | 350 |
+| External resource links | 359 |
 | External practice problems (title and link only) | 458 |
 
 ## How it works
 
-- **One page:** the app is a single self-contained HTML file of about 12.2 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
+- **One page:** the app is a single self-contained HTML file of about 12.6 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
 - **Runs as a Claude artifact:** learner records are kept in the artifact's private database, separate from the page.
 - **AI only on request:** AI is used to grade a submission, and only after you ask for it.
 - **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `06e9a91da898591ccf3cb0b9fd4b96cf4ef023366b65c01c62e8ea244ac7dcbb`.
+This writes `build-out/index.html`. For this build its SHA-256 is `313f886af2d619db89249c15bd1f82cb280dca575ab918ae6a01fa39dc37b688`.
 
 Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
@@ -82,6 +82,8 @@ TAMP_DIST=$PWD/build-out/index.html node tests/c32.js
 ```
 
 The tests for curriculum 1.38.0 are in `tests/c33.js` (run by `run33.sh`) and `tests/tamper33.py`. `c33.js` needs prepared test stores that are not in this repository; the top of the file lists them.
+
+The tests for curriculum 1.39.0 are in `tests/c34.js`, `tests/c34r1.js`, `tests/c34r2.js` and `tests/c34r3.js` (run by the `run34` scripts with the same names) and `tests/tamper34.py`. They need prepared test stores too, which are not in this repository.
 
 Tests named after an earlier build were written for that build and may not pass on this one.
 

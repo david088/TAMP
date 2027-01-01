@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-sd4-c34r3`, curriculum 1.39.0 (1 January 2027). It adds nine system design lessons and four practice sheets on caching, partitioning, replication, consistency and storage indexing, and replaces 18 knowledge checks. It also adds a stricter check of restored answers and a way to recover the other records when a backup contains altered answers.
+> **Status:** build `sim-eng1-c35`, curriculum 1.39.0 (1 January 2027). The curriculum is stored in the page without indentation, which makes the page 2.97 million bytes smaller. Curriculum, records and behavior are the same as in `sim-sd4-c34r3`.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `313f886af2d619db89249c15bd1f82cb280dca575ab918ae6a01fa39dc37b688`.
+This writes `build-out/index.html`. For this build its SHA-256 is `950c18633cb2936b3b110bc4407c3ed4d0e56fee2143b3bd1ced64feaadea4b1`. The build prints the page size, warns above 13,000,000 bytes, and stops above 16,777,216 bytes. When a build fails, a page from an earlier build stays in the folder, so check the exit code.
 
 Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
@@ -84,6 +84,8 @@ TAMP_DIST=$PWD/build-out/index.html node tests/c32.js
 The tests for curriculum 1.38.0 are in `tests/c33.js` (run by `run33.sh`) and `tests/tamper33.py`. `c33.js` needs prepared test stores that are not in this repository; the top of the file lists them.
 
 The tests for curriculum 1.39.0 are in `tests/c34.js`, `tests/c34r1.js`, `tests/c34r2.js` and `tests/c34r3.js` (run by the `run34` scripts with the same names) and `tests/tamper34.py`. They need prepared test stores too, which are not in this repository.
+
+The tests for the page size and the embedded content are in `tests/c35.py`, `tests/c35same.js` (run by `run35.sh`) and `tests/c35back.js`. They compare this build with `sim-sd4-c34r3`, so they need its page, and the last two need prepared test stores.
 
 Tests named after an earlier build were written for that build and may not pass on this one.
 

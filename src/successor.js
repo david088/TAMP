@@ -352,6 +352,58 @@ const SUCC = (() => {
     for (const [k, x] of Object.entries(R40.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R40.to} is not the approved one`;
     return JSON.stringify(got.packs) === JSON.stringify(R40.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R40.to} are not the approved ones`;
   }
+  /* ---------- P2 (coding foundations: CP6 to CP10): curriculum 1.41.0. Its own validator; the earlier ones are unchanged. Exactly five topics change, and they only grow: resources before or after the earlier ones, questions and guided exercises at the end. Each gets a new main sheet; the four earlier main sheets stay in their topics as ordinary sheets. One title changes. No item is replaced or retired, no link moves, and the navigation map keeps its content. All six approved hashes are written here too. ---------- */
+  const R41 = { contract: '1.4.0', from: '1.40.0', to: '1.41.0', nodes: [
+    { id: 'complexity', sheetBefore: 'sheet-cost', sheetAfter: 'sheet-cost-limits', lead: [], tail: ['card-cost-count', 'card-cost-spread', 'card-cost-calls', 'sheet-cost'],
+      checkIds: ['check-complexity-05', 'check-complexity-06', 'check-complexity-07', 'check-complexity-08', 'check-complexity-09', 'check-complexity-10', 'check-complexity-11', 'check-complexity-12'], drillIds: ['java-42a-trucks', 'java-42b-calls'] },
+    { id: 'linked-list', sheetBefore: 'sheet-list-links', sheetAfter: 'sheet-list-choose', lead: [], tail: ['card-list-dummy', 'card-list-cycle', 'card-list-rewire', 'card-list-double', 'sheet-list-links'],
+      checkIds: ['check-linked-list-04', 'check-linked-list-05', 'check-linked-list-06', 'check-linked-list-07', 'check-linked-list-08', 'check-linked-list-09', 'check-linked-list-10', 'check-linked-list-11'], drillIds: ['java-40a-corrections', 'java-40b-route', 'java-40c-playlist'] },
+    { id: 'heap', sheetBefore: 'sheet-heap-selection', sheetAfter: 'sheet-heap-choose', lead: [], tail: ['card-heap-inside', 'card-heap-median', 'card-heap-merge', 'card-heap-time', 'sheet-heap-selection'],
+      checkIds: ['check-heap-05', 'check-heap-06', 'check-heap-07', 'check-heap-08', 'check-heap-09', 'check-heap-10', 'check-heap-11', 'check-heap-12'], drillIds: ['java-41a-origin', 'java-41b-line', 'java-41c-workbench'] },
+    { id: 'graphs', sheetBefore: 'sheet-graph-walks', sheetAfter: 'sheet-graph-choose', lead: [], tail: ['card-graph-many-starts', 'card-graph-from-border', 'card-graph-two-sides', 'card-graph-copy', 'card-graph-states', 'sheet-graph-walks'],
+      checkIds: ['check-graphs-05', 'check-graphs-06', 'check-graphs-07', 'check-graphs-08', 'check-graphs-09', 'check-graphs-10', 'check-graphs-11', 'check-graphs-12', 'check-graphs-13', 'check-graphs-14'], drillIds: ['java-38a-dry', 'java-38b-shifts', 'java-38c-dial'] },
+    { id: 'math-matrix', sheetBefore: null, sheetAfter: 'sheet-matrix-choose', titleBefore: 'Matrix algorithms and integer mathematics \u00b7 external practice only', title: 'Matrix algorithms and integer mathematics', lead: ['card-matrix-turn', 'card-matrix-layers', 'card-matrix-marks', 'card-digits-carry'], tail: [],
+      checkIds: ['check-matrix-01', 'check-matrix-02', 'check-matrix-03', 'check-matrix-04', 'check-matrix-05', 'check-matrix-06', 'check-matrix-07', 'check-matrix-08'], drillIds: ['java-39a-pages', 'java-39b-rings', 'java-39c-wheels'] }],
+    hashes: { change: '25fd56fdb8811fcea1e5d458a8c1e6cae21f463505f7624bbe77504b2dc85650', tree: '7bd68b4ed83f7656d8d9d1007119a7a308094cfa35903cf63738c9e8739d745a', navmap: 'd6ba8205b539457f5301ebed5e90197a20acc5aac03d0d727581e42e4fb8e960' },
+    packs: [['java-foundations', '1.41.0', '767b07cd1375e1b0a64ca6992e85398880ad83cc1f35196fcadd63759bd3ce1b'], ['java-recall', '1.39.0', 'ddd1e1f6dee5cbfbfb5689f5fac34209f6b6dc1c7a028a0b63040e1d65b1d830'], ['java-structures-guided', '1.23.0', '48e0ec9ce6851f181593a6575f4dab273dc530dcc6db7a1f58ded8d6dd90f623']] };
+  const grow41 = (n, c) => ({ ...n, title: c.title || n.title, resources: [...c.lead, ...n.resources, ...c.tail], checkIds: [...n.checkIds, ...c.checkIds], drillIds: [...n.drillIds, ...c.drillIds], cheatSheetId: c.sheetAfter });
+  function change41Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R41.contract || ch.treeFrom !== R41.from || ch.treeTo !== R41.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    const e = [], nodes = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes : [], at = new Map(nodes.map(n => [n.id, n])), want = [], parts = n => ({ title: n.title, resources: n.resources, checkIds: n.checkIds, drillIds: n.drillIds });
+    for (const c of R41.nodes) { const o = at.get(c.id); if (!o) { e.push(c.id + ' is not in the baseline'); continue; } if ((o.cheatSheetId || null) !== c.sheetBefore) e.push(c.id + ': the main sheet of the baseline differs'); if (c.titleBefore && o.title !== c.titleBefore) e.push(c.id + ': the title of the baseline differs');
+      for (const r of [...c.lead, ...c.tail, c.sheetAfter]) if (r === c.sheetBefore ? o.resources.includes(r) : nodes.some(n => n.resources.includes(r) || n.cheatSheetId === r)) e.push(`${c.id}: ${r} is already listed`);
+      for (const k of ['checkIds', 'drillIds']) for (const r of c[k]) if (nodes.some(n => n[k].includes(r))) e.push(`${c.id}: ${r} is already listed`);
+      want.push({ id: c.id, before: parts(o), after: parts(grow41(o, c)), added: { resources: [...c.lead, ...c.tail], checkIds: c.checkIds, drillIds: c.drillIds }, retiredFromTopic: { resources: [], checkIds: [] }, sheetBefore: c.sheetBefore, sheetAfter: c.sheetAfter }); }
+    return e.length ? e : same(ch.nodeChanges, want, canon) ? [] : ['the change list differs from the five approved topic changes'];
+  }
+  /* prev = the 1.40.0 tree, already accepted by its own chain. The whole tree must equal it with these five topic changes. */
+  function vTree41(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R41.contract) return [`tree ${R41.to} must carry requiresContract "${R41.contract}"`];
+    if (t.treeVersion !== R41.to) return [`expected tree ${R41.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R41.from || prev.requiresContract !== R41.contract) return [`tree ${R41.to} needs the ${R41.from} baseline`];
+    const ce = change41Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const by = new Map(R41.nodes.map(c => [c.id, c])), want = { ...prev, treeVersion: R41.to, nodes: prev.nodes.map(n => by.has(n.id) ? grow41(n, by.get(n.id)) : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav41(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R41.contract) return [`navigation map ${R41.to} lacks the ${R41.contract} marker`];
+    if (m.treeVersion !== R41.to || !isObj(tree) || tree.treeVersion !== R41.to || !isObj(prev) || prev.treeVersion !== R41.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R41.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* The same test as frozen37, for 1.41.0. */
+  function frozen41(got) {
+    for (const [k, x] of Object.entries(R41.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R41.to} is not the approved one`;
+    return JSON.stringify(got.packs) === JSON.stringify(R41.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R41.to} are not the approved ones`;
+  }
   /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
   function installErrors(need, recs, items, rehash, rejected, badPacks) {
     const out = [], rej = rejected || new Map();
@@ -414,6 +466,6 @@ const SUCC = (() => {
     if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
     return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
   }
-  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, change41Errors, vTree41, vNav41, frozen41, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
 })();
 if (typeof module !== 'undefined') module.exports = SUCC;

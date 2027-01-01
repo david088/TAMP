@@ -1,0 +1,561 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.40.0",
+  "treeTo": "1.41.0",
+  "navigationAppend": {},
+  "nodeChanges": [
+    {
+      "id": "complexity",
+      "before": {
+        "title": "Big-O and tight bounds",
+        "resources": [
+          "card-complexity",
+          "resource-mit",
+          "resource-search"
+        ],
+        "checkIds": [
+          "check-complexity-01",
+          "check-complexity-02",
+          "check-complexity-03",
+          "check-complexity-04"
+        ],
+        "drillIds": [
+          "java-repeat-checkin-001"
+        ]
+      },
+      "after": {
+        "title": "Big-O and tight bounds",
+        "resources": [
+          "card-complexity",
+          "resource-mit",
+          "resource-search",
+          "card-cost-count",
+          "card-cost-spread",
+          "card-cost-calls",
+          "sheet-cost"
+        ],
+        "checkIds": [
+          "check-complexity-01",
+          "check-complexity-02",
+          "check-complexity-03",
+          "check-complexity-04",
+          "check-complexity-05",
+          "check-complexity-06",
+          "check-complexity-07",
+          "check-complexity-08",
+          "check-complexity-09",
+          "check-complexity-10",
+          "check-complexity-11",
+          "check-complexity-12"
+        ],
+        "drillIds": [
+          "java-repeat-checkin-001",
+          "java-42a-trucks",
+          "java-42b-calls"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-cost-count",
+          "card-cost-spread",
+          "card-cost-calls",
+          "sheet-cost"
+        ],
+        "checkIds": [
+          "check-complexity-05",
+          "check-complexity-06",
+          "check-complexity-07",
+          "check-complexity-08",
+          "check-complexity-09",
+          "check-complexity-10",
+          "check-complexity-11",
+          "check-complexity-12"
+        ],
+        "drillIds": [
+          "java-42a-trucks",
+          "java-42b-calls"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-cost",
+      "sheetAfter": "sheet-cost-limits"
+    },
+    {
+      "id": "linked-list",
+      "before": {
+        "title": "Linked lists",
+        "resources": [
+          "resource-visl",
+          "card-linked-list",
+          "resource-31-list",
+          "practice-reverse-linked-list",
+          "practice-middle-of-the-linked-list",
+          "practice-linked-list-cycle",
+          "practice-merge-two-sorted-lists",
+          "practice-remove-nth-node-from-end-of-list",
+          "practice-reorder-list",
+          "practice-sort-list",
+          "practice-reverse-nodes-in-k-group",
+          "practice-add-two-numbers",
+          "practice-copy-list-with-random-pointer",
+          "practice-find-the-duplicate-number",
+          "practice-design-twitter",
+          "practice-reverse-linked-list-ii",
+          "practice-design-hashmap",
+          "practice-lfu-cache",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-merge-k-sorted-lists",
+          "practice-lru-cache"
+        ],
+        "checkIds": [
+          "check-linked-list-01",
+          "check-linked-list-02",
+          "check-linked-list-03"
+        ],
+        "drillIds": [
+          "java-31-run-tails"
+        ]
+      },
+      "after": {
+        "title": "Linked lists",
+        "resources": [
+          "resource-visl",
+          "card-linked-list",
+          "resource-31-list",
+          "practice-reverse-linked-list",
+          "practice-middle-of-the-linked-list",
+          "practice-linked-list-cycle",
+          "practice-merge-two-sorted-lists",
+          "practice-remove-nth-node-from-end-of-list",
+          "practice-reorder-list",
+          "practice-sort-list",
+          "practice-reverse-nodes-in-k-group",
+          "practice-add-two-numbers",
+          "practice-copy-list-with-random-pointer",
+          "practice-find-the-duplicate-number",
+          "practice-design-twitter",
+          "practice-reverse-linked-list-ii",
+          "practice-design-hashmap",
+          "practice-lfu-cache",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-merge-k-sorted-lists",
+          "practice-lru-cache",
+          "card-list-dummy",
+          "card-list-cycle",
+          "card-list-rewire",
+          "card-list-double",
+          "sheet-list-links"
+        ],
+        "checkIds": [
+          "check-linked-list-01",
+          "check-linked-list-02",
+          "check-linked-list-03",
+          "check-linked-list-04",
+          "check-linked-list-05",
+          "check-linked-list-06",
+          "check-linked-list-07",
+          "check-linked-list-08",
+          "check-linked-list-09",
+          "check-linked-list-10",
+          "check-linked-list-11"
+        ],
+        "drillIds": [
+          "java-31-run-tails",
+          "java-40a-corrections",
+          "java-40b-route",
+          "java-40c-playlist"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-list-dummy",
+          "card-list-cycle",
+          "card-list-rewire",
+          "card-list-double",
+          "sheet-list-links"
+        ],
+        "checkIds": [
+          "check-linked-list-04",
+          "check-linked-list-05",
+          "check-linked-list-06",
+          "check-linked-list-07",
+          "check-linked-list-08",
+          "check-linked-list-09",
+          "check-linked-list-10",
+          "check-linked-list-11"
+        ],
+        "drillIds": [
+          "java-40a-corrections",
+          "java-40b-route",
+          "java-40c-playlist"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-list-links",
+      "sheetAfter": "sheet-list-choose"
+    },
+    {
+      "id": "heap",
+      "before": {
+        "title": "Heaps",
+        "resources": [
+          "resource-mit",
+          "resource-usfl",
+          "card-heap",
+          "resource-31-pq",
+          "resource-31-vheap",
+          "practice-last-stone-weight",
+          "practice-kth-largest-element-in-a-stream",
+          "practice-kth-largest-element-in-an-array",
+          "practice-top-k-frequent-elements",
+          "practice-k-closest-points-to-origin",
+          "practice-task-scheduler",
+          "practice-merge-k-sorted-lists",
+          "practice-find-median-from-data-stream",
+          "practice-meeting-rooms-ii",
+          "practice-min-cost-to-connect-all-points",
+          "practice-design-twitter",
+          "practice-longest-happy-string",
+          "practice-ipo",
+          "practice-reorganize-string",
+          "practice-car-pooling",
+          "practice-single-threaded-cpu"
+        ],
+        "checkIds": [
+          "check-heap-01",
+          "check-heap-02",
+          "check-heap-03",
+          "check-heap-04"
+        ],
+        "drillIds": [
+          "java-31-lowest-total"
+        ]
+      },
+      "after": {
+        "title": "Heaps",
+        "resources": [
+          "resource-mit",
+          "resource-usfl",
+          "card-heap",
+          "resource-31-pq",
+          "resource-31-vheap",
+          "practice-last-stone-weight",
+          "practice-kth-largest-element-in-a-stream",
+          "practice-kth-largest-element-in-an-array",
+          "practice-top-k-frequent-elements",
+          "practice-k-closest-points-to-origin",
+          "practice-task-scheduler",
+          "practice-merge-k-sorted-lists",
+          "practice-find-median-from-data-stream",
+          "practice-meeting-rooms-ii",
+          "practice-min-cost-to-connect-all-points",
+          "practice-design-twitter",
+          "practice-longest-happy-string",
+          "practice-ipo",
+          "practice-reorganize-string",
+          "practice-car-pooling",
+          "practice-single-threaded-cpu",
+          "card-heap-inside",
+          "card-heap-median",
+          "card-heap-merge",
+          "card-heap-time",
+          "sheet-heap-selection"
+        ],
+        "checkIds": [
+          "check-heap-01",
+          "check-heap-02",
+          "check-heap-03",
+          "check-heap-04",
+          "check-heap-05",
+          "check-heap-06",
+          "check-heap-07",
+          "check-heap-08",
+          "check-heap-09",
+          "check-heap-10",
+          "check-heap-11",
+          "check-heap-12"
+        ],
+        "drillIds": [
+          "java-31-lowest-total",
+          "java-41a-origin",
+          "java-41b-line",
+          "java-41c-workbench"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-heap-inside",
+          "card-heap-median",
+          "card-heap-merge",
+          "card-heap-time",
+          "sheet-heap-selection"
+        ],
+        "checkIds": [
+          "check-heap-05",
+          "check-heap-06",
+          "check-heap-07",
+          "check-heap-08",
+          "check-heap-09",
+          "check-heap-10",
+          "check-heap-11",
+          "check-heap-12"
+        ],
+        "drillIds": [
+          "java-41a-origin",
+          "java-41b-line",
+          "java-41c-workbench"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-heap-selection",
+      "sheetAfter": "sheet-heap-choose"
+    },
+    {
+      "id": "graphs",
+      "before": {
+        "title": "Graphs",
+        "resources": [
+          "resource-mit",
+          "resource-usfl",
+          "card-graphs",
+          "resource-32-vg",
+          "resource-32-g",
+          "practice-flood-fill",
+          "practice-island-perimeter",
+          "practice-number-of-islands",
+          "practice-max-area-of-island",
+          "practice-clone-graph",
+          "practice-rotting-oranges",
+          "practice-shortest-path-in-binary-matrix",
+          "practice-is-graph-bipartite",
+          "practice-shortest-bridge",
+          "practice-word-ladder",
+          "practice-surrounded-regions",
+          "practice-graph-valid-tree",
+          "practice-number-of-connected-components-in-an-undirected-graph",
+          "practice-pacific-atlantic-water-flow",
+          "practice-walls-and-gates",
+          "practice-min-cost-to-connect-all-points",
+          "practice-alien-dictionary",
+          "practice-longest-increasing-path-in-a-matrix",
+          "practice-evaluate-division",
+          "practice-open-the-lock",
+          "practice-find-the-town-judge",
+          "practice-reconstruct-itinerary",
+          "practice-critical-pseudo-critical-edges-mst",
+          "practice-greatest-common-divisor-traversal"
+        ],
+        "checkIds": [
+          "check-graphs-01",
+          "check-graphs-02",
+          "check-graphs-03",
+          "check-graphs-04"
+        ],
+        "drillIds": [
+          "java-32-relay-wave"
+        ]
+      },
+      "after": {
+        "title": "Graphs",
+        "resources": [
+          "resource-mit",
+          "resource-usfl",
+          "card-graphs",
+          "resource-32-vg",
+          "resource-32-g",
+          "practice-flood-fill",
+          "practice-island-perimeter",
+          "practice-number-of-islands",
+          "practice-max-area-of-island",
+          "practice-clone-graph",
+          "practice-rotting-oranges",
+          "practice-shortest-path-in-binary-matrix",
+          "practice-is-graph-bipartite",
+          "practice-shortest-bridge",
+          "practice-word-ladder",
+          "practice-surrounded-regions",
+          "practice-graph-valid-tree",
+          "practice-number-of-connected-components-in-an-undirected-graph",
+          "practice-pacific-atlantic-water-flow",
+          "practice-walls-and-gates",
+          "practice-min-cost-to-connect-all-points",
+          "practice-alien-dictionary",
+          "practice-longest-increasing-path-in-a-matrix",
+          "practice-evaluate-division",
+          "practice-open-the-lock",
+          "practice-find-the-town-judge",
+          "practice-reconstruct-itinerary",
+          "practice-critical-pseudo-critical-edges-mst",
+          "practice-greatest-common-divisor-traversal",
+          "card-graph-many-starts",
+          "card-graph-from-border",
+          "card-graph-two-sides",
+          "card-graph-copy",
+          "card-graph-states",
+          "sheet-graph-walks"
+        ],
+        "checkIds": [
+          "check-graphs-01",
+          "check-graphs-02",
+          "check-graphs-03",
+          "check-graphs-04",
+          "check-graphs-05",
+          "check-graphs-06",
+          "check-graphs-07",
+          "check-graphs-08",
+          "check-graphs-09",
+          "check-graphs-10",
+          "check-graphs-11",
+          "check-graphs-12",
+          "check-graphs-13",
+          "check-graphs-14"
+        ],
+        "drillIds": [
+          "java-32-relay-wave",
+          "java-38a-dry",
+          "java-38b-shifts",
+          "java-38c-dial"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-graph-many-starts",
+          "card-graph-from-border",
+          "card-graph-two-sides",
+          "card-graph-copy",
+          "card-graph-states",
+          "sheet-graph-walks"
+        ],
+        "checkIds": [
+          "check-graphs-05",
+          "check-graphs-06",
+          "check-graphs-07",
+          "check-graphs-08",
+          "check-graphs-09",
+          "check-graphs-10",
+          "check-graphs-11",
+          "check-graphs-12",
+          "check-graphs-13",
+          "check-graphs-14"
+        ],
+        "drillIds": [
+          "java-38a-dry",
+          "java-38b-shifts",
+          "java-38c-dial"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-graph-walks",
+      "sheetAfter": "sheet-graph-choose"
+    },
+    {
+      "id": "math-matrix",
+      "before": {
+        "title": "Matrix algorithms and integer mathematics · external practice only",
+        "resources": [
+          "practice-rotate-image",
+          "practice-spiral-matrix",
+          "practice-set-matrix-zeroes",
+          "practice-plus-one",
+          "practice-reverse-integer",
+          "practice-happy-number",
+          "practice-multiply-strings",
+          "practice-detect-squares",
+          "practice-add-binary",
+          "practice-range-sum-query-2d-immutable",
+          "practice-excel-sheet-column-title",
+          "practice-greatest-common-divisor-of-strings",
+          "practice-greatest-common-divisor-traversal",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-powx-n",
+          "practice-transpose-matrix",
+          "practice-minimum-time-visiting-all-points"
+        ],
+        "checkIds": [],
+        "drillIds": []
+      },
+      "after": {
+        "title": "Matrix algorithms and integer mathematics",
+        "resources": [
+          "card-matrix-turn",
+          "card-matrix-layers",
+          "card-matrix-marks",
+          "card-digits-carry",
+          "practice-rotate-image",
+          "practice-spiral-matrix",
+          "practice-set-matrix-zeroes",
+          "practice-plus-one",
+          "practice-reverse-integer",
+          "practice-happy-number",
+          "practice-multiply-strings",
+          "practice-detect-squares",
+          "practice-add-binary",
+          "practice-range-sum-query-2d-immutable",
+          "practice-excel-sheet-column-title",
+          "practice-greatest-common-divisor-of-strings",
+          "practice-greatest-common-divisor-traversal",
+          "practice-insert-greatest-common-divisors-in-linked-list",
+          "practice-powx-n",
+          "practice-transpose-matrix",
+          "practice-minimum-time-visiting-all-points"
+        ],
+        "checkIds": [
+          "check-matrix-01",
+          "check-matrix-02",
+          "check-matrix-03",
+          "check-matrix-04",
+          "check-matrix-05",
+          "check-matrix-06",
+          "check-matrix-07",
+          "check-matrix-08"
+        ],
+        "drillIds": [
+          "java-39a-pages",
+          "java-39b-rings",
+          "java-39c-wheels"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-matrix-turn",
+          "card-matrix-layers",
+          "card-matrix-marks",
+          "card-digits-carry"
+        ],
+        "checkIds": [
+          "check-matrix-01",
+          "check-matrix-02",
+          "check-matrix-03",
+          "check-matrix-04",
+          "check-matrix-05",
+          "check-matrix-06",
+          "check-matrix-07",
+          "check-matrix-08"
+        ],
+        "drillIds": [
+          "java-39a-pages",
+          "java-39b-rings",
+          "java-39c-wheels"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": null,
+      "sheetAfter": "sheet-matrix-choose"
+    }
+  ]
+}

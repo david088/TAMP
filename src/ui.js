@@ -17,6 +17,8 @@ const SECTIONS = {
   'Systems': [['Systems foundations', 'c-programming-memory cpp-modern-raii linux-os computer-architecture concurrency-sync networking-sockets debugging-build-profiling gpu-parallel']]
 };
 const SECTION_NOTE = { 'Reading links only': 'External reading only; no Tamp lessons or checks.', 'External practice only': 'Problems on other sites only; no Tamp lessons or checks.' };
+/* P2: math-matrix has lessons and questions from 1.41.0 on. The label follows the curriculum in use, so an unfinished update and every earlier curriculum keep the old label and its note. */
+const sectionLabel = (label, ns) => label === 'External practice only' && ns.some(n => n.checkIds.length) ? 'Grids and digits' : label;
 const UI = { maps: {}, sec: Object.create(null), origin: Object.create(null), mapOpen: false, areaDiag: false, back: false, theme: '', after: [] }; /* in memory only; never stored with learning records */
 
 /* ---------- shell ---------- */
@@ -104,7 +106,7 @@ function contentLabel(x) {
 }
 function groupsOf(area) {
   const ns = S.tree.nodes.filter(n => areaOf(n.id) === area).sort((a, b) => a.order - b.order), seen = new Set(), by = new Map(ns.map(n => [n.id, n]));
-  const g = (SECTIONS[area] || []).map(([label, ids]) => [label, ids.split(' ').map(id => by.get(id)).filter(Boolean)]).filter(x => x[1].length); g.forEach(x => x[1].forEach(n => seen.add(n.id)));
+  const g = (SECTIONS[area] || []).map(([label, ids]) => [label, ids.split(' ').map(id => by.get(id)).filter(Boolean)]).filter(x => x[1].length).map(([label, xs]) => [sectionLabel(label, xs), xs]); g.forEach(x => x[1].forEach(n => seen.add(n.id)));
   const rest = ns.filter(n => !seen.has(n.id)); return rest.length ? [...g, ['Other topics', rest]] : g;
 }
 const sectionOf = n => groupsOf(areaOf(n.id)).find(g => g[1].includes(n)) || ['', [n]];

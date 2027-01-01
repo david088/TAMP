@@ -278,6 +278,80 @@ const SUCC = (() => {
     for (const [k, x] of Object.entries(R39.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R39.to} is not the approved one`;
     return JSON.stringify(got.packs) === JSON.stringify(R39.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R39.to} are not the approved ones`;
   }
+  /* ---------- P1 (backend and distributed systems: SD releases 5, 6 and 7 with five guides): curriculum 1.40.0. Its own validator; the earlier ones are unchanged. Exactly sixteen topics change. For each: what is put before the earlier resources, what is put after them, and which check takes the place of which. Main sheets, prerequisites and the navigation map stay; no link moves and nothing else leaves a topic. Five guides stand in more than one topic, exactly where they are listed here. The guided pack is that of 1.38.0. All six approved hashes are written here too. ---------- */
+  const R40 = { contract: '1.4.0', from: '1.39.0', to: '1.40.0', nodes: [
+    { id: 'api-design', sheet: 'sheet-api-guide', lead: ['card-api-start', 'card-api-choose'], tail: ['sheet-api-practice', 'resource-api-hi-design'],
+      swap: [] },
+    { id: 'sd-rate-limiting', sheet: 'sheet-sdf-rate-guide', lead: ['card-sdf-rate-start', 'card-sdf-rate-choose'], tail: ['sheet-sdf-rate-practice', 'resource-sdf-hi-ratelimiter'],
+      swap: [['check-sd-17', 'check-sd-230'], ['check-sd-18', 'check-sd-231'], ['check-sd-20', 'check-sd-232']] },
+    { id: 'sd-load-balancing', sheet: 'sheet-sdf-balance-guide', lead: ['card-sdf-lb-start', 'card-sdf-gateway'], tail: ['sheet-sdf-lb-practice', 'resource-sdf-hi-gateway'],
+      swap: [['check-sd-30', 'check-sd-233'], ['check-sd-32', 'check-sd-234'], ['check-sd-33', 'check-sd-235']] },
+    { id: 'sd-data-store-selection', sheet: 'sheet-sdf-store-guide', lead: ['card-sdf-store-start', 'card-sdf-store-choose'], tail: ['sheet-sdf-store-practice'],
+      swap: [] },
+    { id: 'sd-storage-indexing', sheet: 'sheet-sdf-engine-guide', lead: [], tail: ['sheet-sdf-postgres-bridge'],
+      swap: [] },
+    { id: 'sd-messaging-models', sheet: 'sheet-sdf-channels-guide', lead: ['card-sdf-msg-start', 'card-sdf-msg-choose'], tail: ['sheet-sdf-msg-practice'],
+      swap: [['check-sd-61', 'check-sd-236'], ['check-sd-62', 'check-sd-237'], ['check-sd-63', 'check-sd-238'], ['check-sd-64', 'check-sd-239']] },
+    { id: 'sd-delivery-ordering', sheet: 'sheet-sdf-delivery-guide', lead: ['card-sdf-deliver-start', 'card-sdf-deliver-order'], tail: ['sheet-sdf-deliver-practice', 'sheet-sdf-cdc-bridge', 'sheet-sdf-flink-bridge'],
+      swap: [['check-sd-67', 'check-sd-240'], ['check-sd-69', 'check-sd-241'], ['check-sd-71', 'check-sd-242'], ['check-sd-72', 'check-sd-243']] },
+    { id: 'sd-outbox-events', sheet: 'sheet-sdf-publication-guide', lead: ['card-sdf-outbox-start', 'card-sdf-outbox-choose'], tail: ['sheet-sdf-outbox-practice', 'sheet-sdf-cdc-bridge'],
+      swap: [['check-sd-75', 'check-sd-244'], ['check-sd-76', 'check-sd-245'], ['check-sd-77', 'check-sd-246'], ['check-sd-78', 'check-sd-247'], ['check-sd-79', 'check-sd-248']] },
+    { id: 'sd-retries-backpressure', sheet: 'sheet-sdf-recovery-guide', lead: ['card-sdf-retry-start', 'card-sdf-backlog'], tail: ['sheet-sdf-retry-practice'],
+      swap: [['check-sd-81', 'check-sd-249'], ['check-sd-84', 'check-sd-250'], ['check-sd-85', 'check-sd-251'], ['check-sd-86', 'check-sd-252']] },
+    { id: 'sd-quorums-consensus', sheet: 'sheet-sdf-quorum-guide', lead: ['card-sdf-majority-start', 'card-sdf-one-worker'], tail: ['sheet-sdf-contention', 'sheet-sdf-quorum-practice', 'sheet-sdf-zookeeper-bridge'],
+      swap: [['check-sd-93', 'check-sd-253'], ['check-sd-94', 'check-sd-254'], ['check-sd-97', 'check-sd-255'], ['check-sd-98', 'check-sd-256'], ['check-sd-99', 'check-sd-257']] },
+    { id: 'sd-clocks-failures', sheet: 'sheet-sdf-time-guide', lead: ['card-sdf-clock-start', 'card-sdf-order-choose', 'card-sdf-no-answer'], tail: ['sheet-sdf-clock-practice', 'sheet-sdf-zookeeper-bridge'],
+      swap: [['check-sd-100', 'check-sd-258'], ['check-sd-101', 'check-sd-259'], ['check-sd-102', 'check-sd-260'], ['check-sd-104', 'check-sd-261']] },
+    { id: 'sd-reliability-patterns', sheet: 'sheet-sdf-resilience-guide', lead: ['card-sdf-slow-start', 'card-sdf-protect-choose', 'card-sdf-steps-start'], tail: ['sheet-sdf-resilience-practice'],
+      swap: [['check-sd-107', 'check-sd-262'], ['check-sd-108', 'check-sd-263'], ['check-sd-111', 'check-sd-264'], ['check-sd-113', 'check-sd-265']] },
+    { id: 'sd-multiregion-dr', sheet: 'sheet-sdf-regional-guide', lead: ['card-sdf-region-start', 'card-sdf-region-write'], tail: ['sheet-sdf-region-practice'],
+      swap: [['check-sd-114', 'check-sd-266'], ['check-sd-116', 'check-sd-267'], ['check-sd-117', 'check-sd-268'], ['check-sd-118', 'check-sd-269']] },
+    { id: 'sd-scenario-metrics-pipeline', sheet: 'sheet-sds-metrics-guide', lead: [], tail: ['sheet-sdf-flink-bridge'],
+      swap: [] },
+    { id: 'db-transactions-isolation', sheet: 'sheet-db-txn-guide', lead: [], tail: ['sheet-sdf-contention', 'sheet-sdf-postgres-bridge'],
+      swap: [] },
+    { id: 'db-indexing-query-plans', sheet: 'sheet-db-index-guide', lead: [], tail: ['sheet-sdf-postgres-bridge'],
+      swap: [] }],
+    hashes: { change: 'f454eb611798d5a1ef3e4d85145714cba797ad70d78e5eebc9b0d6745973660a', tree: '1cd0118e933f0e472e499071596ffca29a3ae99b287be4f1b677a55900a442de', navmap: '3f15d913ab01b935c6a7da6db0500518eb5b05b0f956fb13f6d9fa4e6a424289' },
+    packs: [['java-foundations', '1.40.0', '91d6b38ab058063f611152232d7182ad089d760a6d43a3a4a2eea8ce9f3da442'], ['java-recall', '1.38.0', '3d3bc2e54d101d5363df7139435afe886310e62e596149101bd33559b195c3e2'], ['java-structures-guided', '1.22.0', '1ab3e122eb199818650ba87c05c4deb077548abb345c2a1faab417ee77eff224']] };
+  const grow40 = (n, c) => { const m = new Map(c.swap); return { ...n, resources: [...c.lead, ...n.resources, ...c.tail], checkIds: n.checkIds.map(x => m.get(x) || x) }; };
+  function change40Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R40.contract || ch.treeFrom !== R40.from || ch.treeTo !== R40.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    const e = [], nodes = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes : [], at = new Map(nodes.map(n => [n.id, n])), want = [], parts = n => ({ resources: n.resources, checkIds: n.checkIds });
+    for (const c of R40.nodes) { const o = at.get(c.id); if (!o) { e.push(c.id + ' is not in the baseline'); continue; } if (o.cheatSheetId !== c.sheet) e.push(c.id + ': the main sheet of the baseline differs');
+      for (const [was, now] of c.swap) { if (!o.checkIds.includes(was)) e.push(`${c.id}: ${was} is not in the baseline`); if (nodes.some(n => n.checkIds.includes(now))) e.push(`${c.id}: ${now} is already listed`); }
+      for (const r of [...c.lead, ...c.tail]) if (nodes.some(n => n.resources.includes(r) || n.cheatSheetId === r)) e.push(`${c.id}: ${r} is already listed`);
+      want.push({ id: c.id, before: parts(o), after: parts(grow40(o, c)), added: { resources: [...c.lead, ...c.tail], checkIds: c.swap.map(x => x[1]) }, retiredFromTopic: { resources: [], checkIds: c.swap.map(x => x[0]) }, sheetBefore: c.sheet, sheetAfter: c.sheet }); }
+    return e.length ? e : same(ch.nodeChanges, want, canon) ? [] : ['the change list differs from the sixteen approved topic changes'];
+  }
+  /* prev = the 1.39.0 tree, already accepted by its own chain. The whole tree must equal it with these sixteen topic changes. */
+  function vTree40(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R40.contract) return [`tree ${R40.to} must carry requiresContract "${R40.contract}"`];
+    if (t.treeVersion !== R40.to) return [`expected tree ${R40.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R40.from || prev.requiresContract !== R40.contract) return [`tree ${R40.to} needs the ${R40.from} baseline`];
+    const ce = change40Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const by = new Map(R40.nodes.map(c => [c.id, c])), want = { ...prev, treeVersion: R40.to, nodes: prev.nodes.map(n => by.has(n.id) ? grow40(n, by.get(n.id)) : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav40(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R40.contract) return [`navigation map ${R40.to} lacks the ${R40.contract} marker`];
+    if (m.treeVersion !== R40.to || !isObj(tree) || tree.treeVersion !== R40.to || !isObj(prev) || prev.treeVersion !== R40.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R40.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* The same test as frozen37, for 1.40.0. */
+  function frozen40(got) {
+    for (const [k, x] of Object.entries(R40.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R40.to} is not the approved one`;
+    return JSON.stringify(got.packs) === JSON.stringify(R40.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R40.to} are not the approved ones`;
+  }
   /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
   function installErrors(need, recs, items, rehash, rejected, badPacks) {
     const out = [], rej = rejected || new Map();
@@ -340,6 +414,6 @@ const SUCC = (() => {
     if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
     return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
   }
-  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
 })();
 if (typeof module !== 'undefined') module.exports = SUCC;

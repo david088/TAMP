@@ -2,7 +2,7 @@
 
 A SWE excellency platform providing fundamental knowledge improvement, system design practice, AI powered interview, and a comprehensive roadmap/learning navigation/grading/reinforcement system.
 
-> **Status:** build `sim-eng1-c35`, curriculum 1.39.0 (1 January 2027). The curriculum is stored in the page without indentation, which makes the page 2.97 million bytes smaller. Curriculum, records and behavior are the same as in `sim-sd4-c34r3`.
+> **Status:** build `sim-p1-c36`, curriculum 1.40.0 (1 January 2027). It adds 46 lessons, study sheets and links and 40 knowledge checks on backend and distributed systems, and changes sixteen topics. Saved answers to replaced questions stay readable.
 > This repository holds the source code, curriculum, contracts and tests for that build.
 
 > **All rights reserved.** This code is public to view, but it is not open source. You may not use, copy, modify or share it. See [LICENSE](LICENSE).
@@ -31,18 +31,18 @@ One rule shapes the whole app: reading, guided work and unverified code runs are
 | Content | Count |
 |---|---:|
 | Topics | 99 |
-| Learning cards | 354 |
-| Sheets | 226 |
+| Learning cards | 380 |
+| Sheets | 243 |
 | Knowledge checks | 715 |
 | Guided coding exercises | 116 |
 | Timed coding questions | 5 |
 | System design sessions | 2 |
-| External resource links | 359 |
+| External resource links | 362 |
 | External practice problems (title and link only) | 458 |
 
 ## How it works
 
-- **One page:** the app is a single self-contained HTML file of about 12.6 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
+- **One page:** the app is a single self-contained HTML file of about 10.4 MB, in plain JavaScript with no framework. A small Python script builds it from the source modules and curriculum files.
 - **Runs as a Claude artifact:** learner records are kept in the artifact's private database, separate from the page.
 - **AI only on request:** AI is used to grade a submission, and only after you ask for it.
 - **Checked grading:** the AI scores a design against a fixed rubric and must cite evidence from the submission. The app checks those citations and works out the verdict itself.
@@ -58,7 +58,7 @@ You need Python 3. There is nothing to install.
 python3 build.py
 ```
 
-This writes `build-out/index.html`. For this build its SHA-256 is `950c18633cb2936b3b110bc4407c3ed4d0e56fee2143b3bd1ced64feaadea4b1`. The build prints the page size, warns above 13,000,000 bytes, and stops above 16,777,216 bytes. When a build fails, a page from an earlier build stays in the folder, so check the exit code.
+This writes `build-out/index.html`. For this build its SHA-256 is `8b54fe69442eb5884b056482df4ec2ee0a1b4a08f7e3337346421322f31b54bc`. The build prints the page size, warns above 13,000,000 bytes, and stops above 16,777,216 bytes. When a build fails, a page from an earlier build stays in the folder, so check the exit code.
 
 Open the file in a browser, go to **Content management** and install the bundled content first. Opened locally, the app forgets everything when you close or reload the page, and AI grading is unavailable. Saved records and AI grading need the Claude artifact runtime.
 
@@ -85,7 +85,9 @@ The tests for curriculum 1.38.0 are in `tests/c33.js` (run by `run33.sh`) and `t
 
 The tests for curriculum 1.39.0 are in `tests/c34.js`, `tests/c34r1.js`, `tests/c34r2.js` and `tests/c34r3.js` (run by the `run34` scripts with the same names) and `tests/tamper34.py`. They need prepared test stores too, which are not in this repository.
 
-The tests for the page size and the embedded content are in `tests/c35.py`, `tests/c35same.js` (run by `run35.sh`) and `tests/c35back.js`. They compare this build with `sim-sd4-c34r3`, so they need its page, and the last two need prepared test stores.
+The tests for the page size and the embedded content are in `tests/c35.py`, `tests/c35same.js` (run by `run35.sh`) and `tests/c35back.js`. They compare build `sim-eng1-c35` with `sim-sd4-c34r3`, so they need those pages, and the last two need prepared test stores.
+
+The tests for curriculum 1.40.0 are in `tests/c36.js` (run by `tests/run36.sh`) and `tests/tamper36.py`. The first needs prepared test stores and a file with the expected values, which are not in this repository.
 
 Tests named after an earlier build were written for that build and may not pass on this one.
 

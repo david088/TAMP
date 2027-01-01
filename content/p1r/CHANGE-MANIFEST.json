@@ -1,0 +1,3344 @@
+{
+  "changeManifest": "P1, backend and distributed systems: system design releases 5, 6 and 7 with the guides A3, D1 and D2",
+  "manifestVersion": 1,
+  "date": "2026-12-31",
+  "status": "FINAL. 94 records verified by chatgpt-qa on 2026-12-31, 5 guides verified by claude-content-lead. Installation still needs owner authorization.",
+  "units": [
+    {
+      "unit": "SD5",
+      "version": "0.2",
+      "file": "TAMP-SD-R5-DELTA.zip",
+      "sha256": "db46d9e424d8282b6cc6566472f9e5a41c212ae82fd5b7a85f9a4620ca484d75",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "records": 26
+    },
+    {
+      "unit": "A3",
+      "version": "0.2",
+      "file": "A3-Contention-v0.2.json",
+      "sha256": "f6f7d1a8711c7f0a30acdcf2e5836c9e0fe9b279d01b75540c843f69e5ac4a25",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "records": 1
+    },
+    {
+      "unit": "SD6",
+      "version": "0.2",
+      "file": "TAMP-SD-R6-DELTA.zip",
+      "sha256": "992c4c44b2a1a2b5760fda26414f97acd83f00ee8372bbf020694813de80cf5f",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "records": 33
+    },
+    {
+      "unit": "D1",
+      "version": "0.2",
+      "file": "D1-PostgreSQL-CDC-v0.2.zip",
+      "sha256": "0e1cdf0b25f7f5d61a256fb05d4a7c6685deadfa503446425b32474e77836128",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "records": 2
+    },
+    {
+      "unit": "SD7",
+      "version": "0.3",
+      "file": "TAMP-SD-R7-DELTA.zip",
+      "sha256": "3a2258007f09900fc7c4853ea7057ed829a65daecabd050a083350f164c7dac2",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "records": 35
+    },
+    {
+      "unit": "D2",
+      "version": "0.2",
+      "file": "D2-Flink-ZooKeeper-v0.2.zip",
+      "sha256": "56d168e0927eb698bc9e0119c50db0704624e35661c12fb5c0c4748e218fb3b6",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "records": 2
+    }
+  ],
+  "baseline": {
+    "build": "sim-sd4-c34r3",
+    "artifactSHA256": "313f886af2d619db89249c15bd1f82cb280dca575ab918ae6a01fa39dc37b688",
+    "artifactBytes": 12620877,
+    "tree": "1.39.0",
+    "packs": {
+      "java-foundations": "1.39.0",
+      "java-recall": "1.37.0",
+      "java-structures-guided": "1.22.0"
+    },
+    "contentHashes": {
+      "foundations": "sha256:ae5fca985d54762ef42301d7117a5b4afffba34635696138ca7406252e972d54",
+      "checks": "sha256:fe7be478be94676f1f8f99c5e816c71b2a0337b2b560f48b464b9333b669d24d",
+      "drills": "sha256:1ab3e122eb199818650ba87c05c4deb077548abb345c2a1faab417ee77eff224",
+      "tree": "sha256:e2fdc67e100c7f42e2091c636585a96adf245f59971a6e2e2cd29e90e7f2d267",
+      "navmap": "sha256:c748b4f27447b03b1e37cec5f83ec843592f77542ca6e38accc6f6d45ee56fde",
+      "change": "sha256:e6c65a3178521430ea8ff2465293b689f520547483bddb5676fdc7f10678f538"
+    }
+  },
+  "contract": "1.4.0",
+  "treeFrom": "1.39.0",
+  "treeTo": "1.40.0",
+  "navigationAppend": {},
+  "nodeChanges": [
+    {
+      "id": "api-design",
+      "before": {
+        "resources": [
+          "card-api-contract",
+          "card-api-replay",
+          "card-api-population",
+          "sheet-api-interview",
+          "resource-api-semantics",
+          "resource-api-problems",
+          "resource-api-key",
+          "resource-api-graphql"
+        ],
+        "checkIds": [
+          "check-api-design-01",
+          "check-api-design-02",
+          "check-api-design-03",
+          "check-api-design-04",
+          "check-api-design-05",
+          "check-api-design-06",
+          "check-api-design-07",
+          "check-api-design-08"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-api-start",
+          "card-api-choose",
+          "card-api-contract",
+          "card-api-replay",
+          "card-api-population",
+          "sheet-api-interview",
+          "resource-api-semantics",
+          "resource-api-problems",
+          "resource-api-key",
+          "resource-api-graphql",
+          "sheet-api-practice",
+          "resource-api-hi-design"
+        ],
+        "checkIds": [
+          "check-api-design-01",
+          "check-api-design-02",
+          "check-api-design-03",
+          "check-api-design-04",
+          "check-api-design-05",
+          "check-api-design-06",
+          "check-api-design-07",
+          "check-api-design-08"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-api-start",
+          "card-api-choose",
+          "sheet-api-practice",
+          "resource-api-hi-design"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-api-guide",
+      "sheetAfter": "sheet-api-guide"
+    },
+    {
+      "id": "sd-rate-limiting",
+      "before": {
+        "resources": [
+          "card-sdf-windows",
+          "card-sdf-bucket",
+          "card-sdf-quota",
+          "sheet-sdf-rate-interview",
+          "resource-sdf-meter",
+          "resource-sdf-counters",
+          "resource-sdf-atomic",
+          "resource-sdf-overload"
+        ],
+        "checkIds": [
+          "check-sd-17",
+          "check-sd-18",
+          "check-sd-19",
+          "check-sd-20",
+          "check-sd-21",
+          "check-sd-22"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-rate-start",
+          "card-sdf-rate-choose",
+          "card-sdf-windows",
+          "card-sdf-bucket",
+          "card-sdf-quota",
+          "sheet-sdf-rate-interview",
+          "resource-sdf-meter",
+          "resource-sdf-counters",
+          "resource-sdf-atomic",
+          "resource-sdf-overload",
+          "sheet-sdf-rate-practice",
+          "resource-sdf-hi-ratelimiter"
+        ],
+        "checkIds": [
+          "check-sd-230",
+          "check-sd-231",
+          "check-sd-19",
+          "check-sd-232",
+          "check-sd-21",
+          "check-sd-22"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-rate-start",
+          "card-sdf-rate-choose",
+          "sheet-sdf-rate-practice",
+          "resource-sdf-hi-ratelimiter"
+        ],
+        "checkIds": [
+          "check-sd-230",
+          "check-sd-231",
+          "check-sd-232"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-17",
+          "check-sd-18",
+          "check-sd-20"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-rate-guide",
+      "sheetAfter": "sheet-sdf-rate-guide"
+    },
+    {
+      "id": "sd-load-balancing",
+      "before": {
+        "resources": [
+          "card-sdf-routing",
+          "card-sdf-choices",
+          "card-sdf-capacity",
+          "sheet-sdf-balance-interview",
+          "resource-sdf-choices",
+          "resource-sdf-datacenter",
+          "resource-sdf-frontend",
+          "resource-sdf-probes"
+        ],
+        "checkIds": [
+          "check-sd-29",
+          "check-sd-30",
+          "check-sd-31",
+          "check-sd-32",
+          "check-sd-33",
+          "check-sd-34"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-lb-start",
+          "card-sdf-gateway",
+          "card-sdf-routing",
+          "card-sdf-choices",
+          "card-sdf-capacity",
+          "sheet-sdf-balance-interview",
+          "resource-sdf-choices",
+          "resource-sdf-datacenter",
+          "resource-sdf-frontend",
+          "resource-sdf-probes",
+          "sheet-sdf-lb-practice",
+          "resource-sdf-hi-gateway"
+        ],
+        "checkIds": [
+          "check-sd-29",
+          "check-sd-233",
+          "check-sd-31",
+          "check-sd-234",
+          "check-sd-235",
+          "check-sd-34"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-lb-start",
+          "card-sdf-gateway",
+          "sheet-sdf-lb-practice",
+          "resource-sdf-hi-gateway"
+        ],
+        "checkIds": [
+          "check-sd-233",
+          "check-sd-234",
+          "check-sd-235"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-30",
+          "check-sd-32",
+          "check-sd-33"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-balance-guide",
+      "sheetAfter": "sheet-sdf-balance-guide"
+    },
+    {
+      "id": "sd-data-store-selection",
+      "before": {
+        "resources": [
+          "card-sdf-authority",
+          "card-sdf-shape",
+          "card-sdf-rebuild",
+          "sheet-sdf-store-interview",
+          "resource-sdf-models",
+          "resource-sdf-bigtable",
+          "resource-sdf-projection",
+          "resource-sdf-object"
+        ],
+        "checkIds": [
+          "check-sd-35",
+          "check-sd-36",
+          "check-sd-37",
+          "check-sd-38",
+          "check-sd-39",
+          "check-sd-40"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-store-start",
+          "card-sdf-store-choose",
+          "card-sdf-authority",
+          "card-sdf-shape",
+          "card-sdf-rebuild",
+          "sheet-sdf-store-interview",
+          "resource-sdf-models",
+          "resource-sdf-bigtable",
+          "resource-sdf-projection",
+          "resource-sdf-object",
+          "sheet-sdf-store-practice"
+        ],
+        "checkIds": [
+          "check-sd-35",
+          "check-sd-36",
+          "check-sd-37",
+          "check-sd-38",
+          "check-sd-39",
+          "check-sd-40"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-store-start",
+          "card-sdf-store-choose",
+          "sheet-sdf-store-practice"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-store-guide",
+      "sheetAfter": "sheet-sdf-store-guide"
+    },
+    {
+      "id": "sd-storage-indexing",
+      "before": {
+        "resources": [
+          "card-sdf-index-start",
+          "card-sdf-index-choose",
+          "card-sdf-wal",
+          "card-sdf-pages",
+          "card-sdf-runs",
+          "card-sdf-indexes",
+          "sheet-sdf-engine-interview",
+          "resource-sdf-lsm",
+          "resource-sdf-cstore",
+          "resource-sdf-bloom",
+          "resource-sdf-sstable",
+          "sheet-sdf-scaling-reads",
+          "sheet-sdf-index-practice",
+          "resource-sdf-hi-indexing"
+        ],
+        "checkIds": [
+          "check-sd-224",
+          "check-sd-225",
+          "check-sd-226",
+          "check-sd-227",
+          "check-sd-45",
+          "check-sd-46",
+          "check-sd-228",
+          "check-sd-229"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-index-start",
+          "card-sdf-index-choose",
+          "card-sdf-wal",
+          "card-sdf-pages",
+          "card-sdf-runs",
+          "card-sdf-indexes",
+          "sheet-sdf-engine-interview",
+          "resource-sdf-lsm",
+          "resource-sdf-cstore",
+          "resource-sdf-bloom",
+          "resource-sdf-sstable",
+          "sheet-sdf-scaling-reads",
+          "sheet-sdf-index-practice",
+          "resource-sdf-hi-indexing",
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": [
+          "check-sd-224",
+          "check-sd-225",
+          "check-sd-226",
+          "check-sd-227",
+          "check-sd-45",
+          "check-sd-46",
+          "check-sd-228",
+          "check-sd-229"
+        ]
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-engine-guide",
+      "sheetAfter": "sheet-sdf-engine-guide"
+    },
+    {
+      "id": "sd-messaging-models",
+      "before": {
+        "resources": [
+          "card-sdf-channels",
+          "card-sdf-receipts",
+          "card-sdf-envelope",
+          "sheet-sdf-channels-interview",
+          "resource-sdf-competing",
+          "resource-sdf-claim",
+          "resource-sdf-visibility",
+          "resource-sdf-log-essay"
+        ],
+        "checkIds": [
+          "check-sd-61",
+          "check-sd-62",
+          "check-sd-63",
+          "check-sd-64",
+          "check-sd-65",
+          "check-sd-66"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-msg-start",
+          "card-sdf-msg-choose",
+          "card-sdf-channels",
+          "card-sdf-receipts",
+          "card-sdf-envelope",
+          "sheet-sdf-channels-interview",
+          "resource-sdf-competing",
+          "resource-sdf-claim",
+          "resource-sdf-visibility",
+          "resource-sdf-log-essay",
+          "sheet-sdf-msg-practice"
+        ],
+        "checkIds": [
+          "check-sd-236",
+          "check-sd-237",
+          "check-sd-238",
+          "check-sd-239",
+          "check-sd-65",
+          "check-sd-66"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-msg-start",
+          "card-sdf-msg-choose",
+          "sheet-sdf-msg-practice"
+        ],
+        "checkIds": [
+          "check-sd-236",
+          "check-sd-237",
+          "check-sd-238",
+          "check-sd-239"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-61",
+          "check-sd-62",
+          "check-sd-63",
+          "check-sd-64"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-channels-guide",
+      "sheetAfter": "sheet-sdf-channels-guide"
+    },
+    {
+      "id": "sd-delivery-ordering",
+      "before": {
+        "resources": [
+          "card-sdf-path",
+          "card-sdf-order",
+          "card-sdf-checkpoint",
+          "card-sdf-dedupe",
+          "sheet-sdf-delivery-interview",
+          "resource-sdf-confirms",
+          "resource-sdf-log-boundary",
+          "resource-sdf-processed",
+          "resource-sdf-repeat"
+        ],
+        "checkIds": [
+          "check-sd-67",
+          "check-sd-68",
+          "check-sd-69",
+          "check-sd-70",
+          "check-sd-71",
+          "check-sd-72",
+          "check-sd-73",
+          "check-sd-74"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-deliver-start",
+          "card-sdf-deliver-order",
+          "card-sdf-path",
+          "card-sdf-order",
+          "card-sdf-checkpoint",
+          "card-sdf-dedupe",
+          "sheet-sdf-delivery-interview",
+          "resource-sdf-confirms",
+          "resource-sdf-log-boundary",
+          "resource-sdf-processed",
+          "resource-sdf-repeat",
+          "sheet-sdf-deliver-practice",
+          "sheet-sdf-cdc-bridge",
+          "sheet-sdf-flink-bridge"
+        ],
+        "checkIds": [
+          "check-sd-240",
+          "check-sd-68",
+          "check-sd-241",
+          "check-sd-70",
+          "check-sd-242",
+          "check-sd-243",
+          "check-sd-73",
+          "check-sd-74"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-deliver-start",
+          "card-sdf-deliver-order",
+          "sheet-sdf-deliver-practice",
+          "sheet-sdf-cdc-bridge",
+          "sheet-sdf-flink-bridge"
+        ],
+        "checkIds": [
+          "check-sd-240",
+          "check-sd-241",
+          "check-sd-242",
+          "check-sd-243"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-67",
+          "check-sd-69",
+          "check-sd-71",
+          "check-sd-72"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-delivery-guide",
+      "sheetAfter": "sheet-sdf-delivery-guide"
+    },
+    {
+      "id": "sd-outbox-events",
+      "before": {
+        "resources": [
+          "card-sdf-intent",
+          "card-sdf-relay",
+          "card-sdf-receiver",
+          "sheet-sdf-publication-interview",
+          "resource-sdf-outbox",
+          "resource-sdf-polling",
+          "resource-sdf-tailing",
+          "resource-sdf-event-meaning"
+        ],
+        "checkIds": [
+          "check-sd-75",
+          "check-sd-76",
+          "check-sd-77",
+          "check-sd-78",
+          "check-sd-79",
+          "check-sd-80"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-outbox-start",
+          "card-sdf-outbox-choose",
+          "card-sdf-intent",
+          "card-sdf-relay",
+          "card-sdf-receiver",
+          "sheet-sdf-publication-interview",
+          "resource-sdf-outbox",
+          "resource-sdf-polling",
+          "resource-sdf-tailing",
+          "resource-sdf-event-meaning",
+          "sheet-sdf-outbox-practice",
+          "sheet-sdf-cdc-bridge"
+        ],
+        "checkIds": [
+          "check-sd-244",
+          "check-sd-245",
+          "check-sd-246",
+          "check-sd-247",
+          "check-sd-248",
+          "check-sd-80"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-outbox-start",
+          "card-sdf-outbox-choose",
+          "sheet-sdf-outbox-practice",
+          "sheet-sdf-cdc-bridge"
+        ],
+        "checkIds": [
+          "check-sd-244",
+          "check-sd-245",
+          "check-sd-246",
+          "check-sd-247",
+          "check-sd-248"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-75",
+          "check-sd-76",
+          "check-sd-77",
+          "check-sd-78",
+          "check-sd-79"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-publication-guide",
+      "sheetAfter": "sheet-sdf-publication-guide"
+    },
+    {
+      "id": "sd-retries-backpressure",
+      "before": {
+        "resources": [
+          "card-sdf-amplification",
+          "card-sdf-quarantine",
+          "card-sdf-headroom",
+          "sheet-sdf-recovery-interview",
+          "resource-sdf-dead-letter",
+          "resource-sdf-queue-age",
+          "resource-sdf-jitter",
+          "resource-sdf-leveling",
+          "sheet-sdf-scaling-writes"
+        ],
+        "checkIds": [
+          "check-sd-81",
+          "check-sd-82",
+          "check-sd-83",
+          "check-sd-84",
+          "check-sd-85",
+          "check-sd-86"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-retry-start",
+          "card-sdf-backlog",
+          "card-sdf-amplification",
+          "card-sdf-quarantine",
+          "card-sdf-headroom",
+          "sheet-sdf-recovery-interview",
+          "resource-sdf-dead-letter",
+          "resource-sdf-queue-age",
+          "resource-sdf-jitter",
+          "resource-sdf-leveling",
+          "sheet-sdf-scaling-writes",
+          "sheet-sdf-retry-practice"
+        ],
+        "checkIds": [
+          "check-sd-249",
+          "check-sd-82",
+          "check-sd-83",
+          "check-sd-250",
+          "check-sd-251",
+          "check-sd-252"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-retry-start",
+          "card-sdf-backlog",
+          "sheet-sdf-retry-practice"
+        ],
+        "checkIds": [
+          "check-sd-249",
+          "check-sd-250",
+          "check-sd-251",
+          "check-sd-252"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-81",
+          "check-sd-84",
+          "check-sd-85",
+          "check-sd-86"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-recovery-guide",
+      "sheetAfter": "sheet-sdf-recovery-guide"
+    },
+    {
+      "id": "sd-quorums-consensus",
+      "before": {
+        "resources": [
+          "card-sdf-intersection",
+          "card-sdf-term",
+          "card-sdf-fence",
+          "sheet-sdf-quorum-interview",
+          "resource-sdf-replica-set",
+          "resource-sdf-watch-scope",
+          "resource-sdf-stale-holder",
+          "resource-sdf-agreement"
+        ],
+        "checkIds": [
+          "check-sd-93",
+          "check-sd-94",
+          "check-sd-95",
+          "check-sd-96",
+          "check-sd-97",
+          "check-sd-98",
+          "check-sd-99"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-majority-start",
+          "card-sdf-one-worker",
+          "card-sdf-intersection",
+          "card-sdf-term",
+          "card-sdf-fence",
+          "sheet-sdf-quorum-interview",
+          "resource-sdf-replica-set",
+          "resource-sdf-watch-scope",
+          "resource-sdf-stale-holder",
+          "resource-sdf-agreement",
+          "sheet-sdf-contention",
+          "sheet-sdf-quorum-practice",
+          "sheet-sdf-zookeeper-bridge"
+        ],
+        "checkIds": [
+          "check-sd-253",
+          "check-sd-254",
+          "check-sd-95",
+          "check-sd-96",
+          "check-sd-255",
+          "check-sd-256",
+          "check-sd-257"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-majority-start",
+          "card-sdf-one-worker",
+          "sheet-sdf-contention",
+          "sheet-sdf-quorum-practice",
+          "sheet-sdf-zookeeper-bridge"
+        ],
+        "checkIds": [
+          "check-sd-253",
+          "check-sd-254",
+          "check-sd-255",
+          "check-sd-256",
+          "check-sd-257"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-93",
+          "check-sd-94",
+          "check-sd-97",
+          "check-sd-98",
+          "check-sd-99"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-quorum-guide",
+      "sheetAfter": "sheet-sdf-quorum-guide"
+    },
+    {
+      "id": "sd-clocks-failures",
+      "before": {
+        "resources": [
+          "card-sdf-wall-time",
+          "card-sdf-causal-trace",
+          "card-sdf-silence",
+          "sheet-sdf-time-interview",
+          "resource-sdf-logical",
+          "resource-sdf-distributed-time",
+          "resource-sdf-uncertainty",
+          "resource-sdf-detectors"
+        ],
+        "checkIds": [
+          "check-sd-100",
+          "check-sd-101",
+          "check-sd-102",
+          "check-sd-103",
+          "check-sd-104",
+          "check-sd-105",
+          "check-sd-106"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-clock-start",
+          "card-sdf-order-choose",
+          "card-sdf-no-answer",
+          "card-sdf-wall-time",
+          "card-sdf-causal-trace",
+          "card-sdf-silence",
+          "sheet-sdf-time-interview",
+          "resource-sdf-logical",
+          "resource-sdf-distributed-time",
+          "resource-sdf-uncertainty",
+          "resource-sdf-detectors",
+          "sheet-sdf-clock-practice",
+          "sheet-sdf-zookeeper-bridge"
+        ],
+        "checkIds": [
+          "check-sd-258",
+          "check-sd-259",
+          "check-sd-260",
+          "check-sd-103",
+          "check-sd-261",
+          "check-sd-105",
+          "check-sd-106"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-clock-start",
+          "card-sdf-order-choose",
+          "card-sdf-no-answer",
+          "sheet-sdf-clock-practice",
+          "sheet-sdf-zookeeper-bridge"
+        ],
+        "checkIds": [
+          "check-sd-258",
+          "check-sd-259",
+          "check-sd-260",
+          "check-sd-261"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-100",
+          "check-sd-101",
+          "check-sd-102",
+          "check-sd-104"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-time-guide",
+      "sheetAfter": "sheet-sdf-time-guide"
+    },
+    {
+      "id": "sd-reliability-patterns",
+      "before": {
+        "resources": [
+          "card-sdf-call-budget",
+          "card-sdf-isolate",
+          "card-sdf-cascade",
+          "card-sdf-compensate",
+          "sheet-sdf-resilience-interview",
+          "resource-sdf-load-control",
+          "resource-sdf-remedies",
+          "resource-sdf-metastability",
+          "resource-sdf-trial"
+        ],
+        "checkIds": [
+          "check-sd-107",
+          "check-sd-108",
+          "check-sd-109",
+          "check-sd-110",
+          "check-sd-111",
+          "check-sd-112",
+          "check-sd-113"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-slow-start",
+          "card-sdf-protect-choose",
+          "card-sdf-steps-start",
+          "card-sdf-call-budget",
+          "card-sdf-isolate",
+          "card-sdf-cascade",
+          "card-sdf-compensate",
+          "sheet-sdf-resilience-interview",
+          "resource-sdf-load-control",
+          "resource-sdf-remedies",
+          "resource-sdf-metastability",
+          "resource-sdf-trial",
+          "sheet-sdf-resilience-practice"
+        ],
+        "checkIds": [
+          "check-sd-262",
+          "check-sd-263",
+          "check-sd-109",
+          "check-sd-110",
+          "check-sd-264",
+          "check-sd-112",
+          "check-sd-265"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-slow-start",
+          "card-sdf-protect-choose",
+          "card-sdf-steps-start",
+          "sheet-sdf-resilience-practice"
+        ],
+        "checkIds": [
+          "check-sd-262",
+          "check-sd-263",
+          "check-sd-264",
+          "check-sd-265"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-107",
+          "check-sd-108",
+          "check-sd-111",
+          "check-sd-113"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-resilience-guide",
+      "sheetAfter": "sheet-sdf-resilience-guide"
+    },
+    {
+      "id": "sd-multiregion-dr",
+      "before": {
+        "resources": [
+          "card-sdf-regions",
+          "card-sdf-cutover",
+          "card-sdf-rehearsal",
+          "sheet-sdf-regional-interview",
+          "resource-sdf-dr-options",
+          "resource-sdf-recovery-objectives",
+          "resource-sdf-static-stability",
+          "resource-sdf-game-day"
+        ],
+        "checkIds": [
+          "check-sd-114",
+          "check-sd-115",
+          "check-sd-116",
+          "check-sd-117",
+          "check-sd-118",
+          "check-sd-119",
+          "check-sd-120"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sdf-region-start",
+          "card-sdf-region-write",
+          "card-sdf-regions",
+          "card-sdf-cutover",
+          "card-sdf-rehearsal",
+          "sheet-sdf-regional-interview",
+          "resource-sdf-dr-options",
+          "resource-sdf-recovery-objectives",
+          "resource-sdf-static-stability",
+          "resource-sdf-game-day",
+          "sheet-sdf-region-practice"
+        ],
+        "checkIds": [
+          "check-sd-266",
+          "check-sd-115",
+          "check-sd-267",
+          "check-sd-268",
+          "check-sd-269",
+          "check-sd-119",
+          "check-sd-120"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sdf-region-start",
+          "card-sdf-region-write",
+          "sheet-sdf-region-practice"
+        ],
+        "checkIds": [
+          "check-sd-266",
+          "check-sd-267",
+          "check-sd-268",
+          "check-sd-269"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-114",
+          "check-sd-116",
+          "check-sd-117",
+          "check-sd-118"
+        ]
+      },
+      "sheetBefore": "sheet-sdf-regional-guide",
+      "sheetAfter": "sheet-sdf-regional-guide"
+    },
+    {
+      "id": "sd-scenario-metrics-pipeline",
+      "before": {
+        "resources": [
+          "card-sds-metrics-scope",
+          "card-sds-metrics-load",
+          "card-sds-metrics-contract",
+          "card-sds-metrics-design",
+          "card-sds-metrics-incident",
+          "card-sds-metrics-walk",
+          "sheet-sds-metrics-interview",
+          "sheet-sds-metrics-practice",
+          "sheet-sds-metrics-mistakes",
+          "resource-sds-metrics-labels",
+          "resource-sds-metrics-rules",
+          "resource-sds-metrics-time",
+          "resource-sds-metrics-sampling"
+        ],
+        "checkIds": [
+          "check-sd-193",
+          "check-sd-194",
+          "check-sd-195",
+          "check-sd-196",
+          "check-sd-197",
+          "check-sd-198",
+          "check-sd-199",
+          "check-sd-200"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-metrics-scope",
+          "card-sds-metrics-load",
+          "card-sds-metrics-contract",
+          "card-sds-metrics-design",
+          "card-sds-metrics-incident",
+          "card-sds-metrics-walk",
+          "sheet-sds-metrics-interview",
+          "sheet-sds-metrics-practice",
+          "sheet-sds-metrics-mistakes",
+          "resource-sds-metrics-labels",
+          "resource-sds-metrics-rules",
+          "resource-sds-metrics-time",
+          "resource-sds-metrics-sampling",
+          "sheet-sdf-flink-bridge"
+        ],
+        "checkIds": [
+          "check-sd-193",
+          "check-sd-194",
+          "check-sd-195",
+          "check-sd-196",
+          "check-sd-197",
+          "check-sd-198",
+          "check-sd-199",
+          "check-sd-200"
+        ]
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-flink-bridge"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sds-metrics-guide",
+      "sheetAfter": "sheet-sds-metrics-guide"
+    },
+    {
+      "id": "db-transactions-isolation",
+      "before": {
+        "resources": [
+          "card-db-txn-1",
+          "card-db-txn-2",
+          "card-db-txn-3",
+          "card-db-txn-4",
+          "card-db-txn-5",
+          "sheet-db-txn-interview",
+          "sheet-db-txn-lab",
+          "sheet-db-txn-answers",
+          "resource-db-txn-transaction-iso",
+          "resource-db-txn-explicit-locking",
+          "resource-db-txn-mvcc-serialization-failure-handling",
+          "resource-db-txn-sql-insert"
+        ],
+        "checkIds": [
+          "check-db-33",
+          "check-db-34",
+          "check-db-35",
+          "check-db-36",
+          "check-db-37",
+          "check-db-38",
+          "check-db-39",
+          "check-db-40"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-db-txn-1",
+          "card-db-txn-2",
+          "card-db-txn-3",
+          "card-db-txn-4",
+          "card-db-txn-5",
+          "sheet-db-txn-interview",
+          "sheet-db-txn-lab",
+          "sheet-db-txn-answers",
+          "resource-db-txn-transaction-iso",
+          "resource-db-txn-explicit-locking",
+          "resource-db-txn-mvcc-serialization-failure-handling",
+          "resource-db-txn-sql-insert",
+          "sheet-sdf-contention",
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": [
+          "check-db-33",
+          "check-db-34",
+          "check-db-35",
+          "check-db-36",
+          "check-db-37",
+          "check-db-38",
+          "check-db-39",
+          "check-db-40"
+        ]
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-contention",
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-db-txn-guide",
+      "sheetAfter": "sheet-db-txn-guide"
+    },
+    {
+      "id": "db-indexing-query-plans",
+      "before": {
+        "resources": [
+          "card-db-index-1",
+          "card-db-index-2",
+          "card-db-index-3",
+          "card-db-index-4",
+          "card-db-index-5",
+          "sheet-db-index-interview",
+          "sheet-db-index-lab",
+          "sheet-db-index-answers",
+          "resource-db-index-indexes-multicolumn",
+          "resource-db-index-indexes-index-only-scans",
+          "resource-db-index-using-explain",
+          "resource-db-index-indexes-types"
+        ],
+        "checkIds": [
+          "check-db-41",
+          "check-db-42",
+          "check-db-43",
+          "check-db-44",
+          "check-db-45",
+          "check-db-46",
+          "check-db-47",
+          "check-db-48"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-db-index-1",
+          "card-db-index-2",
+          "card-db-index-3",
+          "card-db-index-4",
+          "card-db-index-5",
+          "sheet-db-index-interview",
+          "sheet-db-index-lab",
+          "sheet-db-index-answers",
+          "resource-db-index-indexes-multicolumn",
+          "resource-db-index-indexes-index-only-scans",
+          "resource-db-index-using-explain",
+          "resource-db-index-indexes-types",
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": [
+          "check-db-41",
+          "check-db-42",
+          "check-db-43",
+          "check-db-44",
+          "check-db-45",
+          "check-db-46",
+          "check-db-47",
+          "check-db-48"
+        ]
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-postgres-bridge"
+        ],
+        "checkIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-db-index-guide",
+      "sheetAfter": "sheet-db-index-guide"
+    }
+  ],
+  "topicOrigin": {
+    "api-design": [
+      "SD5"
+    ],
+    "sd-rate-limiting": [
+      "SD5"
+    ],
+    "sd-load-balancing": [
+      "SD5"
+    ],
+    "sd-data-store-selection": [
+      "SD5"
+    ],
+    "sd-storage-indexing": [
+      "D1"
+    ],
+    "sd-messaging-models": [
+      "SD6"
+    ],
+    "sd-delivery-ordering": [
+      "SD6",
+      "D1",
+      "D2"
+    ],
+    "sd-outbox-events": [
+      "SD6",
+      "D1"
+    ],
+    "sd-retries-backpressure": [
+      "SD6"
+    ],
+    "sd-quorums-consensus": [
+      "A3",
+      "SD7",
+      "D2"
+    ],
+    "sd-clocks-failures": [
+      "SD7",
+      "D2"
+    ],
+    "sd-reliability-patterns": [
+      "SD7"
+    ],
+    "sd-multiregion-dr": [
+      "SD7"
+    ],
+    "sd-scenario-metrics-pipeline": [
+      "D2"
+    ],
+    "db-transactions-isolation": [
+      "A3",
+      "D1"
+    ],
+    "db-indexing-query-plans": [
+      "D1"
+    ]
+  },
+  "items": [
+    {
+      "id": "card-sdf-rate-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: what a rate limit is for",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:bd526313ff1238afe7955b009433547725c945eb1db98471a8d0acf30b4ac19d",
+      "finalHash": "sha256:3eb9b94883275a8abc0873cd5e18a4708a48c782ec5a562f9d61e1507225f3e0",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-rate-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose how to count",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:4633aa178415f7a1cafb33f3106171d6ccbb8b09b5a8c873d6aa81b4782021f6",
+      "finalHash": "sha256:4e9e59b7fb068d26921b8808a7d865c39c88ba5a305b0a06bb7413ee05d56762",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-lb-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: what a load balancer decides",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:a5b92d8f56cc0114a132397ab762deb44bf5cdbe3eb7384f23563e90e1fdf7ab",
+      "finalHash": "sha256:afa6b0b27837249214c2aab1911cef71db6b47baf73212bfcf5ef6de2fa0410b",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-gateway",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "What an API gateway should do, and what it should not",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:6c74ad96f1bea718cce1ecb029d0bbf4acf1d1dad343eb65956582fb92325d8d",
+      "finalHash": "sha256:4efdfb11faf9d436a7ae49eaca0ae67e64756e4c74b0d1898add074d5982ee96",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-store-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: begin with one relational database",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:380d882db5b45eca5e41e77756515091ef7644f3bf24ced96e7ad344a5c1d756",
+      "finalHash": "sha256:b966bbcf08da78ce6ff7a2770537a2adc794e4952b35b4bf7736c1f1a2854612",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-store-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose a kind of store, then a product",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:65d63fe35697fe11f2147ec65e5dd5185d2f09566f71db3bf4e9608084cde2a8",
+      "finalHash": "sha256:e580917cd7e2eb42c1ba1545a50f759f205867dc67654c687e677148a31344b7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-api-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: from what people do to a list of calls",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:2d5bda745b318e3a366bf90dadfa9f745b178ecb56a9d5153e1940df18f9e121",
+      "finalHash": "sha256:ffb434de42c0cd58fb99ab8405005bf9e22001076d911fd06ac6c6111f3e15d2",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-api-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose a style, plan for change, know the caller",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:48760d130d63d2818de772ee6d90a8234f524ee395f40c27b11030803796cf5d",
+      "finalHash": "sha256:dce33dcc407be472823cbfdc0119409ef9509982d60f2b66efed09d23427bf75",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-rate-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Rate limiting practice • One spoken answer, then four tasks",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:59718dea8385bf846480befab40803052ba2366111f0dcbb9ae5fdfa9dc7c9d8",
+      "finalHash": "sha256:27fa484bfc255f6fa6bb68f80e4b64bd58c6ab30eef9391228f9882a37fc46e6",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-lb-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Load balancing practice • One spoken answer, then four tasks",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:9e0632270f382edbb66189d2438e8f51432f57030eb179b6c70143d500685615",
+      "finalHash": "sha256:e718591e9530f9821f19a122396c2f6d625c963ad3584f7c2bc0e2a80e3b65fa",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-store-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Data store practice • One spoken answer, then four tasks",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:dfb8ca0ece3bb1a7814407553cb00291096b8630c823e516660e5af097b2b290",
+      "finalHash": "sha256:fc3447a77e784a299a5b7e51ee12303a264a213a4db6c44bf09c2becbb26494b",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-api-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "API practice • One spoken answer, then four tasks",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:57cdac031dc2c65156ded739637dfafc420dc1a2d300a866b6e9b99514d93765",
+      "finalHash": "sha256:70235a7205c46e2716c6307d30a236249980bb3c24c79fba790b12370391c52c",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "resource-sdf-hi-ratelimiter",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Hello Interview • Rate Limiter",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:817a849d84e516d58b3bdca93debb16ba6bba4c999421fb46b74036724ae774a",
+      "finalHash": "sha256:08b460f8d3a9efe622f41bb664a894ef66c27b6d899a287fb4610064c0bee480",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "resource-sdf-hi-gateway",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Hello Interview • API Gateway",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:e08b126ca13b8bafe6967f1a0a5a4f1084c6b70df9ed93084d76cae73df4af5a",
+      "finalHash": "sha256:8a6b6b6d4eb4c50951e45c22b6951a2a97963272fda9cb101e784847dddd8ed8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "resource-api-hi-design",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Hello Interview • API Design",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:65938ea65f56188f3fb3d40281def6b4454cea27d08d2afb794688640d2a0b68",
+      "finalHash": "sha256:19b762ebca38c1ae3c2398da960f2e7c93ca7f2bb6bd0bdcc6c5a61efd987d65",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-contention",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "When writers collide • Choosing where to enforce the rule",
+      "unit": "A3",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "draftHash": "sha256:1fd0998390d185303aa911c49a8477aec054f25f90dc4ed39b901ab500ac30ba",
+      "finalHash": "sha256:3f7b8be4df4a80db2b43a5f3fa732638bfe880600e1c956dd3b2841ab46e94e5",
+      "verifiedBy": "claude-content-lead"
+    },
+    {
+      "id": "card-sdf-msg-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: why put a queue between two services",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:ddd42c6aa39013479c12da68cd8c631e32c107f003d346bfca53cb6dcf773a6a",
+      "finalHash": "sha256:58038fa8ddb4076e10c98e97388e7d3204b9f79f45bec8a43cced1a964a2b144",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-msg-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Queue, topic or log",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:14043099f635b9e28b979b955a27f452d594c1ec4673e94807b50c58041ee104",
+      "finalHash": "sha256:f5d6c723f82f0fd2b4a5860d2966458375c3bbb3746c19bdbdba12b4e5ca50e3",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-deliver-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: why a message can arrive twice",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c352d1899b7d6360576388ceb3276e1b9a09c87544ed695dc4fb398ca57ed3c0",
+      "finalHash": "sha256:3b3856c9672fe6d1ce782c5bc6f658802eed1c2a295c7897a16aa88ee56b073c",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-deliver-order",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Keep the order, but only where it matters",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:771aaca4aa6e04c4b857cdca5a71020070e0035a10adaae7e62174f9ea5a81f3",
+      "finalHash": "sha256:11040136dddbb92707af91bff25a219b16c73b71fa1faa37edf098464b13cbbd",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-outbox-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: one change, two systems",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:74286e49717966b3f77c8f7d8d9c09a0fc69899d3855a5400e616de7ccb95047",
+      "finalHash": "sha256:e16a055f7f8dc6dece4ee298356fd969014c3c931fcb7f9e0d7516431ed40e74",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-outbox-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose how the changes get out",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:4b68972bfcd4b547b97435964aa7dc579d11589e99694c666c18ab65933fcd5b",
+      "finalHash": "sha256:5f34b305842707f93524cfdb8522488544c06ae58b25065d8f8dd2adaa0101f7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-retry-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: when to try again",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:eda4bd28e015a316f384019521bec8acb1130729c41ab24e18c11e1199bd3eb6",
+      "finalHash": "sha256:f1cb623dd442c06441b47c6c3eaa047070e0d1694919e761e1782cb60c745905",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-backlog",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "A backlog: how long until it is empty?",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:74ac1707efa14c3542749b6c11b94c8e55caa1adb42d143669fb5ec609be8463",
+      "finalHash": "sha256:b23c429754364770d8780118f753d4a3dc1b3e0aa07eb5a0af2c2354c4aef24a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-msg-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Messaging practice • One spoken answer, then four tasks",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c05a4bf109224c8da0ac87874616787206e1e95bde69969fcd34687729497355",
+      "finalHash": "sha256:6841d8a24e275c0750ea643f4ad769318cf9bbbf6127d10a68ae6538a2d3366b",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-deliver-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Delivery practice • One spoken answer, then four tasks",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:f5005fc18c00c9e3739547192c742f1f2126a21cc8b7fb2de1061ca2b16b0ca9",
+      "finalHash": "sha256:ca97090bf085e223a8917414f6711a4ca059c4efe9cec5286d5e553b997dfef7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-outbox-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Outbox practice • One spoken answer, then four tasks",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:36e4aebda08a3ee6275040de44c5a1584d5802d81261270166a2169679e22a70",
+      "finalHash": "sha256:694fd91d7a517190326a2699692d0efafc3a1c00f08a1f12e3c68d7105a93396",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-retry-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Retry and backlog practice • One spoken answer, then four tasks",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:51f3ba6a3c52b696a7f1209e91874ab1bf0e5cfba6606b9396cd599efece6acb",
+      "finalHash": "sha256:5302e6c85d025a921d0a002a37697ffd1e24811862d3111991fa5b836b072b4f",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-postgres-bridge",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "One PostgreSQL writer • Find the real limit",
+      "unit": "D1",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "draftHash": "sha256:ee3fd54f8ddd1cbe15caabc6eeb2f81abb878b7d0e008e0745c64d3d010083b3",
+      "finalHash": "sha256:49e79ada0525bd73e1ab0af8912fd40c00ec6f29dff911e8725f0259b2fcd36e",
+      "verifiedBy": "claude-content-lead"
+    },
+    {
+      "id": "sheet-sdf-cdc-bridge",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Change data capture • Copy while writes continue",
+      "unit": "D1",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "draftHash": "sha256:5fbe85a8625391c341e4b08c5eaa7bc75b014b9185c0e1a7d2d2877df934cab2",
+      "finalHash": "sha256:f7c7c172db9534fd35dd0f27509978651e3d632ec6751c5bbd3fe0286e9a7a9b",
+      "verifiedBy": "claude-content-lead"
+    },
+    {
+      "id": "card-sdf-majority-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: why a majority decides",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:79ad6567576e1300c8055f7de81d81d05864e1b3c666a49a392c210e8d10bb24",
+      "finalHash": "sha256:837ac52e58095bbfe11c471b87e422c960f63adfbe6ad2819a3fca7cbc9bbca4",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-one-worker",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "One job, one worker: choose the right lock",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:b4d0dbbc4d7903e61ab27d0b3e8c41bb1f8320d5ddd339819c61d4a97e816021",
+      "finalHash": "sha256:bedf349297ec139116e985825f2afa0bfd9a14b53065fcb9e975d7ead31e6ccc",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-clock-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: two clocks never agree",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:9dd97eab694eda43cda6f40367d483a2afcfe793520991899f7e4fac21cab27a",
+      "finalHash": "sha256:681d288147a587cfa0b89c7f4d7a79dcd2ada6602cedd3ceed4e1a8cabe1d0df",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-order-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Which change came first? Order without a clock",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:227f46909286297b11fe278ec96452b86338902ceae7575ce9cc9fa8ded788f5",
+      "finalHash": "sha256:c4893583ccfa37cdd3db63214397b3d8ce79e3e4252500cb6099cd282d862178",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-no-answer",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "No answer: slow, cut off or dead?",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:68fd8608d3406a66e0c56446e0d12fa1473abae3de60b545e4929b10d4652236",
+      "finalHash": "sha256:382960322eb3c0ab6752187c49e53873d93cd81dc7836f1afb3b90e9e8d874bb",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-slow-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: a slow service is worse than a dead one",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:92206288bb98d90017e8f218eda81f73b29c6c782fefc128f2e85fcff1f10a35",
+      "finalHash": "sha256:ba60b85f7a23a6e446053b1cc7268a02ee2e1bdb3affb11eee552a70c766c5d8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-protect-choose",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose: stop calling, turn away or leave out",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:8a6de266067e6e96e3155041233af3df925583fb24c7435e295b99127d05cfcc",
+      "finalHash": "sha256:9837028129a37e1e2dc261b0a2a76e6c1d150657f7fc13e073dab02865acd7d0",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-steps-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "A process with several steps, and one fails",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c85ca8c0995a2e59382de1ac3aa9f6564d8ae082df1c2f533c760d965eceedd0",
+      "finalHash": "sha256:e2a86fd3912537452b0cfd6004fcaaa0e1062a22ce2c735c0a6134796f9de28a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-region-start",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Start here: when a whole region fails",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:b60c4e3eca648826bcfbe95bfd3dd350df23c79d7ce94d5ed10bdfd45b73532a",
+      "finalHash": "sha256:39c269d4854c6fbcb64729b521bff2432c3460664c3870fb43b994bd4e75999f",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-region-write",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Choose who may write where",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:d6c257c6c0be4db713a61089408ce2bc53528c387a444af4533ac536ad69a878",
+      "finalHash": "sha256:d01c04824767daaa95d5632fa7c45e5f2f8d60d0228ec7688aa1ccf9a26e2820",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-quorum-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Majority and lock practice • One spoken answer, then four tasks",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:13d4ac9c6c84e2c087371c011a55a6e8a90916c607a85d5242c1fd84122561e3",
+      "finalHash": "sha256:6e7265a1cb9281e79318a76fcb35ac7af09ada79557ba34bc029875d511cdddd",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-clock-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Clock and failure practice • One spoken answer, then four tasks",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:0479f74beeec52a777ae3a031a95e786f20cf70d705864c008054796ee83efeb",
+      "finalHash": "sha256:2adc4f39d672acedd90240ef01cb05d469176a89e096eaa8111eca0b63b691f2",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-resilience-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Reliability practice • One spoken answer, then four tasks",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:e9a765387ee58e64186d686bd87c7642fa26f3c6b6f84823bc716d17cbc5c2ec",
+      "finalHash": "sha256:528106cda8a9b336d5b221686306842e07eaeccb350df39f20db661041c203f2",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-region-practice",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Region practice • One spoken answer, then four tasks",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:cbd0ad86b47d8128aa6639443f4fa02bbcf5b62b0dbd48ffd6c7e6342b966159",
+      "finalHash": "sha256:446e341b7c6b3d7529ea2ed74aa6a9d1c9288a9ede6134d64c53b27ff9e2c629",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-flink-bridge",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Flink • When a minute changes after publication",
+      "unit": "D2",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "draftHash": "sha256:0c64d76749c01d474cfea89008ec4929cf16c3ad906d0f71088cfd78ccaa8f60",
+      "finalHash": "sha256:906219335fd1a8a562fae819f1a6573c1d0f148dcf13b39447d4d0ddfff296f4",
+      "verifiedBy": "claude-content-lead"
+    },
+    {
+      "id": "sheet-sdf-zookeeper-bridge",
+      "itemVersion": 1,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "ZooKeeper • Who may publish after a pause?",
+      "unit": "D2",
+      "author": "chatgpt-qa",
+      "independentReviewer": "claude-content-lead",
+      "draftHash": "sha256:5da3aa6ba4ab3a87e9cadcd2ee504854e1af57a513ff13c6fbcde1f179ff173e",
+      "finalHash": "sha256:5503a78c9f869742fc74d415b3ade01f321459ef1528c1def2292dadc892e7c1",
+      "verifiedBy": "claude-content-lead"
+    },
+    {
+      "id": "sheet-sdf-rate-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Admission decisions • Accuracy, cost and failure",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:897f1da4752efc8fd09b674d84d8712d715a2136afc1ca4f4d4c639c20574e6f",
+      "finalHash": "sha256:f4b8e8520805153e448b4a4a6a266c497183e27e0cb71e99af06f8c5014fba11",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-balance-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Routing decisions • Match the signal to the bottleneck",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:8dc4e03e9869504a426b68aaa760ba6a573e647fce6218fc6825fdfa8c1c189d",
+      "finalHash": "sha256:3f4a6075e66baf02d0a2cca4d68dedd79f9c5d36e4c431f71500158dea5fa30a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-store-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Store selection • What does the second query cost?",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:04115bd77d0250801e842de21df55a2c85cd53ab5fb84c8c43cf1258237ed145",
+      "finalHash": "sha256:c6ce781680dd842e6bcbe038d7693aebeabb38afff81fca211c1f4a07a98779e",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "card-sdf-choices",
+      "itemVersion": 2,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Balance work when connection counts disagree",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:1792e7b4d90a60e506801d3c0a35485c483d61b1e02283917263502b16918226",
+      "finalHash": "sha256:b8dc313447ec5f4abff66f6e279873086b1beb9c6457acac015c78d58193be87",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-channels-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Route by obligation and history",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:f11dbfc01fc98678601cd10d1a682295448df675ea94b4ff8d7782adc8516e9f",
+      "finalHash": "sha256:88280e23c038e989094a45ceba46718e73d410d3cce3e1cc339aa0a59f3a77e8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-delivery-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Name the effect before the guarantee",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:08ab59c9c7efe6b06a76240bd23a5f70a661f6ac49662cbb664d412332c13c7d",
+      "finalHash": "sha256:cfa33c7b4d74db23579d5466e4e4b3d4affc3b0086f18dd2fb6017930947ac24",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-publication-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Choose a publication boundary",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:a23b6600262686f112f041e4b8085a3385bb7d7d4644aacc0ae39973154b1aa6",
+      "finalHash": "sha256:51386b3439d6062ca66bc3e5337a37bfc0c67aeee65caef9762750cddcb58599",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-recovery-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Wait, isolate or refuse work?",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:984b17456bb93f64423350d4716b9f2f04f0fddb5c0a0557455bab3eb54861d6",
+      "finalHash": "sha256:f2b744718915cb60e62e8c5a8ba380c41c73976f46c26e9838a46debd78e94e6",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-quorum-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Separate overlap, agreement and ownership",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c81586438290be72facb5d621f4b6e4639b621b16be248572a9e56058c08ec0a",
+      "finalHash": "sha256:4bed42d46c969b94db3a07e62fa882a54c115939c3117a82ddc8932b037e695c",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-time-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Choose an ordering signal",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:9bb761c7d517e95dcf6e07c6b70fa085158135c3c20e4cf2b910b3a298fb4806",
+      "finalHash": "sha256:21e4552da3e4d3669155b009d389661622fad12b71d62b5ac9b05123f3c1b864",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-resilience-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Protect useful work before adding attempts",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:b9f307ce2e7afd7ba737986f584e5c3c33deba196080e005a0dfb309e541f32e",
+      "finalHash": "sha256:8cfcb7ac481024fb2ce164442bccfba55493d2173c8718dcf7b25485a926dac7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "sheet-sdf-regional-guide",
+      "itemVersion": 3,
+      "pack": "java-foundations",
+      "packVersion": "1.40.0",
+      "type": "foundation",
+      "title": "Decision guide • Buy the recovery the business needs",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:f6bf6ed45035dc30f69c858dbc6582979184d5232b050afe66aa692132102379",
+      "finalHash": "sha256:b3290ba6ec4f382bd16951800fb66bf244909f0dc2a1ed90d0733de5c175a06b",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-230",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "The last second of the minute",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:a6230fc8f701135a9b2c86a7855ca051f23993ca313d98bf7fc169727d083e7e",
+      "finalHash": "sha256:5ce0e10db1ea9b273af3ba6dc413dd2f5d9da10a1099871c9310dc670f2d6307",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-231",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Waiting for tokens",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:8f108a498cb9cb0115daee3f0b2e635ce93e2fc47aaf6f25fd29078098434aa3",
+      "finalHash": "sha256:23d5b8fbe77ab194c942bb4bf6a78450d85fa1e137331290c9c333f7c8898091",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-232",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Two counters",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:981bf0f1cae59eb86de9210ff4c062a219a8a9b6506dd0c720b6e784c27fdf56",
+      "finalHash": "sha256:e768b4da55074acda76f2b703be691837dd2ef4eed9766c62b5011f603763bfa",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-233",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Few but heavy",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:474729cdcfaad9401d796b6bd39e3a104e067f8351d154f2ffd152e70c1514fd",
+      "finalHash": "sha256:b9c4b35574d07738d3930a3662e8ad5cb800c06ac9f7bbddc4e3db970d8b3b08",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-234",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "One server less",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:0e0a3cc42c2a46e0c1d10abc84a172f2430f9a7b6fd8230281ea73528e2ceb3f",
+      "finalHash": "sha256:d79f78f5324fc6ff0b2af35c496c6227366714ea02dba6136a419b68790290c7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-235",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Tries on top of tries",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:332ba136a2602bd5be75d61c1d2a059a38e37d97f5ef49aed5b18937b5215e24",
+      "finalHash": "sha256:500dc75b37c9d34959b4936abc25e64aeebce162c5ce1a8da364dd63f5bf2bd8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-236",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Two services, one queue",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:af78747833b9c843aab9233b5d1f51fde13250d8e747777805e0e2ff38671a8c",
+      "finalHash": "sha256:3ea6644188fddcb6ac264e9dcd0372de0f6779dda6941ab4161c2aa2eaba9ce8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-237",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Back after a long break",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:547f3c575cf1bc2a324772960cd569275663b25705868fb9c7594042ebae3e08",
+      "finalHash": "sha256:6cf6a6d3abd4a48b60ab87dda8eb29e202b42b3b4545aeee8c6b2093d9118808",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-238",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Work that takes longer than the hiding time",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:0b6501c28c3ea1b7c486cbfbbec338181f5792834a6f5071e0b2937eb5e08a43",
+      "finalHash": "sha256:86ee72b448689ee2c4ad73fdd8bd9d3fd285a5e58de143e7016bb5095050c700",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-239",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A photo that is gone",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:83830fe40a13063693d47a3e62f9dc11b7d1ee324e43b24f89ca6251814955c7",
+      "finalHash": "sha256:e2c9f5922cf36bf24dfc3114d76897d6bf72f8fb41195eaa1daacefe46f0737d",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-240",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Sent twice by the sender",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:0253fe10964b582e0e530bad8b0b9fe85856b9694f5739ae357f9d5a214f1053",
+      "finalHash": "sha256:b5ae06e9a740250dba6ccc1ca241ea249fa55601d2292cbcf71bb573e1295db7",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-241",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "When ignoring old versions is wrong",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:8eabf03c1773c01be4a8bc1ed31687f0b4133885b5a69cff3528c97c857145ec",
+      "finalHash": "sha256:21d95bedb1468265c20778f8968a84272439faa00084903d971b034a33118104",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-242",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Where to continue",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:594537a12041073a3894ae0c09a79ae5ecb1871c78aaacdb15c0e486e957ca34",
+      "finalHash": "sha256:ac85dd7e87ecb758fbdb985ae5df5427392ab26e7b7c0b86bdb9603a64fc4430",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-243",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Remembered for a week",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:fa92bacd1bad45a1de58f603e34b3ceb4af2db493351a450f5831b3eeb57433c",
+      "finalHash": "sha256:d76ed05cee3e1f0825ecf04f4ceb5273b9b0bcda3e973631edbb5c2e438837b8",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-244",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Stopped before the commit",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:d8a2e938ff14fa461f19f2f91bb241c379974cdbe10e20a008cadb26a80afe78",
+      "finalHash": "sha256:6e7b7b543da80979ea683744f68bcd3e19a7d49f277cc116d7eb18d311ea0f0c",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-245",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Which stop causes a second event",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:ceb4bc453159a971b411ff4f7c7c31ce2bbf714ee34f47dc8e1c3e894441521a",
+      "finalHash": "sha256:3058b3a3dfe94e50af351ec394ab9a66bd392aa6df0f689b5cebefe078b25d2a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-246",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "The number that came late",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:447b869ed44cd00b9143a8d90304a644c05f99b300572d0cc85d19fe0f07aa59",
+      "finalHash": "sha256:c8f11fe9fee6aa526c5504ec586de0c8fd5ab33567f0c3a7f2729c313dc93d4d",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-247",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Waiting for the next read",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:fac883bf4f3a1421a97d9199a1cc779f02b0056f8702c1908851d86736fabfcb",
+      "finalHash": "sha256:22528639a1cf1c99d5f15c5584f1c12ead7635586729454e983ed837811a2521",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-248",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Received is not finished",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:9e807bc5dea6907de11eec4399d276f06973b5f2c8b299871c185768bb7026f8",
+      "finalHash": "sha256:018cd315463b4ae2dc171f88f92c6b8063dc016a6c0e14d04f37b6d44f2978a4",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-249",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Tries inside tries",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:32f29db1203b27e9acfb4f8e7374d56fa2eae46dc5a9d9af39331306290b2849",
+      "finalHash": "sha256:1656159df10113b49a23c21448fafec266b9421f3ac2a2425df530d8cd1e587a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-250",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Busy but not fast enough",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:f605dc518b765c9d98886da7e21a315534dd5906699b3f830a8e0d4327667b3b",
+      "finalHash": "sha256:7b7ca6e57371690ba89bd94e6992b02f2aa750117e906b0fe8fa27e116440a5d",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-251",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "After the break",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c66fc6f0721dadc6e57c66081e3e0d67caada1207be1776663bae914b36616ce",
+      "finalHash": "sha256:fbc96aee53d3527e74e70d0de5fe39252bed944bf6c6af60ae290cf65c29319f",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-252",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "The clock that did not start again",
+      "unit": "SD6",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:5b34b01be2c6b9be35b2fc2e01ecbe19cc3439e8129b3806fbd007da3aa536b8",
+      "finalHash": "sha256:418f8694dbd140355bd299113276338ff7031a2627cfad2e563f981c2d8fbd1e",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-253",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "How many must answer",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:872a392e443709d1d722c29202b2f9df8ed1012131e0a1640095a409e0137744",
+      "finalHash": "sha256:e6c8fd46898c08aff9cc4e748ca71d03fe8eb63730ff6372a50a55b09dd403ce",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-254",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A read that asks too few",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:65432811589ff52dd5230b35af8f203738e91c38df66455d824ada7a2d0aeb70",
+      "finalHash": "sha256:f2c6da0281af2ba9b14f7c19c083bd6b37569abdf11f051591f34aa34f7dd22a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-255",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "The larger site is gone",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:b8f3b62c3cf01a1ec7ea68cfdfa31edc36bf05b09863e8c3077903fe2c066fd8",
+      "finalHash": "sha256:7d609bd34fcb0060b9a66012b670f679c1af57c4fc7a1ee7175300cabc658956",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-256",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A target that cannot compare",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:2483ceb8a6e3854ec4f7a842a2b0b397b39fa8905540ec1572b5df8dc2071f4f",
+      "finalHash": "sha256:8f1f1677b49870e700a3d1b2516c97ebdf1d41fc2e740222fd57784b33fa6d59",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-257",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A counter from yesterday",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:9e1f112562db9ef1620cdf94bc2905237ec448597128d811471ac81da521f250",
+      "finalHash": "sha256:3604d92c6668b2affb1e5e6060a3ccd2a269b68163e06662a7ab4745affb4285",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-258",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A smaller number arrives",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:dd7921793505eb48bafb90a7a2a5883834333dd9bde5cbe145768d83fcac3a1a",
+      "finalHash": "sha256:547735b03f0ceaf5e4b346b62b323e030564add16d66c88ec50e02ef82435c22",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-259",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Three writers, two versions",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:ef9cd19ced58ceab606c461c51bd1eef5a1a6966df7a2d570512ae69beb47340",
+      "finalHash": "sha256:f0a76676aeec379bc1b2cd2bb82c16ff78bc6d0b150cc0c1cfcef4f6d0743f5e",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-260",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "After a conflict is solved",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:c90bd9122ac0b8ad6e6d589b8946a29f1b79a6a53c82dd2a64b3d5ec5f1cd759",
+      "finalHash": "sha256:bde7802749c5271d061e28e6a350abb69b37a6661e9e713149307ce5bbcfcfab",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-261",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "A clock that was corrected",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:5c43999da459366dc573887e9afc1b98bd2078aba692cd00ad5a8df47598ada0",
+      "finalHash": "sha256:521e4c8c16c6721588d3437ec8dc2053345b3b35fa788494bb857256c63ab65e",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-262",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Until all threads wait",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:89fad40efb7fdf2218b8a4f24b743f643430d339acab84650f5e4649ad3024a0",
+      "finalHash": "sha256:542ebd510128b18c13137f588e8deec016377100b8e5174eff6a68085e5d86cd",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-263",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "How long may the queue be",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:a66f98d248a79a6744b0e8b4144c8f55e6921197f6b591c77b7990b96e79de04",
+      "finalHash": "sha256:998d1fba9d9738ef94663dd8302788cf808c2c541f81b8d5e4ddceb942f0047a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-264",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "The price of a second call",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:3efa566770531543f796623cb18ffa50ce086c2208e611ad866a4b3a87a5cc24",
+      "finalHash": "sha256:b5dc6b1c0e771490fd3bf3f5573e3c39d5d86f0a7e26cda65e4a0083798875af",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-265",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "What comes last",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:75927423b488c1613284f56e7d0a70db8d2c93d88801824a63fe29b2191e1166",
+      "finalHash": "sha256:f05962410b81967218b72f193820352b575a8a0ef3681e457ce616942e4f7512",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-266",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Counting in two regions",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:a2f8e26cc8669577325c622faabdc7232fe444ee33334d851d7d0ffbcdad51ec",
+      "finalHash": "sha256:8926c8c2a9e54b67c6b8bdd8436c0fe473775b4e394db2582078476f375a3b5a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-267",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "What is really lost",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:7ea28a054e8ca69fea46d46a78c112077ce710c4c0e9660a7877b8a747e0a91f",
+      "finalHash": "sha256:fbeee6f0b0c348a6ef1e85e1a66f570cfaf01bf7430fb02c76a0b84fb86f645a",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-268",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Two steps at the same time",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:d8a8c7c5327633e840d1f67c4a3945ba4c3760c9c10758718489361a5dbac9b1",
+      "finalHash": "sha256:56093f5584743f472d1534a270dd4adc80012685154f8e583bfa149f2ea003e3",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-269",
+      "itemVersion": 1,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Spare servers",
+      "unit": "SD7",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:b6c51502d71f30d3767098edf305babacf2e9c60fce4040f27774b5c20ea6301",
+      "finalHash": "sha256:5f00092496d49400b188c1488020730b12f7997c10a0881f030febf1b7f9baa4",
+      "verifiedBy": "chatgpt-qa"
+    },
+    {
+      "id": "check-sd-36",
+      "itemVersion": 2,
+      "pack": "java-recall",
+      "packVersion": "1.38.0",
+      "type": "mcq",
+      "title": "Aggregate boundary",
+      "unit": "SD5",
+      "author": "claude-content-lead",
+      "independentReviewer": "chatgpt-qa",
+      "draftHash": "sha256:7372eda37493b3a67b5ceb1ce53468bd9a70ed5e0fa796366a4ebaf79a754243",
+      "finalHash": "sha256:e05690d680bf2de02acc52759bdc1bc0287457874bde800eca71719b6f7da38d",
+      "verifiedBy": "chatgpt-qa"
+    }
+  ],
+  "changedItems": [
+    {
+      "id": "sheet-sdf-rate-guide",
+      "pack": "java-foundations",
+      "unit": "SD5",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:af6fd2ebe5765a03a8625aaf4b4ae9cee8735e5719f5d86b8e3acba0b566774b",
+      "draftHash": "sha256:897f1da4752efc8fd09b674d84d8712d715a2136afc1ca4f4d4c639c20574e6f",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:f4b8e8520805153e448b4a4a6a266c497183e27e0cb71e99af06f8c5014fba11"
+    },
+    {
+      "id": "sheet-sdf-balance-guide",
+      "pack": "java-foundations",
+      "unit": "SD5",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:eab2c2aa12de219b76e7de8a91e9c1b7bee822388571d02b892fe26fc8562559",
+      "draftHash": "sha256:8dc4e03e9869504a426b68aaa760ba6a573e647fce6218fc6825fdfa8c1c189d",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:3f4a6075e66baf02d0a2cca4d68dedd79f9c5d36e4c431f71500158dea5fa30a"
+    },
+    {
+      "id": "sheet-sdf-store-guide",
+      "pack": "java-foundations",
+      "unit": "SD5",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:394f28be748a5a7f3484c1c078a19daf3c746e4ba619468ebadcba6b5767610d",
+      "draftHash": "sha256:04115bd77d0250801e842de21df55a2c85cd53ab5fb84c8c43cf1258237ed145",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:c6ce781680dd842e6bcbe038d7693aebeabb38afff81fca211c1f4a07a98779e"
+    },
+    {
+      "id": "card-sdf-choices",
+      "pack": "java-foundations",
+      "unit": "SD5",
+      "fromVersion": 1,
+      "toVersion": 2,
+      "fromHash": "sha256:e1e677b03095e5b6f88bb5f0561d0ae5eba42f06ed3ebbef2608700b27f315c4",
+      "draftHash": "sha256:1792e7b4d90a60e506801d3c0a35485c483d61b1e02283917263502b16918226",
+      "change": "The text now links to card-sdf-placement, where the placement of keys is taught since 1.39.0.",
+      "finalHash": "sha256:b8dc313447ec5f4abff66f6e279873086b1beb9c6457acac015c78d58193be87"
+    },
+    {
+      "id": "check-sd-36",
+      "pack": "java-recall",
+      "unit": "SD5",
+      "fromVersion": 1,
+      "toVersion": 2,
+      "fromHash": "sha256:7e59325851c1927e7570cfd6452795cb8e88faa5c3f17ef4d4e6d5053d3a40ee",
+      "draftHash": "sha256:7372eda37493b3a67b5ceb1ce53468bd9a70ed5e0fa796366a4ebaf79a754243",
+      "change": "One answer option is worded more clearly. The question, the key and the explanation are the same.",
+      "finalHash": "sha256:e05690d680bf2de02acc52759bdc1bc0287457874bde800eca71719b6f7da38d"
+    },
+    {
+      "id": "sheet-sdf-channels-guide",
+      "pack": "java-foundations",
+      "unit": "SD6",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:11a2c266652dc121a97239986dff7e8ad7130dee50f753343e4b28c3db76bb59",
+      "draftHash": "sha256:f11dbfc01fc98678601cd10d1a682295448df675ea94b4ff8d7782adc8516e9f",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:88280e23c038e989094a45ceba46718e73d410d3cce3e1cc339aa0a59f3a77e8"
+    },
+    {
+      "id": "sheet-sdf-delivery-guide",
+      "pack": "java-foundations",
+      "unit": "SD6",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:322254ab227986bf86c44b041334042316af01e7d44ff07887b4c8cc860ce99e",
+      "draftHash": "sha256:08ab59c9c7efe6b06a76240bd23a5f70a661f6ac49662cbb664d412332c13c7d",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:cfa33c7b4d74db23579d5466e4e4b3d4affc3b0086f18dd2fb6017930947ac24"
+    },
+    {
+      "id": "sheet-sdf-publication-guide",
+      "pack": "java-foundations",
+      "unit": "SD6",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:994a78c316d8fc350e75eb372c8d61bc1aacdfd91ecf1e0bf57f2443b07b2f6d",
+      "draftHash": "sha256:a23b6600262686f112f041e4b8085a3385bb7d7d4644aacc0ae39973154b1aa6",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:51386b3439d6062ca66bc3e5337a37bfc0c67aeee65caef9762750cddcb58599"
+    },
+    {
+      "id": "sheet-sdf-recovery-guide",
+      "pack": "java-foundations",
+      "unit": "SD6",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:b4cd9d7c9da5ce647b27cbf33b1be5b4ce053995f24fa017b5e741de57497bf7",
+      "draftHash": "sha256:984b17456bb93f64423350d4716b9f2f04f0fddb5c0a0557455bab3eb54861d6",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:f2b744718915cb60e62e8c5a8ba380c41c73976f46c26e9838a46debd78e94e6"
+    },
+    {
+      "id": "sheet-sdf-quorum-guide",
+      "pack": "java-foundations",
+      "unit": "SD7",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:1b5ce98b09796368234ee2607b71dd80144b5e8e330a99bd05fcccde5aad5446",
+      "draftHash": "sha256:c81586438290be72facb5d621f4b6e4639b621b16be248572a9e56058c08ec0a",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:4bed42d46c969b94db3a07e62fa882a54c115939c3117a82ddc8932b037e695c"
+    },
+    {
+      "id": "sheet-sdf-time-guide",
+      "pack": "java-foundations",
+      "unit": "SD7",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:ff28c1548b66f10438bda3081358d76dd3b7ee689961ec716604eeaeb754e58e",
+      "draftHash": "sha256:9bb761c7d517e95dcf6e07c6b70fa085158135c3c20e4cf2b910b3a298fb4806",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:21e4552da3e4d3669155b009d389661622fad12b71d62b5ac9b05123f3c1b864"
+    },
+    {
+      "id": "sheet-sdf-resilience-guide",
+      "pack": "java-foundations",
+      "unit": "SD7",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:2a04bdab51ce435a7fad37c29181fd0723eaa722d6c9240e2b7f1addb6683fab",
+      "draftHash": "sha256:b9f307ce2e7afd7ba737986f584e5c3c33deba196080e005a0dfb309e541f32e",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:8cfcb7ac481024fb2ce164442bccfba55493d2173c8718dcf7b25485a926dac7"
+    },
+    {
+      "id": "sheet-sdf-regional-guide",
+      "pack": "java-foundations",
+      "unit": "SD7",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromHash": "sha256:2e95537239694822f900b09fd9a73c9218eb77ca8da3e2009024b57f380dbb66",
+      "draftHash": "sha256:f6bf6ed45035dc30f69c858dbc6582979184d5232b050afe66aa692132102379",
+      "change": "Layout only. The choices became a table.",
+      "finalHash": "sha256:b3290ba6ec4f382bd16951800fb66bf244909f0dc2a1ed90d0733de5c175a06b"
+    }
+  ],
+  "historicalItemHashes": {
+    "sheet-sdf-rate-guide@v2": "sha256:af6fd2ebe5765a03a8625aaf4b4ae9cee8735e5719f5d86b8e3acba0b566774b",
+    "sheet-sdf-balance-guide@v2": "sha256:eab2c2aa12de219b76e7de8a91e9c1b7bee822388571d02b892fe26fc8562559",
+    "sheet-sdf-store-guide@v2": "sha256:394f28be748a5a7f3484c1c078a19daf3c746e4ba619468ebadcba6b5767610d",
+    "card-sdf-choices@v1": "sha256:e1e677b03095e5b6f88bb5f0561d0ae5eba42f06ed3ebbef2608700b27f315c4",
+    "check-sd-36@v1": "sha256:7e59325851c1927e7570cfd6452795cb8e88faa5c3f17ef4d4e6d5053d3a40ee",
+    "sheet-sdf-channels-guide@v2": "sha256:11a2c266652dc121a97239986dff7e8ad7130dee50f753343e4b28c3db76bb59",
+    "sheet-sdf-delivery-guide@v2": "sha256:322254ab227986bf86c44b041334042316af01e7d44ff07887b4c8cc860ce99e",
+    "sheet-sdf-publication-guide@v2": "sha256:994a78c316d8fc350e75eb372c8d61bc1aacdfd91ecf1e0bf57f2443b07b2f6d",
+    "sheet-sdf-recovery-guide@v2": "sha256:b4cd9d7c9da5ce647b27cbf33b1be5b4ce053995f24fa017b5e741de57497bf7",
+    "sheet-sdf-quorum-guide@v2": "sha256:1b5ce98b09796368234ee2607b71dd80144b5e8e330a99bd05fcccde5aad5446",
+    "sheet-sdf-time-guide@v2": "sha256:ff28c1548b66f10438bda3081358d76dd3b7ee689961ec716604eeaeb754e58e",
+    "sheet-sdf-resilience-guide@v2": "sha256:2a04bdab51ce435a7fad37c29181fd0723eaa722d6c9240e2b7f1addb6683fab",
+    "sheet-sdf-regional-guide@v2": "sha256:2e95537239694822f900b09fd9a73c9218eb77ca8da3e2009024b57f380dbb66"
+  },
+  "retiredFromTopic": [
+    {
+      "id": "check-sd-17",
+      "replacedBy": "check-sd-230",
+      "topic": "sd-rate-limiting",
+      "replacementTopic": "sd-rate-limiting",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:536b1fe5d769259eb43a2e1b1bf492261ca74eae2a8aa73c051af78316b24dec",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-18",
+      "replacedBy": "check-sd-231",
+      "topic": "sd-rate-limiting",
+      "replacementTopic": "sd-rate-limiting",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:47f763b7ae8bcbed5c1f03d1fddfb88fa425b042896d6e72f410650c86039694",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-20",
+      "replacedBy": "check-sd-232",
+      "topic": "sd-rate-limiting",
+      "replacementTopic": "sd-rate-limiting",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:61e38635339c761081ef62b70ce0b1e3f0fd37837ff1af37e4c51fba37789cb9",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-30",
+      "replacedBy": "check-sd-233",
+      "topic": "sd-load-balancing",
+      "replacementTopic": "sd-load-balancing",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:f2853ac4f6cd8227bdf1c45a0d5690dfb1e0572afc7ecede10469ef60ee8b425",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-32",
+      "replacedBy": "check-sd-234",
+      "topic": "sd-load-balancing",
+      "replacementTopic": "sd-load-balancing",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:e751bb4270036e10026b12a890c41fbc25f017142e8b0ebee2cb848e0362c9a1",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-33",
+      "replacedBy": "check-sd-235",
+      "topic": "sd-load-balancing",
+      "replacementTopic": "sd-load-balancing",
+      "unit": "SD5",
+      "itemVersion": 1,
+      "hash": "sha256:23fbaaa11d7460a8bd5a7d28f28c3fa05673945777dc22bd0034bf7557c3ef1e",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-61",
+      "replacedBy": "check-sd-236",
+      "topic": "sd-messaging-models",
+      "replacementTopic": "sd-messaging-models",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:b287b26cad1dbda56e1a42b0f391b776bdd94f1481c7f08bf496441774f747d1",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-62",
+      "replacedBy": "check-sd-237",
+      "topic": "sd-messaging-models",
+      "replacementTopic": "sd-messaging-models",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:20d9bfa37df93230245c0895cd0cb79a008871f9f6aa70b21ee0021243c58a8e",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-63",
+      "replacedBy": "check-sd-238",
+      "topic": "sd-messaging-models",
+      "replacementTopic": "sd-messaging-models",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:031b0aa3ce1b284f5c6becbe8453ca78971a09a4a3350241b2d02eb85a090de9",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-64",
+      "replacedBy": "check-sd-239",
+      "topic": "sd-messaging-models",
+      "replacementTopic": "sd-messaging-models",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:cf516710ab993b59836cf5b06e959d0210d1eacfffed88f8b29ce59251967f5d",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-67",
+      "replacedBy": "check-sd-240",
+      "topic": "sd-delivery-ordering",
+      "replacementTopic": "sd-delivery-ordering",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:9dc548be82d48c778fa842427bcef9326578910db62c07c6665a9c572424f8b5",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-69",
+      "replacedBy": "check-sd-241",
+      "topic": "sd-delivery-ordering",
+      "replacementTopic": "sd-delivery-ordering",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:bbfa62e014e0413ad2599709f2b09a8e49d5f4d4e5c5069b776833204bdca27d",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-71",
+      "replacedBy": "check-sd-242",
+      "topic": "sd-delivery-ordering",
+      "replacementTopic": "sd-delivery-ordering",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:4559fe43dc04f988afb84378adbc18acd01da5e7e7ea6806fd34088133decd48",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-72",
+      "replacedBy": "check-sd-243",
+      "topic": "sd-delivery-ordering",
+      "replacementTopic": "sd-delivery-ordering",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:46b0d792651e73aa9664f2e2e3b7fadfd00a86eda5074e9b62a601b03c5fdd27",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-75",
+      "replacedBy": "check-sd-244",
+      "topic": "sd-outbox-events",
+      "replacementTopic": "sd-outbox-events",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:200b6188ad28a56548b29ca0e7aa8e1a38cb347e0a439d1744d35dbe9e2983bd",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-76",
+      "replacedBy": "check-sd-245",
+      "topic": "sd-outbox-events",
+      "replacementTopic": "sd-outbox-events",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:c64bb2f21a7cec0b71745f31db68d9472ef7f55ab10bd684519ea9c568f7601f",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-77",
+      "replacedBy": "check-sd-246",
+      "topic": "sd-outbox-events",
+      "replacementTopic": "sd-outbox-events",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:afdb42a8225c1b2a631995ee1d1991b4f2262891c12892084bd7d26bc376a159",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-78",
+      "replacedBy": "check-sd-247",
+      "topic": "sd-outbox-events",
+      "replacementTopic": "sd-outbox-events",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:ca54fdd470063657065e101fffe23ba6c558d5f0dae25c78ba07a5964e8cfa2c",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-79",
+      "replacedBy": "check-sd-248",
+      "topic": "sd-outbox-events",
+      "replacementTopic": "sd-outbox-events",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:4a85253d9787ac45b6ad938bb0b912e613bc03f86c97c03bbea339ec9e3ad3a6",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-81",
+      "replacedBy": "check-sd-249",
+      "topic": "sd-retries-backpressure",
+      "replacementTopic": "sd-retries-backpressure",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:db44f61be415cabb26f289c2b953247b94bc0163a14d2d5676b4fe63678e4024",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-84",
+      "replacedBy": "check-sd-250",
+      "topic": "sd-retries-backpressure",
+      "replacementTopic": "sd-retries-backpressure",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:4e17155f1bc43da26f91d544b1d7c9f71730bfd0a51fc2e63032ba8bab0d5abe",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-85",
+      "replacedBy": "check-sd-251",
+      "topic": "sd-retries-backpressure",
+      "replacementTopic": "sd-retries-backpressure",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:6e73d73e93bc03c6454f8525f25d5934509403272830f4020ef897d8b1cb84dc",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-86",
+      "replacedBy": "check-sd-252",
+      "topic": "sd-retries-backpressure",
+      "replacementTopic": "sd-retries-backpressure",
+      "unit": "SD6",
+      "itemVersion": 1,
+      "hash": "sha256:23ec7978525140ec225afaf7b4d4a679c9dcb35b57d2512399718f4b2a19f915",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-93",
+      "replacedBy": "check-sd-253",
+      "topic": "sd-quorums-consensus",
+      "replacementTopic": "sd-quorums-consensus",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:13edde846dfffb1f97afc12ad2016b09b5eb657029e91b7565eb066e7c6123b3",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-94",
+      "replacedBy": "check-sd-254",
+      "topic": "sd-quorums-consensus",
+      "replacementTopic": "sd-quorums-consensus",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:3a4fb60e4acfe363e7524fa1c0bb22c7357eed7eab32841cea5a2de22f2231e4",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-97",
+      "replacedBy": "check-sd-255",
+      "topic": "sd-quorums-consensus",
+      "replacementTopic": "sd-quorums-consensus",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:946c432fd78cfd76e5343e6cb12dc7cc1fad375ae12984d0e78d8774c6925187",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-98",
+      "replacedBy": "check-sd-256",
+      "topic": "sd-quorums-consensus",
+      "replacementTopic": "sd-quorums-consensus",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:0a982714e11a70ae290ef8412b86225bd2744d13f1c6e489ab15f7a014b6a11b",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-99",
+      "replacedBy": "check-sd-257",
+      "topic": "sd-quorums-consensus",
+      "replacementTopic": "sd-quorums-consensus",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:63251bc4a57e34ad95d460d5da92ae1ceb7a5da4cecc49745a6bc529be4027aa",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-100",
+      "replacedBy": "check-sd-258",
+      "topic": "sd-clocks-failures",
+      "replacementTopic": "sd-clocks-failures",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:c0d5bfe61432aada32579f6cadd7222eb53fdc11f6adabb2cd4b89fedc5879ed",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-101",
+      "replacedBy": "check-sd-259",
+      "topic": "sd-clocks-failures",
+      "replacementTopic": "sd-clocks-failures",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:8256f13c1c1b8a312f1eb9d6099193780dcad6eb66f0c39ece3026f41504fef5",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-102",
+      "replacedBy": "check-sd-260",
+      "topic": "sd-clocks-failures",
+      "replacementTopic": "sd-clocks-failures",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:31f418d1d56c742b8d118a5d526e5ee16d8dff21449c7a48a9eafbef10511165",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-104",
+      "replacedBy": "check-sd-261",
+      "topic": "sd-clocks-failures",
+      "replacementTopic": "sd-clocks-failures",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:9bc47998b37bc568402617bbab8a3d804e93e32e2bc9282e891a58a14bfce089",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-107",
+      "replacedBy": "check-sd-262",
+      "topic": "sd-reliability-patterns",
+      "replacementTopic": "sd-reliability-patterns",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:2c39e863142ba5248a68f2d3229be6f0cc1241a8bb14382960682cd5de6ce52f",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-108",
+      "replacedBy": "check-sd-263",
+      "topic": "sd-reliability-patterns",
+      "replacementTopic": "sd-reliability-patterns",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:99620b658f40ea446912dd6c7ab85da6aea095884d57d8849bfbc85e6da917d0",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-111",
+      "replacedBy": "check-sd-264",
+      "topic": "sd-reliability-patterns",
+      "replacementTopic": "sd-reliability-patterns",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:1b994b96b3c80a087ec0ebf90ac692e14a4c4ddbbb3e8892e94dfc2c9f6da550",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-113",
+      "replacedBy": "check-sd-265",
+      "topic": "sd-reliability-patterns",
+      "replacementTopic": "sd-reliability-patterns",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:b15a55b8d6330b4219a544d97b3c906b32d4fb42ed3a044c8ab1eec74adf9acc",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-114",
+      "replacedBy": "check-sd-266",
+      "topic": "sd-multiregion-dr",
+      "replacementTopic": "sd-multiregion-dr",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:ae4880eadd575b493c6ec1212b6766c58c5758061f15e5552d5fd6473d82967b",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-116",
+      "replacedBy": "check-sd-267",
+      "topic": "sd-multiregion-dr",
+      "replacementTopic": "sd-multiregion-dr",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:44cb3bc28f9eb26332577d16dfdcc9240a82fae8219385c9ae9585e6938ef327",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-117",
+      "replacedBy": "check-sd-268",
+      "topic": "sd-multiregion-dr",
+      "replacementTopic": "sd-multiregion-dr",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:7867831e15162a616c585d2896b9b804050993e9448ed50def0e0d74ace8b09f",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    },
+    {
+      "id": "check-sd-118",
+      "replacedBy": "check-sd-269",
+      "topic": "sd-multiregion-dr",
+      "replacementTopic": "sd-multiregion-dr",
+      "unit": "SD7",
+      "itemVersion": 1,
+      "hash": "sha256:4c30dbeee074b4238bf20d0a2958377d2a2016f4cc7e9356c802a6c88fb41603",
+      "record": "kept in java-recall, unchanged",
+      "answersTransfer": false
+    }
+  ],
+  "movedLinks": [],
+  "retainedPacks": [
+    {
+      "packId": "java-structures-guided",
+      "version": "1.22.0",
+      "canonicalHash": "sha256:1ab3e122eb199818650ba87c05c4deb077548abb345c2a1faab417ee77eff224",
+      "records": 116
+    }
+  ],
+  "counts": {
+    "added": 86,
+    "lessons": 26,
+    "practiceSheets": 12,
+    "guides": 5,
+    "links": 3,
+    "checks": 40,
+    "guidedExercises": 0,
+    "changed": 13,
+    "linksMoved": 0,
+    "removed": 0,
+    "retiredFromTopic": 40,
+    "topicsChanged": 16,
+    "topics": 99,
+    "externalProblemsChanged": 0
+  },
+  "priorPacksToAppend": [
+    {
+      "packId": "java-foundations",
+      "version": "1.39.0",
+      "hash": "sha256:ae5fca985d54762ef42301d7117a5b4afffba34635696138ca7406252e972d54",
+      "refs": "card-complexity@v1 card-arrays@v1 card-strings@v1 card-hash-map@v1 card-stack@v1 card-queue@v1 card-two-pointers@v1 card-sliding-window@v1 sheet-cost@v1 sheet-index@v2 sheet-text@v1 sheet-lookup@v1 sheet-deque@v1 sheet-patterns@v1 practice-running-sum-of-1d-array@v1 practice-move-zeroes@v1 practice-reverse-string@v1 practice-first-unique-character-in-a-string@v1 practice-two-sum@v1 practice-valid-parentheses@v1 practice-implement-queue-using-stacks@v1 practice-two-sum-ii-input-array-is-sorted@v1 practice-minimum-size-subarray-sum@v1 practice-range-sum-query-immutable@v1 resource-search@v1 resource-usfa@v1 resource-usfq@v1 resource-vish@v1 resource-visl@v1 resource-mit@v1 resource-nista@v1 resource-usfl@v1 resource-bs@v1 resource-pre@v1 resource-two@v1 resource-win@v1 resource-str@v1 resource-jdk@v1 resource-sp@v1 resource-pgd@v1 resource-ka@v1 resource-kud@v1 resource-ai@v1 card-linked-list@v1 card-trees@v1 card-bst@v1 card-heap@v1 sheet-list-links@v1 sheet-tree-orders@v1 sheet-heap-selection@v1 resource-31-list@v1 resource-31-tree@v1 resource-31-vt@v1 resource-31-bst@v1 resource-31-vbst@v1 resource-31-pq@v1 resource-31-vheap@v1 practice-reverse-linked-list@v1 practice-middle-of-the-linked-list@v1 practice-linked-list-cycle@v1 practice-merge-two-sorted-lists@v1 practice-remove-nth-node-from-end-of-list@v1 practice-reorder-list@v1 practice-sort-list@v1 practice-reverse-nodes-in-k-group@v1 practice-maximum-depth-of-binary-tree@v1 practice-invert-binary-tree@v1 practice-binary-tree-inorder-traversal@v1 practice-binary-tree-level-order-traversal@v1 practice-binary-tree-right-side-view@v1 practice-lowest-common-ancestor-of-a-binary-tree@v1 practice-build-tree-preorder-inorder@v1 practice-binary-tree-maximum-path-sum@v1 practice-search-in-a-binary-search-tree@v1 practice-minimum-absolute-difference-in-bst@v1 practice-range-sum-of-bst@v1 practice-validate-binary-search-tree@v1 practice-kth-smallest-element-in-a-bst@v1 practice-lowest-common-ancestor-of-a-binary-search-tree@v1 practice-delete-node-in-a-bst@v1 practice-maximum-sum-bst-in-binary-tree@v1 practice-last-stone-weight@v1 practice-kth-largest-element-in-a-stream@v1 practice-kth-largest-element-in-an-array@v1 practice-top-k-frequent-elements@v1 practice-k-closest-points-to-origin@v1 practice-task-scheduler@v1 practice-merge-k-sorted-lists@v1 practice-find-median-from-data-stream@v1 card-graphs@v1 card-union-find@v1 card-trie@v1 card-topological-sort@v1 sheet-graph-walks@v1 sheet-merge-groups@v1 sheet-prefix-index@v1 resource-32-vg@v1 resource-32-g@v1 resource-32-vu@v1 resource-32-uf@v1 resource-32-vi@v1 resource-32-tr@v1 resource-32-vo@v1 resource-32-top@v1 practice-flood-fill@v1 practice-island-perimeter@v1 practice-number-of-islands@v1 practice-max-area-of-island@v1 practice-clone-graph@v1 practice-rotting-oranges@v1 practice-shortest-path-in-binary-matrix@v1 practice-is-graph-bipartite@v1 practice-shortest-bridge@v1 practice-word-ladder@v1 practice-find-if-path-exists-in-graph@v1 practice-number-of-provinces@v1 practice-redundant-connection@v1 practice-accounts-merge@v1 practice-satisfiability-of-equality-equations@v1 practice-most-stones-removed-with-same-row-or-column@v1 practice-similar-string-groups@v1 practice-making-a-large-island@v1 practice-longest-common-prefix@v1 practice-implement-trie-prefix-tree@v1 practice-design-add-and-search-words-data-structure@v1 practice-replace-words@v1 practice-map-sum-pairs@v1 practice-search-suggestions-system@v1 practice-word-search-ii@v1 practice-sum-of-prefix-scores-of-strings@v1 practice-destination-city@v1 practice-course-schedule@v1 practice-course-schedule-ii@v1 practice-find-eventual-safe-states@v1 practice-course-schedule-iv@v1 practice-minimum-height-trees@v1 practice-sort-items-by-groups-respecting-dependencies@v1 practice-build-a-matrix-with-conditions@v1 card-shortest-paths@v1 card-zero-one-bfs@v1 card-bellman-ford@v1 card-path-selection@v1 sheet-shortest-paths@v1 sheet-negative-edges@v1 resource-32b-vd@v1 resource-32b-pq@v1 resource-32b-vz@v1 resource-32b-zo@v1 resource-32b-vbf@v1 resource-32b-bf@v1 resource-32b-vs@v1 resource-32b-dag@v1 practice-shortest-distance-to-a-character@v1 practice-minimum-time-visiting-all-points@v1 practice-network-delay-time@v1 practice-path-with-maximum-probability@v1 practice-number-of-ways-to-arrive-at-destination@v1 practice-minimum-cost-to-convert-string-i@v1 practice-minimum-cost-path-with-edge-reversals@v1 practice-path-with-minimum-effort@v1 practice-find-minimum-time-to-reach-last-room-i@v1 practice-find-minimum-time-to-reach-last-room-ii@v1 practice-shortest-path-with-alternating-colors@v1 practice-find-a-safe-walk-through-a-grid@v1 practice-swim-in-rising-water@v1 practice-minimum-obstacle-removal-to-reach-corner@v1 practice-minimum-cost-to-make-at-least-one-valid-path-in-a-grid@v1 practice-reachable-nodes-in-subdivided-graph@v1 practice-minimum-time-to-visit-a-cell-in-a-grid@v1 practice-minimum-weighted-subgraph-with-the-required-paths@v1 practice-design-graph-with-shortest-path-calculator@v1 practice-min-cost-climbing-stairs@v1 practice-shortest-distance-after-road-addition-queries-i@v1 practice-minimum-path-sum@v1 practice-triangle@v1 practice-minimum-falling-path-sum@v1 practice-cheapest-flights-within-k-stops@v1 practice-shortest-path-in-a-grid-with-obstacles-elimination@v1 practice-minimum-cost-to-reach-destination-in-time@v1 practice-minimum-falling-path-sum-ii@v1 card-recursion@v1 card-backtracking@v1 card-pruning-and-duplicates@v1 sheet-recursion@v1 sheet-backtracking@v1 resource-33a-vr@v1 resource-33a-r@v1 resource-33a-j@v1 resource-33a-vb@v1 resource-33a-br@v1 resource-33a-b@v1 practice-remove-linked-list-elements@v1 practice-same-tree@v1 practice-symmetric-tree@v1 practice-path-sum@v1 practice-powx-n@v1 practice-construct-quad-tree@v1 practice-different-ways-to-add-parentheses@v1 practice-serialize-and-deserialize-binary-tree@v1 practice-binary-watch@v1 practice-sum-of-all-subset-xor-totals@v1 practice-subsets@v1 practice-combinations@v1 practice-permutations@v1 practice-subsets-ii@v1 practice-permutations-ii@v1 practice-combination-sum-ii@v1 practice-letter-combinations-of-a-phone-number@v1 practice-generate-parentheses@v1 practice-palindrome-partitioning@v1 practice-word-search@v1 practice-n-queens@v1 practice-sudoku-solver@v1 card-dynamic-programming@v1 card-dp-evaluation@v1 card-dp-linear@v1 card-dp-grid@v1 sheet-dynamic-programming@v1 sheet-dp-linear@v1 sheet-dp-grid@v1 resource-33b-mit@v1 resource-33b-v2@v1 resource-33b-v1@v1 resource-33b-cp@v1 resource-33b-kad@v1 resource-33b-dsv@v1 resource-33b-grid@v1 practice-fibonacci-number@v1 practice-climbing-stairs@v1 practice-n-th-tribonacci-number@v1 practice-get-maximum-in-generated-array@v1 practice-house-robber@v1 practice-house-robber-ii@v1 practice-delete-and-earn@v1 practice-count-number-of-ways-to-place-houses@v1 practice-maximum-subarray@v1 practice-maximum-product-subarray@v1 practice-maximum-sum-circular-subarray@v1 practice-partition-array-for-maximum-sum@v1 practice-minimum-cost-for-tickets@v1 practice-solving-questions-with-brainpower@v1 practice-minimum-cost-to-split-an-array@v1 practice-create-grid-with-exactly-one-path@v1 practice-unique-paths@v1 practice-unique-paths-ii@v1 practice-minimum-path-cost-in-a-grid@v1 practice-maximum-number-of-moves-in-a-grid@v1 practice-count-square-submatrices-with-all-ones@v1 practice-maximal-square@v1 practice-maximum-non-negative-product-in-a-matrix@v1 practice-out-of-boundary-paths@v1 practice-maximum-number-of-points-with-cost@v1 practice-dungeon-game@v1 practice-number-of-paths-with-max-score@v1 practice-paths-in-matrix-whose-sum-is-divisible-by-k@v1 practice-cherry-pickup-ii@v1 card-knapsack-state@v1 card-knapsack-subsets@v1 card-knapsack-coins@v1 card-knapsack-order@v1 sheet-knapsack-guide@v1 sheet-knapsack-methods@v1 sheet-knapsack-traces@v1 resource-33c-cp@v1 resource-33c-vf@v1 resource-33c-grid@v1 resource-33c-vs@v1 resource-33c-notes@v1 practice-distribute-candies-among-children-i@v1 practice-check-if-number-is-a-sum-of-powers-of-three@v1 practice-partition-equal-subset-sum@v1 practice-last-stone-weight-ii@v1 practice-ways-to-express-an-integer-as-sum-of-powers@v1 practice-target-sum@v1 practice-ones-and-zeroes@v1 practice-coin-change@v1 practice-coin-change-ii@v1 practice-combination-sum-iv@v1 practice-perfect-squares@v1 practice-number-of-dice-rolls-with-target-sum@v1 practice-closest-dessert-cost@v1 practice-maximum-total-reward-using-operations-i@v1 practice-shopping-offers@v1 practice-maximum-value-of-k-coins-from-piles@v1 practice-profitable-schemes@v1 practice-number-of-ways-to-earn-points@v1 practice-count-of-sub-multisets-with-bounded-sum@v1 practice-painting-the-walls@v1 practice-number-of-great-partitions@v1 practice-split-array-with-same-average@v1 practice-tallest-billboard@v1 card-string-state@v1 card-string-recover@v1 card-string-ends@v1 card-string-break@v1 sheet-string-states@v1 sheet-string-java@v1 sheet-string-traces@v1 resource-33d-vf@v1 resource-33d-mit@v1 resource-33d-notes@v1 resource-33d-cp@v1 resource-33d-wb@v1 resource-33d-wv@v1 resource-33d-java@v1 practice-is-subsequence@v1 practice-longest-continuous-increasing-subsequence@v1 practice-longest-common-subsequence@v1 practice-uncrossed-lines@v1 practice-maximum-length-of-repeated-subarray@v1 practice-delete-operation-for-two-strings@v1 practice-minimum-ascii-delete-sum-for-two-strings@v1 practice-edit-distance@v1 practice-longest-increasing-subsequence@v1 practice-number-of-longest-increasing-subsequence@v1 practice-largest-divisible-subset@v1 practice-longest-string-chain@v1 practice-longest-arithmetic-subsequence@v1 practice-longest-arithmetic-subsequence-of-given-difference@v1 practice-length-of-longest-fibonacci-subsequence@v1 practice-longest-palindromic-substring@v1 practice-palindromic-substrings@v1 practice-longest-palindromic-subsequence@v1 practice-interleaving-string@v1 practice-word-break@v1 practice-extra-characters-in-a-string@v1 practice-minimum-insertion-steps-to-make-a-string-palindrome@v1 practice-distinct-subsequences@v1 practice-shortest-common-supersequence@v1 practice-russian-doll-envelopes@v1 practice-maximum-height-by-stacking-cuboids@v1 practice-minimum-number-of-removals-to-make-mountain-array@v1 practice-find-the-longest-valid-obstacle-course-at-each-position@v1 practice-concatenated-words@v1 card-greedy-proof@v1 card-greedy-heap@v1 card-selection-compare@v1 card-selection-budget@v1 sheet-greedy-proof@v1 sheet-greedy-java@v1 sheet-algorithm-selection@v1 resource-33e-sched@v1 resource-33e-cmp@v1 resource-33e-bt@v1 practice-assign-cookies@v1 practice-can-place-flowers@v1 practice-lemonade-change@v1 practice-maximum-units-on-a-truck@v1 practice-minimum-number-of-moves-to-seat-everyone@v1 practice-non-overlapping-intervals@v1 practice-minimum-number-of-arrows-to-burst-balloons@v1 practice-partition-labels@v1 practice-jump-game@v1 practice-jump-game-ii@v1 practice-gas-station@v1 practice-best-time-to-buy-and-sell-stock-ii@v1 practice-reorganize-string@v1 practice-queue-reconstruction-by-height@v1 practice-two-city-scheduling@v1 practice-hand-of-straights@v1 practice-boats-to-save-people@v1 practice-furthest-building-you-can-reach@v1 practice-course-schedule-iii@v1 practice-ipo@v1 practice-candy@v1 practice-minimum-number-of-refueling-stops@v1 practice-best-time-to-buy-and-sell-stock@v1 practice-pascals-triangle@v1 practice-combination-sum@v1 practice-restore-ip-addresses@v1 practice-matchsticks-to-square@v1 practice-decode-ways@v1 practice-maximum-profit-in-job-scheduling@v1 practice-n-queens-ii@v1 card-search-invariant@v1 card-search-shape@v1 card-answer-predicate@v1 card-answer-validation@v1 sheet-search-templates@v1 sheet-search-signals@v1 sheet-answer-design@v1 resource-34a-col@v1 resource-34a-mit@v1 resource-34a-cp@v1 resource-34a-math@v1 practice-binary-search@v1 practice-search-insert-position@v1 practice-sqrtx@v1 practice-valid-perfect-square@v1 practice-find-smallest-letter-greater-than-target@v1 practice-guess-number-higher-or-lower@v1 practice-find-first-and-last-position-of-element-in-sorted-array@v1 practice-find-k-closest-elements@v1 practice-single-element-in-a-sorted-array@v1 practice-find-peak-element@v1 practice-peak-index-in-a-mountain-array@v1 practice-search-in-rotated-sorted-array@v1 practice-search-in-rotated-sorted-array-ii@v1 practice-find-minimum-in-rotated-sorted-array@v1 practice-search-a-2d-matrix@v1 practice-search-a-2d-matrix-ii@v1 practice-time-based-key-value-store@v1 practice-find-minimum-in-rotated-sorted-array-ii@v1 practice-find-in-mountain-array@v1 practice-median-of-two-sorted-arrays@v1 practice-first-bad-version@v1 practice-count-negative-numbers-in-a-sorted-matrix@v1 practice-capacity-to-ship-packages-within-d-days@v1 practice-koko-eating-bananas@v1 practice-find-the-smallest-divisor-given-a-threshold@v1 practice-minimum-number-of-days-to-make-m-bouquets@v1 practice-minimum-time-to-complete-trips@v1 practice-magnetic-force-between-two-balls@v1 practice-kth-smallest-element-in-a-sorted-matrix@v1 practice-split-array-largest-sum@v1 practice-kth-smallest-number-in-multiplication-table@v1 practice-find-k-th-smallest-pair-distance@v1 card-sort-choice@v1 card-sort-order@v1 sheet-sort-java@v1 card-interval-merge@v1 card-interval-sweep@v1 sheet-interval-ops@v1 sheet-sweep-java@v1 resource-34b-vis@v1 resource-34b-ods@v1 resource-34b-list@v1 resource-34b-book@v1 resource-34b-tree@v1 practice-merge-sorted-array@v1 practice-relative-sort-array@v1 practice-sort-array-by-parity@v1 practice-sort-the-people@v1 practice-sort-colors@v1 practice-sort-an-array@v1 practice-largest-number@v1 practice-sort-characters-by-frequency@v1 practice-h-index@v1 practice-wiggle-sort-ii@v1 practice-sort-the-jumbled-numbers@v1 practice-maximum-gap@v1 practice-count-of-smaller-numbers-after-self@v1 practice-reverse-pairs@v1 practice-determine-if-two-events-have-conflict@v1 practice-number-of-students-doing-homework-at-a-given-time@v1 practice-check-if-all-the-integers-in-a-range-are-covered@v1 practice-merge-intervals@v1 practice-insert-interval@v1 practice-interval-list-intersections@v1 practice-remove-covered-intervals@v1 practice-my-calendar-i@v1 practice-car-pooling@v1 practice-divide-intervals-into-minimum-number-of-groups@v1 practice-my-calendar-ii@v1 practice-corporate-flight-bookings@v1 practice-meeting-rooms-iii@v1 practice-my-calendar-iii@v1 practice-minimum-interval-to-include-each-query@v1 practice-the-skyline-problem@v1 practice-data-stream-as-disjoint-intervals@v1 practice-number-of-flowers-in-full-bloom@v1 card-mono-neighbor@v1 card-mono-ownership@v1 card-mono-basin@v1 card-mono-window@v1 sheet-mono-java@v1 sheet-mono-select@v1 sheet-mono-traces@v1 resource-34c-vis@v1 resource-34c-us@v1 resource-34c-sw@v1 resource-34c-mit@v1 resource-34c-dq@v1 resource-34c-ad@v1 practice-next-greater-element-i@v1 practice-final-prices-with-a-special-discount-in-a-shop@v1 practice-daily-temperatures@v1 practice-online-stock-span@v1 practice-next-greater-element-ii@v1 practice-car-fleet@v1 practice-remove-k-digits@v1 practice-remove-duplicate-letters@v1 practice-sum-of-subarray-minimums@v1 practice-sum-of-subarray-ranges@v1 practice-132-pattern@v1 practice-longest-continuous-subarray-limit@v1 practice-jump-game-vi@v1 practice-find-the-most-competitive-subsequence@v1 practice-maximum-width-ramp@v1 practice-steps-to-make-array-non-decreasing@v1 practice-longest-well-performing-interval@v1 practice-largest-rectangle-in-histogram@v1 practice-maximal-rectangle@v1 practice-trapping-rain-water@v1 practice-sliding-window-maximum@v1 practice-constrained-subsequence-sum@v1 practice-shortest-subarray-with-sum-at-least-k@v1 practice-number-of-visible-people-in-a-queue@v1 practice-sum-of-total-strength-of-wizards@v1 practice-maximum-score-of-a-good-subarray@v1 card-bit-width@v1 card-bit-patterns@v1 card-bit-xor@v1 card-bit-subsets@v1 sheet-bit-java@v1 sheet-bit-api@v1 sheet-bit-select@v1 resource-34d-vis@v1 resource-34d-book@v1 resource-34d-j15@v1 resource-34d-integer@v1 resource-34d-bitset@v1 practice-number-of-1-bits@v1 practice-power-of-two@v1 practice-power-of-four@v1 practice-counting-bits@v1 practice-hamming-distance@v1 practice-binary-number-with-alternating-bits@v1 practice-complement-of-base-10-integer@v1 practice-single-number@v1 practice-missing-number@v1 practice-reverse-bits@v1 practice-find-the-difference@v1 practice-sum-of-two-integers@v1 practice-bitwise-and-of-numbers-range@v1 practice-single-number-ii@v1 practice-single-number-iii@v1 practice-total-hamming-distance@v1 practice-gray-code@v1 practice-maximum-product-of-word-lengths@v1 practice-utf-8-validation@v1 practice-minimum-flips-to-make-a-or-b-equal-to-c@v1 practice-maximum-xor-of-two-numbers-in-an-array@v1 practice-xor-queries-of-a-subarray@v1 practice-divide-two-integers@v1 practice-minimize-xor@v1 practice-maximum-number-of-achievable-transfer-requests@v1 practice-number-of-valid-words-for-each-puzzle@v1 card-c-extent@v1 card-c-device@v1 card-c-ownership@v1 sheet-c-review@v1 sheet-c-interview@v1 resource-c-std@v1 resource-c-alloc@v1 resource-c-vol@v1 resource-c-mmio@v1 resource-c-asan@v1 resource-c-msan@v1 practice-design-circular-queue@v1 practice-string-compression@v1 card-cpp-value@v1 card-cpp-move@v1 card-cpp-borrow@v1 sheet-cpp-guide@v1 sheet-cpp-interview@v1 resource-cpp-std@v1 resource-cpp-guide@v1 resource-cpp-abi@v1 resource-cpp-asan@v1 resource-cpp-java@v1 practice-remove-element@v1 practice-lru-cache@v1 card-os-execution@v1 card-os-mapping@v1 card-os-lifecycle@v1 sheet-os-guide@v1 sheet-os-interview@v1 card-arch-execute@v1 card-arch-cache@v1 card-arch-sharing@v1 sheet-arch-guide@v1 sheet-arch-interview@v1 resource-os-ost@v1 resource-os-man@v1 resource-os-pipe@v1 resource-os-mm@v1 resource-os-sig@v1 resource-os-std@v1 resource-arch-cpu@v1 resource-arch-mit@v1 resource-arch-parallel@v1 resource-arch-intel@v1 resource-arch-bar@v1 resource-arch-dma@v1 practice-single-threaded-cpu@v1 practice-transpose-matrix@v1 card-conc-invariant@v1 card-conc-queue@v1 card-conc-progress@v1 sheet-conc-guide@v1 sheet-conc-interview@v1 card-net-stack@v1 card-net-frame@v1 card-net-server@v1 sheet-net-guide@v1 sheet-net-interview@v1 resource-conc-pos@v1 resource-conc-c@v1 resource-conc-cpp@v1 resource-conc-java@v1 resource-conc-util@v1 resource-conc-ost@v1 resource-net-r9293@v1 resource-net-r5681@v1 resource-net-man@v1 resource-net-tcp@v1 resource-net-epoll@v1 resource-net-rfc@v1 practice-print-in-order@v1 practice-validate-ip-address@v1 card-dbg-loop@v1 card-dbg-build@v1 card-dbg-profile@v1 sheet-dbg-guide@v1 sheet-dbg-interview@v1 card-gpu-launch@v1 card-gpu-memory@v1 card-gpu-patterns@v1 sheet-gpu-guide@v1 sheet-gpu-interview@v1 resource-dbg-gdb@v1 resource-dbg-lldb@v1 resource-dbg-asan@v1 resource-dbg-make@v1 resource-dbg-cmake@v1 resource-dbg-flame@v1 resource-gpu-gpu@v1 resource-gpu-best@v1 resource-gpu-hip@v1 resource-gpu-cl@v1 resource-gpu-scan@v1 resource-gpu-roof@v1 card-jvm-export@v1 card-jvm-resident@v1 card-jvm-value@v1 sheet-jvm-guide@v2 sheet-jvm-interview@v1 card-jcol-index@v1 card-jcol-edit@v1 card-jcol-rank@v1 sheet-jcol-guide@v2 sheet-jcol-interview@v1 resource-jvm-close@v1 resource-jvm-io@v1 resource-jvm-gc@v1 resource-jvm-diag@v1 resource-jcol-map@v1 resource-jcol-linkedhashmap@v1 resource-jcol-treeset@v1 resource-jcol-sequencedcollection@v1 card-jcon-publish@v1 card-jcon-drain@v1 card-jcon-stalls@v1 card-test-seams@v1 card-test-signal@v1 sheet-jcon-guide@v1 sheet-test-guide@v1 sheet-jcon-interview@v1 sheet-test-interview@v1 resource-jcon-pool@v1 resource-jcon-stages@v1 resource-jcon-condition@v1 resource-jcon-virtual@v1 resource-test-junit@v1 resource-test-mockito@v1 resource-test-pit@v1 resource-test-jqwik@v1 card-api-contract@v1 card-api-replay@v1 card-api-population@v1 card-spr-graph@v1 card-spr-proxy@v1 card-spr-commit@v1 sheet-api-guide@v1 sheet-spr-guide@v1 sheet-api-interview@v1 sheet-spr-interview@v1 resource-api-semantics@v1 resource-api-problems@v1 resource-api-key@v1 resource-api-graphql@v1 resource-spr-core@v1 resource-spr-transactions@v1 resource-spr-boot@v1 resource-spr-operations@v1 card-sdf-promise@v1 card-sdf-steer@v1 card-sdf-volume@v1 card-sdf-budget@v1 card-sdf-trace@v1 card-sdf-access@v1 sheet-sdf-guide@v3 sheet-sdf-math@v2 sheet-sdf-path@v2 sheet-sdf-interview@v2 resource-sdf-objectives@v1 resource-sdf-sizing@v1 resource-sdf-monitoring@v1 resource-sdf-tail@v1 resource-sdf-availability@v1 resource-sdf-deadlines@v1 resource-sdf-traces@v1 resource-sdf-model@v1 card-sdf-windows@v1 card-sdf-bucket@v1 card-sdf-quota@v1 sheet-sdf-rate-guide@v2 sheet-sdf-rate-interview@v2 card-sdf-freshness@v1 card-sdf-herd@v1 card-sdf-edge@v2 sheet-sdf-cache-guide@v3 sheet-sdf-cache-interview@v3 card-sdf-routing@v1 card-sdf-choices@v1 card-sdf-capacity@v1 sheet-sdf-balance-guide@v2 sheet-sdf-balance-interview@v2 resource-sdf-meter@v1 resource-sdf-counters@v1 resource-sdf-atomic@v1 resource-sdf-overload@v1 resource-sdf-leases@v1 resource-sdf-ring@v1 resource-sdf-eviction@v1 resource-sdf-cache-practice@v1 resource-sdf-choices@v1 resource-sdf-datacenter@v1 resource-sdf-frontend@v1 resource-sdf-probes@v1 card-sdf-authority@v1 card-sdf-shape@v1 card-sdf-rebuild@v1 sheet-sdf-store-guide@v2 sheet-sdf-store-interview@v2 card-sdf-wal@v1 card-sdf-pages@v1 card-sdf-runs@v1 card-sdf-indexes@v1 sheet-sdf-engine-guide@v3 sheet-sdf-engine-interview@v2 card-sdf-skew@v1 card-sdf-scatter@v1 card-sdf-move@v2 sheet-sdf-partition-guide@v3 sheet-sdf-partition-interview@v2 card-sdf-replicas@v1 card-sdf-lag@v1 card-sdf-restore@v1 sheet-sdf-replica-guide@v3 sheet-sdf-replica-interview@v2 resource-sdf-models@v1 resource-sdf-bigtable@v1 resource-sdf-projection@v1 resource-sdf-object@v1 resource-sdf-lsm@v1 resource-sdf-cstore@v1 resource-sdf-bloom@v1 resource-sdf-sstable@v1 resource-sdf-shards@v1 resource-sdf-stripes@v1 resource-sdf-hotspot@v1 resource-sdf-slots@v1 resource-sdf-dynamo@v1 resource-sdf-standby@v1 resource-sdf-pitr@v1 resource-sdf-leadership@v1 card-sdf-channels@v1 card-sdf-receipts@v1 card-sdf-envelope@v1 sheet-sdf-channels-guide@v2 sheet-sdf-channels-interview@v2 card-sdf-path@v1 card-sdf-order@v1 card-sdf-checkpoint@v1 card-sdf-dedupe@v1 sheet-sdf-delivery-guide@v2 sheet-sdf-delivery-interview@v2 card-sdf-intent@v1 card-sdf-relay@v1 card-sdf-receiver@v1 sheet-sdf-publication-guide@v2 sheet-sdf-publication-interview@v2 card-sdf-amplification@v1 card-sdf-quarantine@v1 card-sdf-headroom@v1 sheet-sdf-recovery-guide@v2 sheet-sdf-recovery-interview@v2 resource-sdf-competing@v1 resource-sdf-claim@v1 resource-sdf-visibility@v1 resource-sdf-log-essay@v1 resource-sdf-confirms@v1 resource-sdf-log-boundary@v1 resource-sdf-processed@v1 resource-sdf-repeat@v1 resource-sdf-outbox@v1 resource-sdf-polling@v1 resource-sdf-tailing@v1 resource-sdf-event-meaning@v1 resource-sdf-dead-letter@v1 resource-sdf-queue-age@v1 resource-sdf-jitter@v1 resource-sdf-leveling@v1 card-sdf-histories@v1 card-sdf-session-floor@v1 card-sdf-partition-choice@v1 sheet-sdf-visibility-guide@v3 sheet-sdf-visibility-interview@v2 card-sdf-intersection@v1 card-sdf-term@v1 card-sdf-fence@v1 sheet-sdf-quorum-guide@v2 sheet-sdf-quorum-interview@v2 card-sdf-wall-time@v1 card-sdf-causal-trace@v1 card-sdf-silence@v1 sheet-sdf-time-guide@v2 sheet-sdf-time-interview@v2 card-sdf-call-budget@v1 card-sdf-isolate@v1 card-sdf-cascade@v1 card-sdf-compensate@v1 sheet-sdf-resilience-guide@v2 sheet-sdf-resilience-interview@v2 card-sdf-regions@v1 card-sdf-cutover@v1 card-sdf-rehearsal@v1 sheet-sdf-regional-guide@v2 sheet-sdf-regional-interview@v2 resource-sdf-real-time@v1 resource-sdf-sessions@v1 resource-sdf-cap-paper@v1 resource-sdf-pacelc@v1 resource-sdf-replica-set@v1 resource-sdf-watch-scope@v1 resource-sdf-stale-holder@v1 resource-sdf-agreement@v1 resource-sdf-logical@v1 resource-sdf-distributed-time@v1 resource-sdf-uncertainty@v1 resource-sdf-detectors@v1 resource-sdf-load-control@v1 resource-sdf-remedies@v1 resource-sdf-metastability@v1 resource-sdf-trial@v1 resource-sdf-dr-options@v1 resource-sdf-recovery-objectives@v1 resource-sdf-static-stability@v1 resource-sdf-game-day@v1 card-sds-link-scope@v1 card-sds-link-load@v1 card-sds-link-contract@v1 card-sds-link-design@v1 card-sds-link-incident@v1 card-sds-link-walk@v1 sheet-sds-link-guide@v2 sheet-sds-link-interview@v2 sheet-sds-link-practice@v2 sheet-sds-link-mistakes@v2 card-sds-limit-scope@v1 card-sds-limit-load@v1 card-sds-limit-contract@v1 card-sds-limit-design@v1 card-sds-limit-incident@v1 card-sds-limit-walk@v1 sheet-sds-limit-guide@v2 sheet-sds-limit-interview@v2 sheet-sds-limit-practice@v2 sheet-sds-limit-mistakes@v2 card-sds-feed-scope@v1 card-sds-feed-load@v1 card-sds-feed-contract@v1 card-sds-feed-design@v1 card-sds-feed-incident@v1 card-sds-feed-walk@v1 sheet-sds-feed-guide@v2 sheet-sds-feed-interview@v2 sheet-sds-feed-practice@v2 sheet-sds-feed-mistakes@v2 resource-sds-mapping@v1 resource-sds-targets@v1 resource-sds-ranges@v1 resource-sds-uri@v1 resource-sds-shared-limit@v1 resource-sds-local-limit@v1 resource-sds-decision-errors@v1 resource-sds-rule-versions@v1 resource-sds-inboxes@v1 resource-sds-feed-view@v1 resource-sds-page-order@v1 resource-sds-tuple@v1 card-sds-chat-scope@v1 card-sds-chat-load@v1 card-sds-chat-contract@v1 card-sds-chat-design@v1 card-sds-chat-incident@v1 card-sds-chat-walk@v1 sheet-sds-chat-guide@v2 sheet-sds-chat-interview@v2 sheet-sds-chat-practice@v2 sheet-sds-chat-mistakes@v2 card-sds-notify-scope@v1 card-sds-notify-load@v1 card-sds-notify-contract@v1 card-sds-notify-design@v1 card-sds-notify-incident@v1 card-sds-notify-walk@v1 sheet-sds-notify-guide@v2 sheet-sds-notify-interview@v2 sheet-sds-notify-practice@v2 sheet-sds-notify-mistakes@v2 card-sds-sync-scope@v1 card-sds-sync-load@v1 card-sds-sync-contract@v1 card-sds-sync-design@v1 card-sds-sync-incident@v1 card-sds-sync-walk@v1 sheet-sds-sync-guide@v2 sheet-sds-sync-interview@v2 sheet-sds-sync-practice@v2 sheet-sds-sync-mistakes@v2 resource-sds-chat-duplex@v1 resource-sds-chat-stream@v1 resource-sds-chat-history@v1 resource-sds-chat-session@v1 resource-sds-notify-push@v1 resource-sds-notify-binding@v1 resource-sds-notify-optout@v1 resource-sds-notify-pacing@v1 resource-sds-sync-resume@v1 resource-sds-sync-grants@v1 resource-sds-sync-scan@v1 resource-sds-sync-versions@v1 card-sds-search-scope@v1 card-sds-search-load@v1 card-sds-search-contract@v1 card-sds-search-design@v1 card-sds-search-incident@v1 card-sds-search-walk@v1 sheet-sds-search-guide@v2 sheet-sds-search-interview@v2 sheet-sds-search-practice@v2 sheet-sds-search-mistakes@v2 card-sds-pay-scope@v1 card-sds-pay-load@v1 card-sds-pay-contract@v1 card-sds-pay-design@v1 card-sds-pay-incident@v1 card-sds-pay-walk@v1 sheet-sds-pay-guide@v2 sheet-sds-pay-interview@v2 sheet-sds-pay-practice@v2 sheet-sds-pay-mistakes@v2 card-sds-ride-scope@v1 card-sds-ride-load@v1 card-sds-ride-contract@v1 card-sds-ride-design@v1 card-sds-ride-incident@v1 card-sds-ride-walk@v1 sheet-sds-ride-guide@v2 sheet-sds-ride-interview@v2 sheet-sds-ride-practice@v2 sheet-sds-ride-mistakes@v2 card-sds-metrics-scope@v1 card-sds-metrics-load@v1 card-sds-metrics-contract@v1 card-sds-metrics-design@v1 card-sds-metrics-incident@v1 card-sds-metrics-walk@v1 sheet-sds-metrics-guide@v2 sheet-sds-metrics-interview@v2 sheet-sds-metrics-practice@v2 sheet-sds-metrics-mistakes@v2 resource-sds-search-text@v1 resource-sds-search-refresh@v1 resource-sds-search-alias@v1 resource-sds-search-rank@v1 resource-sds-pay-journal@v1 resource-sds-pay-retry@v1 resource-sds-pay-callback@v1 resource-sds-pay-hold@v1 resource-sds-ride-neighbors@v1 resource-sds-ride-distance@v1 resource-sds-ride-assignment@v1 resource-sds-ride-privacy@v1 resource-sds-metrics-labels@v1 resource-sds-metrics-rules@v1 resource-sds-metrics-time@v1 resource-sds-metrics-sampling@v1 card-lld-compose-1@v1 card-lld-compose-2@v1 card-lld-compose-3@v1 card-lld-compose-4@v1 card-lld-compose-5@v1 sheet-lld-compose-guide@v2 sheet-lld-compose-interview@v2 sheet-lld-compose-lab@v2 card-lld-solid-1@v1 card-lld-solid-2@v1 card-lld-solid-3@v1 card-lld-solid-4@v1 card-lld-solid-5@v1 sheet-lld-solid-guide@v2 sheet-lld-solid-interview@v2 sheet-lld-solid-lab@v2 card-lld-roles-1@v1 card-lld-roles-2@v1 card-lld-roles-3@v1 card-lld-roles-4@v1 card-lld-roles-5@v1 sheet-lld-roles-guide@v2 sheet-lld-roles-interview@v2 sheet-lld-roles-lab@v2 card-lld-patterns-1@v1 card-lld-patterns-2@v1 card-lld-patterns-3@v1 card-lld-patterns-4@v1 card-lld-patterns-5@v1 sheet-lld-patterns-guide@v2 sheet-lld-patterns-interview@v2 sheet-lld-patterns-lab@v2 card-lld-contract-1@v1 card-lld-contract-2@v1 card-lld-contract-3@v1 card-lld-contract-4@v1 card-lld-contract-5@v1 sheet-lld-contract-guide@v2 sheet-lld-contract-interview@v2 sheet-lld-contract-lab@v2 card-lld-inject-1@v1 card-lld-inject-2@v1 card-lld-inject-3@v1 card-lld-inject-4@v1 card-lld-inject-5@v1 sheet-lld-inject-guide@v2 sheet-lld-inject-interview@v2 sheet-lld-inject-lab@v2 resource-lld-compose-interfaces@v1 resource-lld-compose-construction@v1 resource-lld-compose-sealed@v1 resource-lld-compose-switch@v1 resource-lld-solid-tell@v1 resource-lld-solid-domain@v1 resource-lld-solid-layers@v1 resource-lld-solid-packages@v1 resource-lld-roles-access@v1 resource-lld-roles-iterable@v1 resource-lld-roles-collection@v1 resource-lld-roles-predicate@v1 resource-lld-patterns-function@v1 resource-lld-patterns-consumer@v1 resource-lld-patterns-proxy@v1 resource-lld-patterns-supplier@v1 resource-lld-contract-objects@v1 resource-lld-contract-throwable@v1 resource-lld-contract-ordering@v1 resource-lld-contract-binary@v1 resource-lld-inject-wiring@v1 resource-lld-inject-extract@v1 resource-lld-inject-replace@v1 resource-lld-inject-parameters@v1 card-lld-parking-1@v1 card-lld-parking-2@v1 card-lld-parking-3@v1 card-lld-parking-4@v2 card-lld-parking-5@v1 card-lld-parking-6@v1 sheet-lld-parking-guide@v2 sheet-lld-parking-interview@v2 sheet-lld-parking-practice@v2 sheet-lld-parking-mistakes@v2 card-lld-vend-1@v1 card-lld-vend-2@v1 card-lld-vend-3@v1 card-lld-vend-4@v1 card-lld-vend-5@v1 card-lld-vend-6@v1 sheet-lld-vend-guide@v2 sheet-lld-vend-interview@v2 sheet-lld-vend-practice@v2 sheet-lld-vend-mistakes@v2 card-lld-locks-1@v1 card-lld-locks-2@v1 card-lld-locks-3@v1 card-lld-locks-4@v1 card-lld-locks-5@v1 sheet-lld-locks-guide@v2 sheet-lld-locks-interview@v2 sheet-lld-locks-lab@v2 card-lld-stock-1@v1 card-lld-stock-2@v1 card-lld-stock-3@v1 card-lld-stock-4@v1 card-lld-stock-5@v1 card-lld-stock-6@v1 sheet-lld-stock-guide@v2 sheet-lld-stock-interview@v2 sheet-lld-stock-practice@v2 sheet-lld-stock-mistakes@v2 card-lld-tasks-1@v1 card-lld-tasks-2@v1 card-lld-tasks-3@v1 card-lld-tasks-4@v1 card-lld-tasks-5@v1 card-lld-tasks-6@v1 sheet-lld-tasks-guide@v2 sheet-lld-tasks-interview@v2 sheet-lld-tasks-practice@v2 sheet-lld-tasks-mistakes@v2 resource-lld-parking-instant@v1 resource-lld-parking-duration@v1 resource-lld-parking-set@v1 resource-lld-parking-clock@v1 resource-lld-vend-enum@v1 resource-lld-vend-guard@v1 resource-lld-vend-overflow@v1 resource-lld-vend-optional@v1 resource-lld-locks-latch@v1 resource-lld-locks-barrier@v1 resource-lld-locks-stamps@v1 resource-lld-locks-lock@v1 resource-lld-stock-reference@v1 resource-lld-stock-map@v1 resource-lld-stock-readers@v1 resource-lld-stock-units@v1 resource-lld-tasks-queue@v1 resource-lld-tasks-scheduled@v1 resource-lld-tasks-factory@v1 resource-lld-tasks-rejection@v1 card-db-query-1@v1 card-db-query-2@v1 card-db-query-3@v1 card-db-query-4@v1 card-db-query-5@v1 sheet-db-query-guide@v2 sheet-db-query-interview@v2 sheet-db-query-lab@v2 sheet-db-query-answers@v2 card-db-subq-1@v1 card-db-subq-2@v1 card-db-subq-3@v1 card-db-subq-4@v1 card-db-subq-5@v1 sheet-db-subq-guide@v2 sheet-db-subq-interview@v2 sheet-db-subq-lab@v2 sheet-db-subq-answers@v2 card-db-window-1@v1 card-db-window-2@v1 card-db-window-3@v1 card-db-window-4@v1 card-db-window-5@v1 sheet-db-window-guide@v2 sheet-db-window-interview@v2 sheet-db-window-lab@v2 sheet-db-window-answers@v2 card-db-schema-1@v1 card-db-schema-2@v1 card-db-schema-3@v1 card-db-schema-4@v1 card-db-schema-5@v1 sheet-db-schema-guide@v2 sheet-db-schema-interview@v2 sheet-db-schema-lab@v2 sheet-db-schema-answers@v2 card-db-txn-1@v1 card-db-txn-2@v1 card-db-txn-3@v1 card-db-txn-4@v1 card-db-txn-5@v1 sheet-db-txn-guide@v2 sheet-db-txn-interview@v2 sheet-db-txn-lab@v2 sheet-db-txn-answers@v2 card-db-index-1@v1 card-db-index-2@v1 card-db-index-3@v1 card-db-index-4@v1 card-db-index-5@v1 sheet-db-index-guide@v2 sheet-db-index-interview@v2 sheet-db-index-lab@v2 sheet-db-index-answers@v2 card-db-ops-1@v1 card-db-ops-2@v1 card-db-ops-3@v1 card-db-ops-4@v1 card-db-ops-5@v1 sheet-db-ops-guide@v2 sheet-db-ops-interview@v2 sheet-db-ops-lab@v2 sheet-db-ops-answers@v2 resource-db-query-queries-table-expressions@v1 resource-db-query-functions-comparison@v1 resource-db-query-queries-union@v1 resource-db-query-functions-aggregate@v1 resource-db-subq-functions-subquery@v1 resource-db-subq-queries-with@v1 resource-db-subq-queries-select-lists@v1 resource-db-subq-queries-values@v1 resource-db-window-tutorial-window@v1 resource-db-window-functions-window@v1 resource-db-window-sql-select@v1 resource-db-window-sql-expressions@v1 resource-db-schema-ddl-constraints@v1 resource-db-schema-ddl-identity-columns@v1 resource-db-schema-datatype-numeric@v1 resource-db-schema-datatype-datetime@v1 resource-db-txn-transaction-iso@v1 resource-db-txn-explicit-locking@v1 resource-db-txn-mvcc-serialization-failure-handling@v1 resource-db-txn-sql-insert@v1 resource-db-index-indexes-multicolumn@v1 resource-db-index-indexes-index-only-scans@v1 resource-db-index-using-explain@v1 resource-db-index-indexes-types@v1 resource-db-ops-sql-altertable@v1 resource-db-ops-sql-createindex@v1 resource-db-ops-monitoring-stats@v1 resource-db-ops-libpq-exec@v1 card-window-fixed@v1 card-window-valid@v1 card-window-cover@v1 card-window-count@v1 card-pointer-discard@v1 card-pointer-triplets@v1 card-pointer-write@v1 card-pointer-mirror@v1 card-array-growth@v1 card-hash-partner@v1 card-hash-group@v1 card-hash-runs@v1 card-hash-probe@v1 card-prefix-count@v1 card-prefix-products@v1 card-prefix-grid@v1 sheet-window@v1 sheet-pointer@v1 sheet-hash@v1 sheet-prefix@v1 practice-longest-substring-without-repeating-characters@v1 practice-container-with-most-water@v1 practice-3sum@v1 practice-valid-sudoku@v1 practice-group-anagrams@v1 practice-minimum-window-substring@v1 practice-valid-palindrome@v1 practice-longest-consecutive-sequence@v1 practice-contains-duplicate@v1 practice-product-of-array-except-self@v1 practice-valid-anagram@v1 practice-longest-repeating-character-replacement@v1 practice-permutation-in-string@v1 practice-rotate-image@v1 practice-spiral-matrix@v1 practice-set-matrix-zeroes@v1 practice-balanced-binary-tree@v1 practice-evaluate-reverse-polish-notation@v1 practice-min-stack@v1 practice-diameter-of-binary-tree@v1 practice-subtree-of-another-tree@v1 practice-count-good-nodes-in-binary-tree@v1 practice-add-two-numbers@v1 practice-plus-one@v1 practice-surrounded-regions@v1 practice-graph-valid-tree@v1 practice-number-of-connected-components-in-an-undirected-graph@v1 practice-pacific-atlantic-water-flow@v1 practice-meeting-rooms@v1 practice-meeting-rooms-ii@v1 practice-remove-duplicates-from-sorted-array@v1 practice-subarray-sum-equals-k@v1 practice-reverse-integer@v1 practice-copy-list-with-random-pointer@v1 practice-happy-number@v1 practice-walls-and-gates@v1 practice-find-the-duplicate-number@v1 practice-min-cost-to-connect-all-points@v1 practice-multiply-strings@v1 practice-alien-dictionary@v1 practice-encode-and-decode-strings@v1 practice-best-time-to-buy-and-sell-stock-with-cooldown@v1 practice-longest-increasing-path-in-a-matrix@v1 practice-design-twitter@v1 practice-valid-parenthesis-string@v1 practice-merge-triplets-to-form-target-triplet@v1 practice-detect-squares@v1 practice-roman-to-integer@v1 practice-add-binary@v1 practice-simplify-path@v1 practice-reverse-linked-list-ii@v1 practice-word-break-ii@v1 practice-binary-tree-preorder-traversal@v1 practice-binary-tree-postorder-traversal@v1 practice-majority-element@v1 practice-rotate-array@v1 practice-contains-duplicate-ii@v1 practice-implement-stack-using-queues@v1 practice-range-sum-query-2d-immutable@v1 practice-house-robber-iii@v1 practice-integer-break@v1 practice-decode-string@v1 practice-evaluate-division@v1 practice-valid-palindrome-ii@v1 practice-baseball-game@v1 practice-insert-into-a-binary-search-tree@v1 practice-design-hashset@v1 practice-design-hashmap@v1 practice-asteroid-collision@v1 practice-open-the-lock@v1 practice-verifying-an-alien-dictionary@v1 practice-find-the-town-judge@v1 practice-delete-leaves-with-a-given-value@v1 practice-merge-strings-alternately@v1 practice-concatenation-of-array@v1 practice-regular-expression-matching@v1 practice-burst-balloons@v1 practice-reconstruct-itinerary@v1 practice-4sum@v1 practice-first-missing-positive@v1 practice-excel-sheet-column-title@v1 practice-majority-element-ii@v1 practice-lfu-cache@v1 practice-dota2-senate@v1 practice-partition-to-k-equal-sum-subsets@v1 practice-stone-game@v1 practice-maximum-frequency-stack@v1 practice-longest-turbulent-subarray@v1 practice-greatest-common-divisor-of-strings@v1 practice-stone-game-ii@v1 practice-longest-happy-string@v1 practice-stone-game-iii@v1 practice-critical-pseudo-critical-edges-mst@v1 practice-jump-game-vii@v1 practice-greatest-common-divisor-traversal@v1 practice-insert-greatest-common-divisors-in-linked-list@v1 practice-minimum-array-end@v1 card-sdf-cache-start@v1 card-sdf-cache-flow@v1 card-sdf-cache-writes@v1 card-sdf-cache-races@v1 card-sdf-cache-stampede@v1 card-sdf-cache-choose@v1 sheet-sdf-cache-practice@v1 resource-sdf-cache-http@v1 resource-sdf-cache-persistence@v1 resource-sdf-cache-hi@v1 resource-sdf-cache-hi-reads@v1 resource-sdf-cache-hi-distributed@v1 sheet-sdf-estimation-reference@v1 sheet-sdf-scaling-reads@v1 sheet-sdf-scaling-writes@v1 card-stack-state@v1 card-stack-eval@v1 card-stack-nested@v1 card-queue-ring@v1 sheet-stack-choose@v1 card-sdf-interview-start@v1 card-sdf-interview-steps@v1 card-sdf-interview-choose@v1 card-sdf-path-start@v1 card-sdf-path-failures@v1 card-sdf-path-data@v1 card-sdf-estimate-start@v1 card-sdf-demand@v1 sheet-sdf-interview-practice@v1 sheet-sdf-path-practice@v1 sheet-sdf-estimate-practice@v1 resource-sdf-prep-amazon@v1 resource-sdf-hi-delivery@v1 resource-sdf-hi-networking@v1 resource-sdf-hi-modeling@v1 resource-sdf-hi-numbers@v1 card-tree-up@v1 card-tree-down@v1 card-tree-meet@v1 card-tree-rebuild@v1 sheet-tree-choose@v1 card-sdf-part-start@v1 card-sdf-part-choose@v1 card-sdf-placement@v1 card-sdf-repl-start@v1 card-sdf-repl-choose@v1 card-sdf-consist-start@v1 card-sdf-consist-choose@v1 card-sdf-index-start@v1 card-sdf-index-choose@v1 sheet-sdf-part-practice@v1 sheet-sdf-repl-practice@v1 sheet-sdf-consist-practice@v1 sheet-sdf-index-practice@v1 resource-sdf-hi-sharding@v1 resource-sdf-hi-hashing@v1 resource-sdf-hi-cap@v1 resource-sdf-hi-indexing@v1"
+    },
+    {
+      "packId": "java-recall",
+      "version": "1.37.0",
+      "hash": "sha256:fe7be478be94676f1f8f99c5e816c71b2a0337b2b560f48b464b9333b669d24d",
+      "refs": "check-complexity-01@v1 check-complexity-02@v1 check-complexity-03@v1 check-complexity-04@v1 check-arrays-01@v1 check-arrays-02@v1 check-arrays-03@v1 check-arrays-04@v1 check-strings-01@v1 check-strings-02@v1 check-strings-03@v1 check-strings-04@v1 check-hash-map-01@v1 check-hash-map-02@v1 check-hash-map-03@v1 check-hash-map-04@v1 check-stack-01@v1 check-stack-02@v1 check-stack-03@v1 check-stack-04@v1 check-queue-01@v1 check-queue-02@v1 check-queue-03@v1 check-queue-04@v1 check-two-pointers-01@v1 check-two-pointers-02@v1 check-two-pointers-03@v1 check-two-pointers-04@v1 check-sliding-window-01@v1 check-sliding-window-02@v1 check-sliding-window-03@v1 check-sliding-window-04@v1 check-linked-list-01@v1 check-linked-list-02@v1 check-linked-list-03@v1 check-trees-01@v1 check-trees-02@v1 check-trees-03@v1 check-trees-04@v1 check-bst-01@v1 check-bst-02@v1 check-bst-03@v1 check-bst-04@v1 check-heap-01@v1 check-heap-02@v1 check-heap-03@v1 check-heap-04@v1 check-graphs-01@v1 check-graphs-02@v1 check-graphs-03@v1 check-graphs-04@v1 check-union-find-01@v1 check-union-find-02@v1 check-union-find-03@v1 check-union-find-04@v1 check-trie-01@v1 check-trie-02@v1 check-trie-03@v1 check-trie-04@v1 check-topological-sort-01@v1 check-topological-sort-02@v1 check-topological-sort-03@v1 check-shortest-paths-01@v1 check-shortest-paths-02@v1 check-shortest-paths-03@v1 check-shortest-paths-04@v1 check-shortest-paths-05@v1 check-shortest-paths-06@v1 check-shortest-paths-07@v1 check-negative-weights-01@v1 check-negative-weights-02@v1 check-negative-weights-03@v1 check-negative-weights-04@v1 check-negative-weights-05@v1 check-negative-weights-06@v1 check-negative-weights-07@v1 check-recursion-01@v1 check-recursion-02@v1 check-recursion-03@v1 check-recursion-04@v1 check-backtracking-01@v1 check-backtracking-02@v1 check-backtracking-03@v1 check-backtracking-04@v1 check-backtracking-05@v1 check-backtracking-06@v1 check-dynamic-programming-01@v1 check-dynamic-programming-02@v1 check-dynamic-programming-03@v1 check-dynamic-programming-04@v1 check-dynamic-programming-05@v1 check-dynamic-programming-06@v1 check-dynamic-programming-07@v1 check-dynamic-programming-08@v1 check-dp-grid-01@v1 check-dp-grid-02@v1 check-dp-grid-03@v1 check-dp-grid-04@v1 check-dp-grid-05@v1 check-dp-grid-06@v1 check-dp-grid-07@v1 check-dp-knapsack-01@v1 check-dp-knapsack-02@v1 check-dp-knapsack-03@v1 check-dp-knapsack-04@v1 check-dp-knapsack-05@v1 check-dp-knapsack-06@v1 check-dp-knapsack-07@v1 check-dp-knapsack-08@v1 check-dp-knapsack-09@v1 check-dp-knapsack-10@v1 check-dp-knapsack-11@v1 check-dp-knapsack-12@v1 check-dp-knapsack-13@v1 check-dp-knapsack-14@v1 check-dp-knapsack-15@v1 check-dp-strings-01@v1 check-dp-strings-02@v1 check-dp-strings-03@v1 check-dp-strings-04@v1 check-dp-strings-05@v1 check-dp-strings-06@v1 check-dp-strings-07@v1 check-dp-strings-08@v1 check-dp-strings-09@v1 check-dp-strings-10@v1 check-dp-strings-11@v1 check-dp-strings-12@v1 check-dp-strings-13@v1 check-dp-strings-14@v1 check-dp-strings-15@v1 check-greedy-01@v1 check-greedy-02@v1 check-greedy-03@v1 check-greedy-04@v1 check-greedy-05@v1 check-greedy-06@v1 check-greedy-07@v1 check-greedy-08@v1 check-greedy-09@v1 check-algorithm-selection-01@v1 check-algorithm-selection-02@v1 check-algorithm-selection-03@v1 check-algorithm-selection-04@v1 check-algorithm-selection-05@v1 check-algorithm-selection-06@v1 check-binary-search-01@v1 check-binary-search-02@v1 check-binary-search-03@v1 check-binary-search-04@v1 check-binary-search-05@v1 check-binary-search-06@v1 check-binary-search-07@v1 check-binary-search-08@v1 check-binary-search-answer-01@v1 check-binary-search-answer-02@v1 check-binary-search-answer-03@v1 check-binary-search-answer-04@v1 check-binary-search-answer-05@v1 check-binary-search-answer-06@v1 check-binary-search-answer-07@v1 check-sorting-01@v1 check-sorting-02@v1 check-sorting-03@v1 check-sorting-04@v1 check-sorting-05@v1 check-sorting-06@v1 check-sorting-07@v1 check-intervals-01@v1 check-intervals-02@v1 check-intervals-03@v1 check-intervals-04@v1 check-intervals-05@v1 check-intervals-06@v1 check-intervals-07@v1 check-intervals-08@v1 check-monotonic-stack-01@v1 check-monotonic-stack-02@v1 check-monotonic-stack-03@v1 check-monotonic-stack-04@v1 check-monotonic-stack-05@v1 check-monotonic-stack-06@v1 check-monotonic-stack-07@v1 check-monotonic-stack-08@v1 check-monotonic-stack-09@v1 check-monotonic-stack-10@v1 check-monotonic-stack-11@v1 check-monotonic-stack-12@v1 check-monotonic-stack-13@v1 check-monotonic-stack-14@v1 check-monotonic-stack-15@v1 check-bit-manipulation-01@v1 check-bit-manipulation-02@v1 check-bit-manipulation-03@v1 check-bit-manipulation-04@v1 check-bit-manipulation-05@v1 check-bit-manipulation-06@v1 check-bit-manipulation-07@v1 check-bit-manipulation-08@v1 check-bit-manipulation-09@v1 check-bit-manipulation-10@v1 check-bit-manipulation-11@v1 check-bit-manipulation-12@v1 check-bit-manipulation-13@v1 check-bit-manipulation-14@v1 check-bit-manipulation-15@v1 check-c-programming-memory-01@v1 check-c-programming-memory-02@v1 check-c-programming-memory-03@v1 check-c-programming-memory-04@v1 check-c-programming-memory-05@v1 check-c-programming-memory-06@v1 check-c-programming-memory-07@v1 check-c-programming-memory-08@v1 check-cpp-modern-raii-01@v1 check-cpp-modern-raii-02@v1 check-cpp-modern-raii-03@v1 check-cpp-modern-raii-04@v1 check-cpp-modern-raii-05@v1 check-cpp-modern-raii-06@v1 check-cpp-modern-raii-07@v1 check-cpp-modern-raii-08@v1 check-linux-os-01@v1 check-linux-os-02@v1 check-linux-os-03@v1 check-linux-os-04@v1 check-linux-os-05@v1 check-linux-os-06@v1 check-linux-os-07@v1 check-linux-os-08@v1 check-computer-architecture-01@v1 check-computer-architecture-02@v1 check-computer-architecture-03@v1 check-computer-architecture-04@v1 check-computer-architecture-05@v1 check-computer-architecture-06@v1 check-computer-architecture-07@v1 check-computer-architecture-08@v1 check-concurrency-sync-01@v1 check-concurrency-sync-02@v1 check-concurrency-sync-03@v1 check-concurrency-sync-04@v1 check-concurrency-sync-05@v1 check-concurrency-sync-06@v1 check-concurrency-sync-07@v1 check-concurrency-sync-08@v1 check-networking-sockets-01@v1 check-networking-sockets-02@v1 check-networking-sockets-03@v1 check-networking-sockets-04@v1 check-networking-sockets-05@v1 check-networking-sockets-06@v1 check-networking-sockets-07@v1 check-networking-sockets-08@v1 check-debugging-build-profiling-01@v1 check-debugging-build-profiling-02@v1 check-debugging-build-profiling-03@v1 check-debugging-build-profiling-04@v1 check-debugging-build-profiling-05@v1 check-debugging-build-profiling-06@v1 check-debugging-build-profiling-07@v1 check-debugging-build-profiling-08@v1 check-gpu-parallel-01@v1 check-gpu-parallel-02@v1 check-gpu-parallel-03@v1 check-gpu-parallel-04@v1 check-gpu-parallel-05@v1 check-gpu-parallel-06@v1 check-gpu-parallel-07@v1 check-gpu-parallel-08@v1 check-java-jvm-01@v1 check-java-jvm-02@v1 check-java-jvm-03@v1 check-java-jvm-04@v1 check-java-jvm-05@v1 check-java-jvm-06@v1 check-java-jvm-07@v1 check-java-jvm-08@v1 check-java-collections-01@v1 check-java-collections-02@v1 check-java-collections-03@v1 check-java-collections-04@v1 check-java-collections-05@v1 check-java-collections-06@v1 check-java-collections-07@v1 check-java-collections-08@v1 check-java-concurrency-01@v1 check-java-concurrency-02@v1 check-java-concurrency-03@v1 check-java-concurrency-04@v1 check-java-concurrency-05@v1 check-java-concurrency-06@v1 check-java-concurrency-07@v1 check-java-concurrency-08@v1 check-testing-01@v1 check-testing-02@v1 check-testing-03@v1 check-testing-04@v1 check-testing-05@v1 check-testing-06@v1 check-api-design-01@v1 check-api-design-02@v1 check-api-design-03@v1 check-api-design-04@v1 check-api-design-05@v1 check-api-design-06@v1 check-api-design-07@v1 check-api-design-08@v1 check-spring-01@v1 check-spring-02@v1 check-spring-03@v1 check-spring-04@v1 check-spring-05@v1 check-spring-06@v1 check-spring-07@v1 check-spring-08@v1 check-sd-01@v1 check-sd-02@v1 check-sd-03@v1 check-sd-04@v1 check-sd-05@v1 check-sd-06@v1 check-sd-07@v1 check-sd-08@v1 check-sd-09@v1 check-sd-10@v1 check-sd-11@v1 check-sd-12@v1 check-sd-13@v1 check-sd-14@v1 check-sd-15@v1 check-sd-16@v1 check-sd-17@v1 check-sd-18@v1 check-sd-19@v1 check-sd-20@v1 check-sd-21@v1 check-sd-22@v1 check-sd-23@v1 check-sd-24@v1 check-sd-25@v1 check-sd-26@v1 check-sd-27@v2 check-sd-28@v2 check-sd-29@v1 check-sd-30@v1 check-sd-31@v1 check-sd-32@v1 check-sd-33@v1 check-sd-34@v1 check-sd-35@v1 check-sd-36@v1 check-sd-37@v1 check-sd-38@v1 check-sd-39@v1 check-sd-40@v1 check-sd-41@v1 check-sd-42@v1 check-sd-43@v1 check-sd-44@v1 check-sd-45@v1 check-sd-46@v1 check-sd-47@v1 check-sd-48@v1 check-sd-49@v1 check-sd-50@v1 check-sd-51@v1 check-sd-52@v1 check-sd-53@v1 check-sd-54@v1 check-sd-55@v1 check-sd-56@v1 check-sd-57@v1 check-sd-58@v1 check-sd-59@v1 check-sd-60@v1 check-sd-61@v1 check-sd-62@v1 check-sd-63@v1 check-sd-64@v1 check-sd-65@v1 check-sd-66@v1 check-sd-67@v1 check-sd-68@v1 check-sd-69@v1 check-sd-70@v1 check-sd-71@v1 check-sd-72@v1 check-sd-73@v1 check-sd-74@v1 check-sd-75@v1 check-sd-76@v1 check-sd-77@v1 check-sd-78@v1 check-sd-79@v1 check-sd-80@v1 check-sd-81@v1 check-sd-82@v1 check-sd-83@v1 check-sd-84@v1 check-sd-85@v1 check-sd-86@v1 check-sd-87@v1 check-sd-88@v1 check-sd-89@v1 check-sd-90@v1 check-sd-91@v1 check-sd-92@v1 check-sd-93@v1 check-sd-94@v1 check-sd-95@v1 check-sd-96@v1 check-sd-97@v1 check-sd-98@v1 check-sd-99@v1 check-sd-100@v1 check-sd-101@v1 check-sd-102@v1 check-sd-103@v1 check-sd-104@v1 check-sd-105@v1 check-sd-106@v1 check-sd-107@v1 check-sd-108@v1 check-sd-109@v1 check-sd-110@v1 check-sd-111@v1 check-sd-112@v1 check-sd-113@v1 check-sd-114@v1 check-sd-115@v1 check-sd-116@v1 check-sd-117@v1 check-sd-118@v1 check-sd-119@v1 check-sd-120@v1 check-sd-121@v1 check-sd-122@v1 check-sd-123@v1 check-sd-124@v1 check-sd-125@v1 check-sd-126@v1 check-sd-127@v1 check-sd-128@v1 check-sd-129@v1 check-sd-130@v1 check-sd-131@v1 check-sd-132@v1 check-sd-133@v1 check-sd-134@v1 check-sd-135@v1 check-sd-136@v1 check-sd-137@v1 check-sd-138@v1 check-sd-139@v1 check-sd-140@v1 check-sd-141@v1 check-sd-142@v1 check-sd-143@v1 check-sd-144@v1 check-sd-145@v1 check-sd-146@v1 check-sd-147@v1 check-sd-148@v1 check-sd-149@v1 check-sd-150@v1 check-sd-151@v1 check-sd-152@v1 check-sd-153@v1 check-sd-154@v1 check-sd-155@v1 check-sd-156@v1 check-sd-157@v1 check-sd-158@v1 check-sd-159@v1 check-sd-160@v1 check-sd-161@v1 check-sd-162@v1 check-sd-163@v1 check-sd-164@v1 check-sd-165@v1 check-sd-166@v1 check-sd-167@v1 check-sd-168@v1 check-sd-169@v1 check-sd-170@v1 check-sd-171@v1 check-sd-172@v1 check-sd-173@v1 check-sd-174@v1 check-sd-175@v1 check-sd-176@v1 check-sd-177@v1 check-sd-178@v1 check-sd-179@v1 check-sd-180@v1 check-sd-181@v1 check-sd-182@v1 check-sd-183@v1 check-sd-184@v1 check-sd-185@v1 check-sd-186@v1 check-sd-187@v1 check-sd-188@v1 check-sd-189@v1 check-sd-190@v1 check-sd-191@v1 check-sd-192@v1 check-sd-193@v1 check-sd-194@v1 check-sd-195@v1 check-sd-196@v1 check-sd-197@v1 check-sd-198@v1 check-sd-199@v1 check-sd-200@v1 check-lld-01@v1 check-lld-02@v1 check-lld-03@v1 check-lld-04@v1 check-lld-05@v1 check-lld-06@v1 check-lld-07@v1 check-lld-08@v1 check-lld-09@v1 check-lld-10@v1 check-lld-11@v1 check-lld-12@v1 check-lld-13@v1 check-lld-14@v1 check-lld-15@v1 check-lld-16@v1 check-lld-17@v1 check-lld-18@v1 check-lld-19@v1 check-lld-20@v1 check-lld-21@v1 check-lld-22@v1 check-lld-23@v1 check-lld-24@v1 check-lld-25@v1 check-lld-26@v1 check-lld-27@v1 check-lld-28@v1 check-lld-29@v1 check-lld-30@v1 check-lld-31@v1 check-lld-32@v1 check-lld-33@v1 check-lld-34@v1 check-lld-35@v1 check-lld-36@v1 check-lld-37@v1 check-lld-38@v1 check-lld-39@v1 check-lld-40@v1 check-lld-41@v1 check-lld-42@v1 check-lld-43@v1 check-lld-44@v1 check-lld-45@v1 check-lld-46@v1 check-lld-47@v1 check-lld-48@v1 check-lld-49@v1 check-lld-50@v1 check-lld-51@v1 check-lld-52@v1 check-lld-53@v1 check-lld-54@v1 check-lld-55@v1 check-lld-56@v1 check-lld-57@v1 check-lld-58@v1 check-lld-59@v1 check-lld-60@v1 check-lld-61@v1 check-lld-62@v1 check-lld-63@v1 check-lld-64@v1 check-lld-65@v1 check-lld-66@v1 check-lld-67@v1 check-lld-68@v1 check-lld-69@v1 check-lld-70@v1 check-lld-71@v1 check-lld-72@v1 check-lld-73@v1 check-lld-74@v1 check-lld-75@v1 check-lld-76@v1 check-lld-77@v1 check-lld-78@v1 check-lld-79@v1 check-lld-80@v1 check-lld-81@v1 check-lld-82@v1 check-lld-83@v1 check-lld-84@v1 check-lld-85@v1 check-lld-86@v1 check-lld-87@v1 check-lld-88@v1 check-db-01@v1 check-db-02@v1 check-db-03@v1 check-db-04@v1 check-db-05@v1 check-db-06@v1 check-db-07@v1 check-db-08@v1 check-db-09@v1 check-db-10@v1 check-db-11@v1 check-db-12@v1 check-db-13@v1 check-db-14@v1 check-db-15@v1 check-db-16@v1 check-db-17@v1 check-db-18@v1 check-db-19@v1 check-db-20@v1 check-db-21@v1 check-db-22@v1 check-db-23@v1 check-db-24@v1 check-db-25@v1 check-db-26@v1 check-db-27@v1 check-db-28@v1 check-db-29@v1 check-db-30@v1 check-db-31@v1 check-db-32@v1 check-db-33@v1 check-db-34@v1 check-db-35@v1 check-db-36@v1 check-db-37@v1 check-db-38@v1 check-db-39@v1 check-db-40@v1 check-db-41@v1 check-db-42@v1 check-db-43@v1 check-db-44@v1 check-db-45@v1 check-db-46@v1 check-db-47@v1 check-db-48@v1 check-db-49@v1 check-db-50@v1 check-db-51@v1 check-db-52@v1 check-db-53@v1 check-db-54@v1 check-db-55@v1 check-db-56@v1 check-sliding-window-05@v1 check-sliding-window-06@v1 check-sliding-window-07@v1 check-sliding-window-08@v1 check-sliding-window-09@v1 check-sliding-window-10@v1 check-sliding-window-11@v1 check-sliding-window-12@v1 check-sliding-window-13@v1 check-two-pointers-05@v1 check-two-pointers-06@v1 check-two-pointers-07@v1 check-two-pointers-08@v1 check-two-pointers-09@v1 check-two-pointers-10@v1 check-two-pointers-11@v1 check-two-pointers-12@v1 check-arrays-05@v1 check-arrays-06@v1 check-arrays-07@v1 check-hash-map-05@v1 check-hash-map-06@v1 check-hash-map-07@v1 check-hash-map-08@v1 check-hash-map-09@v1 check-hash-map-10@v1 check-hash-map-11@v1 check-hash-map-12@v1 check-prefix-sum-01@v1 check-prefix-sum-02@v1 check-prefix-sum-03@v1 check-prefix-sum-04@v1 check-prefix-sum-05@v1 check-prefix-sum-06@v1 check-prefix-sum-07@v1 check-prefix-sum-08@v1 check-prefix-sum-09@v1 check-sd-201@v1 check-sd-202@v1 check-sd-203@v1 check-sd-204@v1 check-sd-205@v1 check-stack-05@v1 check-stack-06@v1 check-stack-07@v1 check-stack-08@v1 check-stack-09@v1 check-queue-05@v1 check-queue-06@v1 check-queue-07@v1 check-sd-206@v1 check-sd-207@v1 check-sd-208@v1 check-sd-209@v1 check-sd-210@v1 check-sd-211@v1 check-trees-05@v1 check-trees-06@v1 check-trees-07@v1 check-trees-08@v1 check-trees-09@v1 check-trees-10@v1 check-trees-11@v1 check-trees-12@v1 check-sd-212@v1 check-sd-213@v1 check-sd-214@v1 check-sd-215@v1 check-sd-216@v1 check-sd-217@v1 check-sd-218@v1 check-sd-219@v1 check-sd-220@v1 check-sd-221@v1 check-sd-222@v1 check-sd-223@v1 check-sd-224@v1 check-sd-225@v1 check-sd-226@v1 check-sd-227@v1 check-sd-228@v1 check-sd-229@v1"
+    }
+  ],
+  "files": {
+    "java-foundations-1.40.0.json": {
+      "bytes": 5140724,
+      "sha256": "7f20b4e86723f3b51835dcc087656f867b20a626b957d2df0568cf76509adec6",
+      "canonicalHash": "sha256:91d6b38ab058063f611152232d7182ad089d760a6d43a3a4a2eea8ce9f3da442"
+    },
+    "java-recall-1.38.0.json": {
+      "bytes": 1917888,
+      "sha256": "8c646b1bc65ff16c6e971a1a80792d23151311a208ecc67bfbaeec5bda2695e6",
+      "canonicalHash": "sha256:3d3bc2e54d101d5363df7139435afe886310e62e596149101bd33559b195c3e2"
+    },
+    "tree-1.40.0.json": {
+      "bytes": 119507,
+      "sha256": "39c37384e93426668bb6d6cb59f9214ac2ce877ec0d6000090d0b17f4ecb7ad2",
+      "canonicalHash": "sha256:1cd0118e933f0e472e499071596ffca29a3ae99b287be4f1b677a55900a442de"
+    },
+    "navmap-1.40.0.json": {
+      "bytes": 2812,
+      "sha256": "8881a825f536980d99619a7c17efe8e43ef7ea93de740aaca958d1aff93ce7bd",
+      "canonicalHash": "sha256:3f15d913ab01b935c6a7da6db0500518eb5b05b0f956fb13f6d9fa4e6a424289"
+    },
+    "change-1.40.0.json": {
+      "bytes": 30186,
+      "sha256": "ceeef389601bd84af366dfd1ee4823978d6e5926ba78db3e8d76c1ad92c704db",
+      "canonicalHash": "sha256:f454eb611798d5a1ef3e4d85145714cba797ad70d78e5eebc9b0d6745973660a"
+    }
+  }
+}

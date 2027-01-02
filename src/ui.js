@@ -326,7 +326,7 @@ function drawSection(n, x, m, s, secs, open) {
   if (it) {
     const peers = secs.filter(q => q.kind === s.kind), k = peers.indexOf(s) + 1;
     box.append(h('p', { class: 'eyebrow' }, s.kind === 'lesson' ? `${isWorked(n) ? 'Step' : 'Lesson'} ${k} of ${peers.length}` : `Study sheet ${k} of ${peers.length}` + (/interview/i.test(it.id) ? ' \u00b7 interview' : '')), h('h2', {}, it.title.replace(/^Cheat sheet \u00b7 /, '')));
-    if (isWorked(n) && s === secs[0]) box.append(h('p', { class: 'quiet', id: 'scenIntro' }, 'A complete design in six steps, then four study sheets. Components are linked from earlier topics rather than repeated. Nothing here is scored, timed or recorded; only the knowledge checks record learning results.'));
+    if (isWorked(n) && s === secs[0]) box.append(h('p', { class: 'quiet', id: 'scenIntro' }, (x.cards.length > 6 ? 'A first lesson, a complete design in six steps' : 'A complete design in six steps') + `, then ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][x.sheets.length] || x.sheets.length} study sheets. ` + 'Components are linked from earlier topics rather than repeated. Nothing here is scored, timed or recorded; only the knowledge checks record learning results.'));
     box.append(renderBody(it.body, { figures: n.id.startsWith('sd-scenario-') }), sourceBox(it)); return box;
   }
   if (s.id === 'links') {

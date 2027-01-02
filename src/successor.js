@@ -462,6 +462,89 @@ const SUCC = (() => {
     for (const [k, x] of Object.entries(R42.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R42.to} is not the approved one`;
     return JSON.stringify(got.packs) === JSON.stringify(R42.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R42.to} are not the approved ones`;
   }
+  /* ---------- P4 (common design cases and low-level design questions: SD releases 8, 9 and 10 with five guides): curriculum 1.43.0. Its own validator; the earlier ones are unchanged. Exactly twenty topics change. For each: what is put before the earlier resources, what is put after them, and which check takes the place of which: 74 pairs, each in the same place. Main sheets, titles, prerequisites and the navigation map stay; no topic is new, no link moves and nothing else leaves a topic. Two guides stand in two topics each, exactly where they are listed here. The guided exercises stay at 1.23.0. All six approved hashes are written here too. ---------- */
+  const R43 = { contract: '1.4.0', from: '1.42.0', to: '1.43.0', nodes: [
+    { id: 'sd-scenario-url-shortener', sheet: 'sheet-sds-link-guide', lead: ['card-sds-link-start'], tail: ['sheet-sds-link-tasks'],
+      swap: [['check-sd-121', 'check-sd-270'], ['check-sd-122', 'check-sd-271'], ['check-sd-124', 'check-sd-272'], ['check-sd-126', 'check-sd-273']] },
+    { id: 'sd-scenario-rate-limiter', sheet: 'sheet-sds-limit-guide', lead: ['card-sds-limit-start'], tail: ['sheet-sds-limit-tasks'],
+      swap: [['check-sd-129', 'check-sd-274'], ['check-sd-130', 'check-sd-275'], ['check-sd-131', 'check-sd-276'], ['check-sd-133', 'check-sd-277']] },
+    { id: 'sd-scenario-news-feed', sheet: 'sheet-sds-feed-guide', lead: ['card-sds-feed-start'], tail: ['sheet-sds-feed-tasks', 'sheet-sds-feed-media'],
+      swap: [['check-sd-137', 'check-sd-278'], ['check-sd-138', 'check-sd-279'], ['check-sd-139', 'check-sd-280'], ['check-sd-140', 'check-sd-281'], ['check-sd-141', 'check-sd-282'], ['check-sd-143', 'check-sd-283']] },
+    { id: 'sd-scenario-chat', sheet: 'sheet-sds-chat-guide', lead: ['card-sds-chat-start'], tail: ['sheet-sds-chat-tasks'],
+      swap: [['check-sd-145', 'check-sd-284'], ['check-sd-147', 'check-sd-285'], ['check-sd-148', 'check-sd-286']] },
+    { id: 'sd-scenario-notifications', sheet: 'sheet-sds-notify-guide', lead: ['card-sds-notify-start'], tail: ['sheet-sds-notify-tasks'],
+      swap: [['check-sd-153', 'check-sd-291'], ['check-sd-154', 'check-sd-292'], ['check-sd-155', 'check-sd-293'], ['check-sd-160', 'check-sd-294']] },
+    { id: 'sd-scenario-file-sync', sheet: 'sheet-sds-sync-guide', lead: ['card-sds-sync-start'], tail: ['sheet-sds-sync-tasks', 'sheet-sds-sync-large-files', 'sheet-sds-sync-offline-ride'],
+      swap: [['check-sd-161', 'check-sd-287'], ['check-sd-163', 'check-sd-288'], ['check-sd-164', 'check-sd-289'], ['check-sd-165', 'check-sd-290']] },
+    { id: 'sd-scenario-search', sheet: 'sheet-sds-search-guide', lead: ['card-sds-search-start'], tail: ['sheet-sds-search-tasks', 'sheet-sds-spatial-distance', 'sheet-sds-directory-open'],
+      swap: [['check-sd-170', 'check-sd-295'], ['check-sd-171', 'check-sd-296'], ['check-sd-172', 'check-sd-297'], ['check-sd-173', 'check-sd-298'], ['check-sd-175', 'check-sd-299']] },
+    { id: 'sd-scenario-payments-ledger', sheet: 'sheet-sds-pay-guide', lead: ['card-sds-pay-start'], tail: ['sheet-sds-pay-tasks'],
+      swap: [['check-sd-177', 'check-sd-300'], ['check-sd-178', 'check-sd-301'], ['check-sd-182', 'check-sd-302']] },
+    { id: 'sd-scenario-ride-matching', sheet: 'sheet-sds-ride-guide', lead: ['card-sds-ride-start'], tail: ['sheet-sds-ride-tasks', 'sheet-sds-spatial-distance'],
+      swap: [['check-sd-185', 'check-sd-303'], ['check-sd-186', 'check-sd-304'], ['check-sd-187', 'check-sd-305'], ['check-sd-189', 'check-sd-306'], ['check-sd-190', 'check-sd-307'], ['check-sd-192', 'check-sd-308']] },
+    { id: 'sd-scenario-metrics-pipeline', sheet: 'sheet-sds-metrics-guide', lead: ['card-sds-metrics-start'], tail: ['sheet-sds-metrics-tasks', 'sheet-sds-sync-offline-ride', 'sheet-sds-count-structures'],
+      swap: [['check-sd-193', 'check-sd-309'], ['check-sd-194', 'check-sd-310'], ['check-sd-195', 'check-sd-311'], ['check-sd-197', 'check-sd-312'], ['check-sd-198', 'check-sd-313'], ['check-sd-200', 'check-sd-314']] },
+    { id: 'lld-composition-inheritance', sheet: 'sheet-lld-compose-guide', lead: [], tail: [],
+      swap: [['check-lld-01', 'check-lld-89'], ['check-lld-02', 'check-lld-90'], ['check-lld-08', 'check-lld-91']] },
+    { id: 'lld-solid-cohesion-coupling', sheet: 'sheet-lld-solid-guide', lead: [], tail: [],
+      swap: [['check-lld-09', 'check-lld-92'], ['check-lld-11', 'check-lld-93'], ['check-lld-12', 'check-lld-94'], ['check-lld-15', 'check-lld-95']] },
+    { id: 'lld-class-interface-design', sheet: 'sheet-lld-roles-guide', lead: [], tail: [],
+      swap: [['check-lld-18', 'check-lld-96'], ['check-lld-19', 'check-lld-97'], ['check-lld-21', 'check-lld-98'], ['check-lld-22', 'check-lld-99'], ['check-lld-24', 'check-lld-100']] },
+    { id: 'lld-design-patterns', sheet: 'sheet-lld-patterns-guide', lead: [], tail: [],
+      swap: [['check-lld-29', 'check-lld-101'], ['check-lld-30', 'check-lld-102'], ['check-lld-31', 'check-lld-103'], ['check-lld-32', 'check-lld-104']] },
+    { id: 'lld-contracts-invariants-errors', sheet: 'sheet-lld-contract-guide', lead: [], tail: [],
+      swap: [['check-lld-35', 'check-lld-105'], ['check-lld-36', 'check-lld-106'], ['check-lld-37', 'check-lld-107']] },
+    { id: 'lld-injection-testability-refactoring', sheet: 'sheet-lld-inject-guide', lead: [], tail: [],
+      swap: [['check-lld-41', 'check-lld-108'], ['check-lld-43', 'check-lld-109']] },
+    { id: 'lld-scenario-parking-lot', sheet: 'sheet-lld-parking-guide', lead: [], tail: [],
+      swap: [['check-lld-49', 'check-lld-110'], ['check-lld-50', 'check-lld-111']] },
+    { id: 'lld-scenario-vending-machine', sheet: 'sheet-lld-vend-guide', lead: [], tail: [],
+      swap: [['check-lld-61', 'check-lld-112'], ['check-lld-62', 'check-lld-113']] },
+    { id: 'lld-concurrency-design', sheet: 'sheet-lld-locks-guide', lead: [], tail: [],
+      swap: [['check-lld-65', 'check-lld-114']] },
+    { id: 'lld-scenario-inventory-reservation', sheet: 'sheet-lld-stock-guide', lead: [], tail: [],
+      swap: [['check-lld-73', 'check-lld-115'], ['check-lld-78', 'check-lld-116'], ['check-lld-79', 'check-lld-117']] }],
+    hashes: { change: '039286b431f577e2cb04007a837d5ec38c656cf76cfcad5c3f1762fd8d9d510f', tree: '9a3d1c9e7b59d31172be1bfeff2cefbd6c76035803e082e5051f9f9946940685', navmap: '3a4e2f6f74ec44cdd663e1d7016ae98b84b2ce95f4f75b4821c0a5900f86855a' },
+    packs: [['java-foundations', '1.43.0', 'ab3a787c9c6aca3a039fddce021b7c26c9832dbd7e6a1202bda66d3fe12ff674'], ['java-recall', '1.41.0', '8e7e086218307e664c012f7d3189057717688cb299420f425dbec58b7be4152d'], ['java-structures-guided', '1.23.0', '48e0ec9ce6851f181593a6575f4dab273dc530dcc6db7a1f58ded8d6dd90f623']] };
+  const grow43 = (n, c) => { const m = new Map(c.swap); return { ...n, resources: [...c.lead, ...n.resources, ...c.tail], checkIds: n.checkIds.map(x => m.get(x) || x) }; };
+  function change43Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R43.contract || ch.treeFrom !== R43.from || ch.treeTo !== R43.to) return ['the change list is for another version'];
+    if (!only(ch.navigationAppend, [])) return ['the change list may not change the navigation map'];
+    const pairs = R43.nodes.flatMap(c => c.swap); if (pairs.length !== 74 || new Set(pairs.flat()).size !== 148) return ['the list of retired questions is incomplete or names one twice'];
+    const e = [], nodes = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes : [], at = new Map(nodes.map(n => [n.id, n])), want = [], parts = n => ({ resources: n.resources, checkIds: n.checkIds });
+    for (const c of R43.nodes) { const o = at.get(c.id); if (!o) { e.push(c.id + ' is not in the baseline'); continue; } if (o.cheatSheetId !== c.sheet) e.push(c.id + ': the main sheet of the baseline differs');
+      for (const [was, now] of c.swap) { if (!o.checkIds.includes(was)) e.push(`${c.id}: ${was} is not in the baseline`); if (nodes.some(n => n.checkIds.includes(now))) e.push(`${c.id}: ${now} is already listed`); }
+      for (const r of [...c.lead, ...c.tail]) if (nodes.some(n => n.resources.includes(r) || n.cheatSheetId === r)) e.push(`${c.id}: ${r} is already listed`);
+      want.push({ id: c.id, before: parts(o), after: parts(grow43(o, c)), added: { resources: [...c.lead, ...c.tail], checkIds: c.swap.map(x => x[1]) }, retiredFromTopic: { resources: [], checkIds: c.swap.map(x => x[0]) }, sheetBefore: c.sheet, sheetAfter: c.sheet }); }
+    return e.length ? e : same(ch.nodeChanges, want, canon) ? [] : ['the change list differs from the twenty approved topic changes'];
+  }
+  /* prev = the 1.42.0 tree, already accepted by its own chain. The whole tree must equal it with these twenty topic changes. */
+  function vTree43(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R43.contract) return [`tree ${R43.to} must carry requiresContract "${R43.contract}"`];
+    if (t.treeVersion !== R43.to) return [`expected tree ${R43.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R43.from || prev.requiresContract !== R43.contract) return [`tree ${R43.to} needs the ${R43.from} baseline`];
+    const ce = change43Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const by = new Map(R43.nodes.map(c => [c.id, c])), want = { ...prev, treeVersion: R43.to, nodes: prev.nodes.map(n => by.has(n.id) ? grow43(n, by.get(n.id)) : n) };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav43(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R43.contract) return [`navigation map ${R43.to} lacks the ${R43.contract} marker`];
+    if (m.treeVersion !== R43.to || !isObj(tree) || tree.treeVersion !== R43.to || !isObj(prev) || prev.treeVersion !== R43.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; if (!same({ ...prev, treeVersion: R43.to }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* The same test as frozen37, for 1.43.0. */
+  function frozen43(got) {
+    for (const [k, x] of Object.entries(R43.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R43.to} is not the approved one`;
+    return JSON.stringify(got.packs) === JSON.stringify(R43.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R43.to} are not the approved ones`;
+  }
   /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
   function installErrors(need, recs, items, rehash, rejected, badPacks) {
     const out = [], rej = rejected || new Map();
@@ -524,6 +607,6 @@ const SUCC = (() => {
     if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
     return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
   }
-  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, change41Errors, vTree41, vNav41, frozen41, change42Errors, vTree42, vNav42, frozen42, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, change41Errors, vTree41, vNav41, frozen41, change42Errors, vTree42, vNav42, frozen42, change43Errors, vTree43, vNav43, frozen43, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
 })();
 if (typeof module !== 'undefined') module.exports = SUCC;

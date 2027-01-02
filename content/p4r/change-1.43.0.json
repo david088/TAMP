@@ -1,0 +1,1576 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.42.0",
+  "treeTo": "1.43.0",
+  "navigationAppend": {},
+  "nodeChanges": [
+    {
+      "id": "sd-scenario-url-shortener",
+      "before": {
+        "resources": [
+          "card-sds-link-scope",
+          "card-sds-link-load",
+          "card-sds-link-contract",
+          "card-sds-link-design",
+          "card-sds-link-incident",
+          "card-sds-link-walk",
+          "sheet-sds-link-interview",
+          "sheet-sds-link-practice",
+          "sheet-sds-link-mistakes",
+          "resource-sds-mapping",
+          "resource-sds-targets",
+          "resource-sds-ranges",
+          "resource-sds-uri"
+        ],
+        "checkIds": [
+          "check-sd-121",
+          "check-sd-122",
+          "check-sd-123",
+          "check-sd-124",
+          "check-sd-125",
+          "check-sd-126",
+          "check-sd-127",
+          "check-sd-128"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-link-start",
+          "card-sds-link-scope",
+          "card-sds-link-load",
+          "card-sds-link-contract",
+          "card-sds-link-design",
+          "card-sds-link-incident",
+          "card-sds-link-walk",
+          "sheet-sds-link-interview",
+          "sheet-sds-link-practice",
+          "sheet-sds-link-mistakes",
+          "resource-sds-mapping",
+          "resource-sds-targets",
+          "resource-sds-ranges",
+          "resource-sds-uri",
+          "sheet-sds-link-tasks"
+        ],
+        "checkIds": [
+          "check-sd-270",
+          "check-sd-271",
+          "check-sd-123",
+          "check-sd-272",
+          "check-sd-125",
+          "check-sd-273",
+          "check-sd-127",
+          "check-sd-128"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-link-start",
+          "sheet-sds-link-tasks"
+        ],
+        "checkIds": [
+          "check-sd-270",
+          "check-sd-271",
+          "check-sd-272",
+          "check-sd-273"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-121",
+          "check-sd-122",
+          "check-sd-124",
+          "check-sd-126"
+        ]
+      },
+      "sheetBefore": "sheet-sds-link-guide",
+      "sheetAfter": "sheet-sds-link-guide"
+    },
+    {
+      "id": "sd-scenario-rate-limiter",
+      "before": {
+        "resources": [
+          "card-sds-limit-scope",
+          "card-sds-limit-load",
+          "card-sds-limit-contract",
+          "card-sds-limit-design",
+          "card-sds-limit-incident",
+          "card-sds-limit-walk",
+          "sheet-sds-limit-interview",
+          "sheet-sds-limit-practice",
+          "sheet-sds-limit-mistakes",
+          "resource-sds-shared-limit",
+          "resource-sds-local-limit",
+          "resource-sds-decision-errors",
+          "resource-sds-rule-versions"
+        ],
+        "checkIds": [
+          "check-sd-129",
+          "check-sd-130",
+          "check-sd-131",
+          "check-sd-132",
+          "check-sd-133",
+          "check-sd-134",
+          "check-sd-135",
+          "check-sd-136"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-limit-start",
+          "card-sds-limit-scope",
+          "card-sds-limit-load",
+          "card-sds-limit-contract",
+          "card-sds-limit-design",
+          "card-sds-limit-incident",
+          "card-sds-limit-walk",
+          "sheet-sds-limit-interview",
+          "sheet-sds-limit-practice",
+          "sheet-sds-limit-mistakes",
+          "resource-sds-shared-limit",
+          "resource-sds-local-limit",
+          "resource-sds-decision-errors",
+          "resource-sds-rule-versions",
+          "sheet-sds-limit-tasks"
+        ],
+        "checkIds": [
+          "check-sd-274",
+          "check-sd-275",
+          "check-sd-276",
+          "check-sd-132",
+          "check-sd-277",
+          "check-sd-134",
+          "check-sd-135",
+          "check-sd-136"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-limit-start",
+          "sheet-sds-limit-tasks"
+        ],
+        "checkIds": [
+          "check-sd-274",
+          "check-sd-275",
+          "check-sd-276",
+          "check-sd-277"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-129",
+          "check-sd-130",
+          "check-sd-131",
+          "check-sd-133"
+        ]
+      },
+      "sheetBefore": "sheet-sds-limit-guide",
+      "sheetAfter": "sheet-sds-limit-guide"
+    },
+    {
+      "id": "sd-scenario-news-feed",
+      "before": {
+        "resources": [
+          "card-sds-feed-scope",
+          "card-sds-feed-load",
+          "card-sds-feed-contract",
+          "card-sds-feed-design",
+          "card-sds-feed-incident",
+          "card-sds-feed-walk",
+          "sheet-sds-feed-interview",
+          "sheet-sds-feed-practice",
+          "sheet-sds-feed-mistakes",
+          "resource-sds-inboxes",
+          "resource-sds-feed-view",
+          "resource-sds-page-order",
+          "resource-sds-tuple"
+        ],
+        "checkIds": [
+          "check-sd-137",
+          "check-sd-138",
+          "check-sd-139",
+          "check-sd-140",
+          "check-sd-141",
+          "check-sd-142",
+          "check-sd-143",
+          "check-sd-144"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-feed-start",
+          "card-sds-feed-scope",
+          "card-sds-feed-load",
+          "card-sds-feed-contract",
+          "card-sds-feed-design",
+          "card-sds-feed-incident",
+          "card-sds-feed-walk",
+          "sheet-sds-feed-interview",
+          "sheet-sds-feed-practice",
+          "sheet-sds-feed-mistakes",
+          "resource-sds-inboxes",
+          "resource-sds-feed-view",
+          "resource-sds-page-order",
+          "resource-sds-tuple",
+          "sheet-sds-feed-tasks",
+          "sheet-sds-feed-media"
+        ],
+        "checkIds": [
+          "check-sd-278",
+          "check-sd-279",
+          "check-sd-280",
+          "check-sd-281",
+          "check-sd-282",
+          "check-sd-142",
+          "check-sd-283",
+          "check-sd-144"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-feed-start",
+          "sheet-sds-feed-tasks",
+          "sheet-sds-feed-media"
+        ],
+        "checkIds": [
+          "check-sd-278",
+          "check-sd-279",
+          "check-sd-280",
+          "check-sd-281",
+          "check-sd-282",
+          "check-sd-283"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-137",
+          "check-sd-138",
+          "check-sd-139",
+          "check-sd-140",
+          "check-sd-141",
+          "check-sd-143"
+        ]
+      },
+      "sheetBefore": "sheet-sds-feed-guide",
+      "sheetAfter": "sheet-sds-feed-guide"
+    },
+    {
+      "id": "sd-scenario-chat",
+      "before": {
+        "resources": [
+          "card-sds-chat-scope",
+          "card-sds-chat-load",
+          "card-sds-chat-contract",
+          "card-sds-chat-design",
+          "card-sds-chat-incident",
+          "card-sds-chat-walk",
+          "sheet-sds-chat-interview",
+          "sheet-sds-chat-practice",
+          "sheet-sds-chat-mistakes",
+          "resource-sds-chat-duplex",
+          "resource-sds-chat-stream",
+          "resource-sds-chat-history",
+          "resource-sds-chat-session"
+        ],
+        "checkIds": [
+          "check-sd-145",
+          "check-sd-146",
+          "check-sd-147",
+          "check-sd-148",
+          "check-sd-149",
+          "check-sd-150",
+          "check-sd-151",
+          "check-sd-152"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-chat-start",
+          "card-sds-chat-scope",
+          "card-sds-chat-load",
+          "card-sds-chat-contract",
+          "card-sds-chat-design",
+          "card-sds-chat-incident",
+          "card-sds-chat-walk",
+          "sheet-sds-chat-interview",
+          "sheet-sds-chat-practice",
+          "sheet-sds-chat-mistakes",
+          "resource-sds-chat-duplex",
+          "resource-sds-chat-stream",
+          "resource-sds-chat-history",
+          "resource-sds-chat-session",
+          "sheet-sds-chat-tasks"
+        ],
+        "checkIds": [
+          "check-sd-284",
+          "check-sd-146",
+          "check-sd-285",
+          "check-sd-286",
+          "check-sd-149",
+          "check-sd-150",
+          "check-sd-151",
+          "check-sd-152"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-chat-start",
+          "sheet-sds-chat-tasks"
+        ],
+        "checkIds": [
+          "check-sd-284",
+          "check-sd-285",
+          "check-sd-286"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-145",
+          "check-sd-147",
+          "check-sd-148"
+        ]
+      },
+      "sheetBefore": "sheet-sds-chat-guide",
+      "sheetAfter": "sheet-sds-chat-guide"
+    },
+    {
+      "id": "sd-scenario-notifications",
+      "before": {
+        "resources": [
+          "card-sds-notify-scope",
+          "card-sds-notify-load",
+          "card-sds-notify-contract",
+          "card-sds-notify-design",
+          "card-sds-notify-incident",
+          "card-sds-notify-walk",
+          "sheet-sds-notify-interview",
+          "sheet-sds-notify-practice",
+          "sheet-sds-notify-mistakes",
+          "resource-sds-notify-push",
+          "resource-sds-notify-binding",
+          "resource-sds-notify-optout",
+          "resource-sds-notify-pacing"
+        ],
+        "checkIds": [
+          "check-sd-153",
+          "check-sd-154",
+          "check-sd-155",
+          "check-sd-156",
+          "check-sd-157",
+          "check-sd-158",
+          "check-sd-159",
+          "check-sd-160"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-notify-start",
+          "card-sds-notify-scope",
+          "card-sds-notify-load",
+          "card-sds-notify-contract",
+          "card-sds-notify-design",
+          "card-sds-notify-incident",
+          "card-sds-notify-walk",
+          "sheet-sds-notify-interview",
+          "sheet-sds-notify-practice",
+          "sheet-sds-notify-mistakes",
+          "resource-sds-notify-push",
+          "resource-sds-notify-binding",
+          "resource-sds-notify-optout",
+          "resource-sds-notify-pacing",
+          "sheet-sds-notify-tasks"
+        ],
+        "checkIds": [
+          "check-sd-291",
+          "check-sd-292",
+          "check-sd-293",
+          "check-sd-156",
+          "check-sd-157",
+          "check-sd-158",
+          "check-sd-159",
+          "check-sd-294"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-notify-start",
+          "sheet-sds-notify-tasks"
+        ],
+        "checkIds": [
+          "check-sd-291",
+          "check-sd-292",
+          "check-sd-293",
+          "check-sd-294"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-153",
+          "check-sd-154",
+          "check-sd-155",
+          "check-sd-160"
+        ]
+      },
+      "sheetBefore": "sheet-sds-notify-guide",
+      "sheetAfter": "sheet-sds-notify-guide"
+    },
+    {
+      "id": "sd-scenario-file-sync",
+      "before": {
+        "resources": [
+          "card-sds-sync-scope",
+          "card-sds-sync-load",
+          "card-sds-sync-contract",
+          "card-sds-sync-design",
+          "card-sds-sync-incident",
+          "card-sds-sync-walk",
+          "sheet-sds-sync-interview",
+          "sheet-sds-sync-practice",
+          "sheet-sds-sync-mistakes",
+          "resource-sds-sync-resume",
+          "resource-sds-sync-grants",
+          "resource-sds-sync-scan",
+          "resource-sds-sync-versions"
+        ],
+        "checkIds": [
+          "check-sd-161",
+          "check-sd-162",
+          "check-sd-163",
+          "check-sd-164",
+          "check-sd-165",
+          "check-sd-166",
+          "check-sd-167",
+          "check-sd-168"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-sync-start",
+          "card-sds-sync-scope",
+          "card-sds-sync-load",
+          "card-sds-sync-contract",
+          "card-sds-sync-design",
+          "card-sds-sync-incident",
+          "card-sds-sync-walk",
+          "sheet-sds-sync-interview",
+          "sheet-sds-sync-practice",
+          "sheet-sds-sync-mistakes",
+          "resource-sds-sync-resume",
+          "resource-sds-sync-grants",
+          "resource-sds-sync-scan",
+          "resource-sds-sync-versions",
+          "sheet-sds-sync-tasks",
+          "sheet-sds-sync-large-files",
+          "sheet-sds-sync-offline-ride"
+        ],
+        "checkIds": [
+          "check-sd-287",
+          "check-sd-162",
+          "check-sd-288",
+          "check-sd-289",
+          "check-sd-290",
+          "check-sd-166",
+          "check-sd-167",
+          "check-sd-168"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-sync-start",
+          "sheet-sds-sync-tasks",
+          "sheet-sds-sync-large-files",
+          "sheet-sds-sync-offline-ride"
+        ],
+        "checkIds": [
+          "check-sd-287",
+          "check-sd-288",
+          "check-sd-289",
+          "check-sd-290"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-161",
+          "check-sd-163",
+          "check-sd-164",
+          "check-sd-165"
+        ]
+      },
+      "sheetBefore": "sheet-sds-sync-guide",
+      "sheetAfter": "sheet-sds-sync-guide"
+    },
+    {
+      "id": "sd-scenario-search",
+      "before": {
+        "resources": [
+          "card-sds-search-scope",
+          "card-sds-search-load",
+          "card-sds-search-contract",
+          "card-sds-search-design",
+          "card-sds-search-incident",
+          "card-sds-search-walk",
+          "sheet-sds-search-interview",
+          "sheet-sds-search-practice",
+          "sheet-sds-search-mistakes",
+          "resource-sds-search-text",
+          "resource-sds-search-refresh",
+          "resource-sds-search-alias",
+          "resource-sds-search-rank"
+        ],
+        "checkIds": [
+          "check-sd-169",
+          "check-sd-170",
+          "check-sd-171",
+          "check-sd-172",
+          "check-sd-173",
+          "check-sd-174",
+          "check-sd-175",
+          "check-sd-176"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-search-start",
+          "card-sds-search-scope",
+          "card-sds-search-load",
+          "card-sds-search-contract",
+          "card-sds-search-design",
+          "card-sds-search-incident",
+          "card-sds-search-walk",
+          "sheet-sds-search-interview",
+          "sheet-sds-search-practice",
+          "sheet-sds-search-mistakes",
+          "resource-sds-search-text",
+          "resource-sds-search-refresh",
+          "resource-sds-search-alias",
+          "resource-sds-search-rank",
+          "sheet-sds-search-tasks",
+          "sheet-sds-spatial-distance",
+          "sheet-sds-directory-open"
+        ],
+        "checkIds": [
+          "check-sd-169",
+          "check-sd-295",
+          "check-sd-296",
+          "check-sd-297",
+          "check-sd-298",
+          "check-sd-174",
+          "check-sd-299",
+          "check-sd-176"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-search-start",
+          "sheet-sds-search-tasks",
+          "sheet-sds-spatial-distance",
+          "sheet-sds-directory-open"
+        ],
+        "checkIds": [
+          "check-sd-295",
+          "check-sd-296",
+          "check-sd-297",
+          "check-sd-298",
+          "check-sd-299"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-170",
+          "check-sd-171",
+          "check-sd-172",
+          "check-sd-173",
+          "check-sd-175"
+        ]
+      },
+      "sheetBefore": "sheet-sds-search-guide",
+      "sheetAfter": "sheet-sds-search-guide"
+    },
+    {
+      "id": "sd-scenario-payments-ledger",
+      "before": {
+        "resources": [
+          "card-sds-pay-scope",
+          "card-sds-pay-load",
+          "card-sds-pay-contract",
+          "card-sds-pay-design",
+          "card-sds-pay-incident",
+          "card-sds-pay-walk",
+          "sheet-sds-pay-interview",
+          "sheet-sds-pay-practice",
+          "sheet-sds-pay-mistakes",
+          "resource-sds-pay-journal",
+          "resource-sds-pay-retry",
+          "resource-sds-pay-callback",
+          "resource-sds-pay-hold"
+        ],
+        "checkIds": [
+          "check-sd-177",
+          "check-sd-178",
+          "check-sd-179",
+          "check-sd-180",
+          "check-sd-181",
+          "check-sd-182",
+          "check-sd-183",
+          "check-sd-184"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-pay-start",
+          "card-sds-pay-scope",
+          "card-sds-pay-load",
+          "card-sds-pay-contract",
+          "card-sds-pay-design",
+          "card-sds-pay-incident",
+          "card-sds-pay-walk",
+          "sheet-sds-pay-interview",
+          "sheet-sds-pay-practice",
+          "sheet-sds-pay-mistakes",
+          "resource-sds-pay-journal",
+          "resource-sds-pay-retry",
+          "resource-sds-pay-callback",
+          "resource-sds-pay-hold",
+          "sheet-sds-pay-tasks"
+        ],
+        "checkIds": [
+          "check-sd-300",
+          "check-sd-301",
+          "check-sd-179",
+          "check-sd-180",
+          "check-sd-181",
+          "check-sd-302",
+          "check-sd-183",
+          "check-sd-184"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-pay-start",
+          "sheet-sds-pay-tasks"
+        ],
+        "checkIds": [
+          "check-sd-300",
+          "check-sd-301",
+          "check-sd-302"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-177",
+          "check-sd-178",
+          "check-sd-182"
+        ]
+      },
+      "sheetBefore": "sheet-sds-pay-guide",
+      "sheetAfter": "sheet-sds-pay-guide"
+    },
+    {
+      "id": "sd-scenario-ride-matching",
+      "before": {
+        "resources": [
+          "card-sds-ride-scope",
+          "card-sds-ride-load",
+          "card-sds-ride-contract",
+          "card-sds-ride-design",
+          "card-sds-ride-incident",
+          "card-sds-ride-walk",
+          "sheet-sds-ride-interview",
+          "sheet-sds-ride-practice",
+          "sheet-sds-ride-mistakes",
+          "resource-sds-ride-neighbors",
+          "resource-sds-ride-distance",
+          "resource-sds-ride-assignment",
+          "resource-sds-ride-privacy"
+        ],
+        "checkIds": [
+          "check-sd-185",
+          "check-sd-186",
+          "check-sd-187",
+          "check-sd-188",
+          "check-sd-189",
+          "check-sd-190",
+          "check-sd-191",
+          "check-sd-192"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-ride-start",
+          "card-sds-ride-scope",
+          "card-sds-ride-load",
+          "card-sds-ride-contract",
+          "card-sds-ride-design",
+          "card-sds-ride-incident",
+          "card-sds-ride-walk",
+          "sheet-sds-ride-interview",
+          "sheet-sds-ride-practice",
+          "sheet-sds-ride-mistakes",
+          "resource-sds-ride-neighbors",
+          "resource-sds-ride-distance",
+          "resource-sds-ride-assignment",
+          "resource-sds-ride-privacy",
+          "sheet-sds-ride-tasks",
+          "sheet-sds-spatial-distance"
+        ],
+        "checkIds": [
+          "check-sd-303",
+          "check-sd-304",
+          "check-sd-305",
+          "check-sd-188",
+          "check-sd-306",
+          "check-sd-307",
+          "check-sd-191",
+          "check-sd-308"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-ride-start",
+          "sheet-sds-ride-tasks",
+          "sheet-sds-spatial-distance"
+        ],
+        "checkIds": [
+          "check-sd-303",
+          "check-sd-304",
+          "check-sd-305",
+          "check-sd-306",
+          "check-sd-307",
+          "check-sd-308"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-185",
+          "check-sd-186",
+          "check-sd-187",
+          "check-sd-189",
+          "check-sd-190",
+          "check-sd-192"
+        ]
+      },
+      "sheetBefore": "sheet-sds-ride-guide",
+      "sheetAfter": "sheet-sds-ride-guide"
+    },
+    {
+      "id": "sd-scenario-metrics-pipeline",
+      "before": {
+        "resources": [
+          "card-sds-metrics-scope",
+          "card-sds-metrics-load",
+          "card-sds-metrics-contract",
+          "card-sds-metrics-design",
+          "card-sds-metrics-incident",
+          "card-sds-metrics-walk",
+          "sheet-sds-metrics-interview",
+          "sheet-sds-metrics-practice",
+          "sheet-sds-metrics-mistakes",
+          "resource-sds-metrics-labels",
+          "resource-sds-metrics-rules",
+          "resource-sds-metrics-time",
+          "resource-sds-metrics-sampling",
+          "sheet-sdf-flink-bridge"
+        ],
+        "checkIds": [
+          "check-sd-193",
+          "check-sd-194",
+          "check-sd-195",
+          "check-sd-196",
+          "check-sd-197",
+          "check-sd-198",
+          "check-sd-199",
+          "check-sd-200"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-sds-metrics-start",
+          "card-sds-metrics-scope",
+          "card-sds-metrics-load",
+          "card-sds-metrics-contract",
+          "card-sds-metrics-design",
+          "card-sds-metrics-incident",
+          "card-sds-metrics-walk",
+          "sheet-sds-metrics-interview",
+          "sheet-sds-metrics-practice",
+          "sheet-sds-metrics-mistakes",
+          "resource-sds-metrics-labels",
+          "resource-sds-metrics-rules",
+          "resource-sds-metrics-time",
+          "resource-sds-metrics-sampling",
+          "sheet-sdf-flink-bridge",
+          "sheet-sds-metrics-tasks",
+          "sheet-sds-sync-offline-ride",
+          "sheet-sds-count-structures"
+        ],
+        "checkIds": [
+          "check-sd-309",
+          "check-sd-310",
+          "check-sd-311",
+          "check-sd-196",
+          "check-sd-312",
+          "check-sd-313",
+          "check-sd-199",
+          "check-sd-314"
+        ]
+      },
+      "added": {
+        "resources": [
+          "card-sds-metrics-start",
+          "sheet-sds-metrics-tasks",
+          "sheet-sds-sync-offline-ride",
+          "sheet-sds-count-structures"
+        ],
+        "checkIds": [
+          "check-sd-309",
+          "check-sd-310",
+          "check-sd-311",
+          "check-sd-312",
+          "check-sd-313",
+          "check-sd-314"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-sd-193",
+          "check-sd-194",
+          "check-sd-195",
+          "check-sd-197",
+          "check-sd-198",
+          "check-sd-200"
+        ]
+      },
+      "sheetBefore": "sheet-sds-metrics-guide",
+      "sheetAfter": "sheet-sds-metrics-guide"
+    },
+    {
+      "id": "lld-composition-inheritance",
+      "before": {
+        "resources": [
+          "card-lld-compose-1",
+          "card-lld-compose-2",
+          "card-lld-compose-3",
+          "card-lld-compose-4",
+          "card-lld-compose-5",
+          "sheet-lld-compose-interview",
+          "sheet-lld-compose-lab",
+          "resource-lld-compose-interfaces",
+          "resource-lld-compose-construction",
+          "resource-lld-compose-sealed",
+          "resource-lld-compose-switch"
+        ],
+        "checkIds": [
+          "check-lld-01",
+          "check-lld-02",
+          "check-lld-03",
+          "check-lld-04",
+          "check-lld-05",
+          "check-lld-06",
+          "check-lld-07",
+          "check-lld-08"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-compose-1",
+          "card-lld-compose-2",
+          "card-lld-compose-3",
+          "card-lld-compose-4",
+          "card-lld-compose-5",
+          "sheet-lld-compose-interview",
+          "sheet-lld-compose-lab",
+          "resource-lld-compose-interfaces",
+          "resource-lld-compose-construction",
+          "resource-lld-compose-sealed",
+          "resource-lld-compose-switch"
+        ],
+        "checkIds": [
+          "check-lld-89",
+          "check-lld-90",
+          "check-lld-03",
+          "check-lld-04",
+          "check-lld-05",
+          "check-lld-06",
+          "check-lld-07",
+          "check-lld-91"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-89",
+          "check-lld-90",
+          "check-lld-91"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-01",
+          "check-lld-02",
+          "check-lld-08"
+        ]
+      },
+      "sheetBefore": "sheet-lld-compose-guide",
+      "sheetAfter": "sheet-lld-compose-guide"
+    },
+    {
+      "id": "lld-solid-cohesion-coupling",
+      "before": {
+        "resources": [
+          "card-lld-solid-1",
+          "card-lld-solid-2",
+          "card-lld-solid-3",
+          "card-lld-solid-4",
+          "card-lld-solid-5",
+          "sheet-lld-solid-interview",
+          "sheet-lld-solid-lab",
+          "resource-lld-solid-tell",
+          "resource-lld-solid-domain",
+          "resource-lld-solid-layers",
+          "resource-lld-solid-packages"
+        ],
+        "checkIds": [
+          "check-lld-09",
+          "check-lld-10",
+          "check-lld-11",
+          "check-lld-12",
+          "check-lld-13",
+          "check-lld-14",
+          "check-lld-15",
+          "check-lld-16"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-solid-1",
+          "card-lld-solid-2",
+          "card-lld-solid-3",
+          "card-lld-solid-4",
+          "card-lld-solid-5",
+          "sheet-lld-solid-interview",
+          "sheet-lld-solid-lab",
+          "resource-lld-solid-tell",
+          "resource-lld-solid-domain",
+          "resource-lld-solid-layers",
+          "resource-lld-solid-packages"
+        ],
+        "checkIds": [
+          "check-lld-92",
+          "check-lld-10",
+          "check-lld-93",
+          "check-lld-94",
+          "check-lld-13",
+          "check-lld-14",
+          "check-lld-95",
+          "check-lld-16"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-92",
+          "check-lld-93",
+          "check-lld-94",
+          "check-lld-95"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-09",
+          "check-lld-11",
+          "check-lld-12",
+          "check-lld-15"
+        ]
+      },
+      "sheetBefore": "sheet-lld-solid-guide",
+      "sheetAfter": "sheet-lld-solid-guide"
+    },
+    {
+      "id": "lld-class-interface-design",
+      "before": {
+        "resources": [
+          "card-lld-roles-1",
+          "card-lld-roles-2",
+          "card-lld-roles-3",
+          "card-lld-roles-4",
+          "card-lld-roles-5",
+          "sheet-lld-roles-interview",
+          "sheet-lld-roles-lab",
+          "resource-lld-roles-access",
+          "resource-lld-roles-iterable",
+          "resource-lld-roles-collection",
+          "resource-lld-roles-predicate"
+        ],
+        "checkIds": [
+          "check-lld-17",
+          "check-lld-18",
+          "check-lld-19",
+          "check-lld-20",
+          "check-lld-21",
+          "check-lld-22",
+          "check-lld-23",
+          "check-lld-24"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-roles-1",
+          "card-lld-roles-2",
+          "card-lld-roles-3",
+          "card-lld-roles-4",
+          "card-lld-roles-5",
+          "sheet-lld-roles-interview",
+          "sheet-lld-roles-lab",
+          "resource-lld-roles-access",
+          "resource-lld-roles-iterable",
+          "resource-lld-roles-collection",
+          "resource-lld-roles-predicate"
+        ],
+        "checkIds": [
+          "check-lld-17",
+          "check-lld-96",
+          "check-lld-97",
+          "check-lld-20",
+          "check-lld-98",
+          "check-lld-99",
+          "check-lld-23",
+          "check-lld-100"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-96",
+          "check-lld-97",
+          "check-lld-98",
+          "check-lld-99",
+          "check-lld-100"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-18",
+          "check-lld-19",
+          "check-lld-21",
+          "check-lld-22",
+          "check-lld-24"
+        ]
+      },
+      "sheetBefore": "sheet-lld-roles-guide",
+      "sheetAfter": "sheet-lld-roles-guide"
+    },
+    {
+      "id": "lld-design-patterns",
+      "before": {
+        "resources": [
+          "card-lld-patterns-1",
+          "card-lld-patterns-2",
+          "card-lld-patterns-3",
+          "card-lld-patterns-4",
+          "card-lld-patterns-5",
+          "sheet-lld-patterns-interview",
+          "sheet-lld-patterns-lab",
+          "resource-lld-patterns-function",
+          "resource-lld-patterns-consumer",
+          "resource-lld-patterns-proxy",
+          "resource-lld-patterns-supplier"
+        ],
+        "checkIds": [
+          "check-lld-25",
+          "check-lld-26",
+          "check-lld-27",
+          "check-lld-28",
+          "check-lld-29",
+          "check-lld-30",
+          "check-lld-31",
+          "check-lld-32"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-patterns-1",
+          "card-lld-patterns-2",
+          "card-lld-patterns-3",
+          "card-lld-patterns-4",
+          "card-lld-patterns-5",
+          "sheet-lld-patterns-interview",
+          "sheet-lld-patterns-lab",
+          "resource-lld-patterns-function",
+          "resource-lld-patterns-consumer",
+          "resource-lld-patterns-proxy",
+          "resource-lld-patterns-supplier"
+        ],
+        "checkIds": [
+          "check-lld-25",
+          "check-lld-26",
+          "check-lld-27",
+          "check-lld-28",
+          "check-lld-101",
+          "check-lld-102",
+          "check-lld-103",
+          "check-lld-104"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-101",
+          "check-lld-102",
+          "check-lld-103",
+          "check-lld-104"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-29",
+          "check-lld-30",
+          "check-lld-31",
+          "check-lld-32"
+        ]
+      },
+      "sheetBefore": "sheet-lld-patterns-guide",
+      "sheetAfter": "sheet-lld-patterns-guide"
+    },
+    {
+      "id": "lld-contracts-invariants-errors",
+      "before": {
+        "resources": [
+          "card-lld-contract-1",
+          "card-lld-contract-2",
+          "card-lld-contract-3",
+          "card-lld-contract-4",
+          "card-lld-contract-5",
+          "sheet-lld-contract-interview",
+          "sheet-lld-contract-lab",
+          "resource-lld-contract-objects",
+          "resource-lld-contract-throwable",
+          "resource-lld-contract-ordering",
+          "resource-lld-contract-binary"
+        ],
+        "checkIds": [
+          "check-lld-33",
+          "check-lld-34",
+          "check-lld-35",
+          "check-lld-36",
+          "check-lld-37",
+          "check-lld-38",
+          "check-lld-39",
+          "check-lld-40"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-contract-1",
+          "card-lld-contract-2",
+          "card-lld-contract-3",
+          "card-lld-contract-4",
+          "card-lld-contract-5",
+          "sheet-lld-contract-interview",
+          "sheet-lld-contract-lab",
+          "resource-lld-contract-objects",
+          "resource-lld-contract-throwable",
+          "resource-lld-contract-ordering",
+          "resource-lld-contract-binary"
+        ],
+        "checkIds": [
+          "check-lld-33",
+          "check-lld-34",
+          "check-lld-105",
+          "check-lld-106",
+          "check-lld-107",
+          "check-lld-38",
+          "check-lld-39",
+          "check-lld-40"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-105",
+          "check-lld-106",
+          "check-lld-107"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-35",
+          "check-lld-36",
+          "check-lld-37"
+        ]
+      },
+      "sheetBefore": "sheet-lld-contract-guide",
+      "sheetAfter": "sheet-lld-contract-guide"
+    },
+    {
+      "id": "lld-injection-testability-refactoring",
+      "before": {
+        "resources": [
+          "card-lld-inject-1",
+          "card-lld-inject-2",
+          "card-lld-inject-3",
+          "card-lld-inject-4",
+          "card-lld-inject-5",
+          "sheet-lld-inject-interview",
+          "sheet-lld-inject-lab",
+          "resource-lld-inject-wiring",
+          "resource-lld-inject-extract",
+          "resource-lld-inject-replace",
+          "resource-lld-inject-parameters"
+        ],
+        "checkIds": [
+          "check-lld-41",
+          "check-lld-42",
+          "check-lld-43",
+          "check-lld-44",
+          "check-lld-45",
+          "check-lld-46",
+          "check-lld-47",
+          "check-lld-48"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-inject-1",
+          "card-lld-inject-2",
+          "card-lld-inject-3",
+          "card-lld-inject-4",
+          "card-lld-inject-5",
+          "sheet-lld-inject-interview",
+          "sheet-lld-inject-lab",
+          "resource-lld-inject-wiring",
+          "resource-lld-inject-extract",
+          "resource-lld-inject-replace",
+          "resource-lld-inject-parameters"
+        ],
+        "checkIds": [
+          "check-lld-108",
+          "check-lld-42",
+          "check-lld-109",
+          "check-lld-44",
+          "check-lld-45",
+          "check-lld-46",
+          "check-lld-47",
+          "check-lld-48"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-108",
+          "check-lld-109"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-41",
+          "check-lld-43"
+        ]
+      },
+      "sheetBefore": "sheet-lld-inject-guide",
+      "sheetAfter": "sheet-lld-inject-guide"
+    },
+    {
+      "id": "lld-scenario-parking-lot",
+      "before": {
+        "resources": [
+          "card-lld-parking-1",
+          "card-lld-parking-2",
+          "card-lld-parking-3",
+          "card-lld-parking-4",
+          "card-lld-parking-5",
+          "card-lld-parking-6",
+          "sheet-lld-parking-interview",
+          "sheet-lld-parking-practice",
+          "sheet-lld-parking-mistakes",
+          "resource-lld-parking-instant",
+          "resource-lld-parking-duration",
+          "resource-lld-parking-set",
+          "resource-lld-parking-clock"
+        ],
+        "checkIds": [
+          "check-lld-49",
+          "check-lld-50",
+          "check-lld-51",
+          "check-lld-52",
+          "check-lld-53",
+          "check-lld-54",
+          "check-lld-55",
+          "check-lld-56"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-parking-1",
+          "card-lld-parking-2",
+          "card-lld-parking-3",
+          "card-lld-parking-4",
+          "card-lld-parking-5",
+          "card-lld-parking-6",
+          "sheet-lld-parking-interview",
+          "sheet-lld-parking-practice",
+          "sheet-lld-parking-mistakes",
+          "resource-lld-parking-instant",
+          "resource-lld-parking-duration",
+          "resource-lld-parking-set",
+          "resource-lld-parking-clock"
+        ],
+        "checkIds": [
+          "check-lld-110",
+          "check-lld-111",
+          "check-lld-51",
+          "check-lld-52",
+          "check-lld-53",
+          "check-lld-54",
+          "check-lld-55",
+          "check-lld-56"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-110",
+          "check-lld-111"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-49",
+          "check-lld-50"
+        ]
+      },
+      "sheetBefore": "sheet-lld-parking-guide",
+      "sheetAfter": "sheet-lld-parking-guide"
+    },
+    {
+      "id": "lld-scenario-vending-machine",
+      "before": {
+        "resources": [
+          "card-lld-vend-1",
+          "card-lld-vend-2",
+          "card-lld-vend-3",
+          "card-lld-vend-4",
+          "card-lld-vend-5",
+          "card-lld-vend-6",
+          "sheet-lld-vend-interview",
+          "sheet-lld-vend-practice",
+          "sheet-lld-vend-mistakes",
+          "resource-lld-vend-enum",
+          "resource-lld-vend-guard",
+          "resource-lld-vend-overflow",
+          "resource-lld-vend-optional"
+        ],
+        "checkIds": [
+          "check-lld-57",
+          "check-lld-58",
+          "check-lld-59",
+          "check-lld-60",
+          "check-lld-61",
+          "check-lld-62",
+          "check-lld-63",
+          "check-lld-64"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-vend-1",
+          "card-lld-vend-2",
+          "card-lld-vend-3",
+          "card-lld-vend-4",
+          "card-lld-vend-5",
+          "card-lld-vend-6",
+          "sheet-lld-vend-interview",
+          "sheet-lld-vend-practice",
+          "sheet-lld-vend-mistakes",
+          "resource-lld-vend-enum",
+          "resource-lld-vend-guard",
+          "resource-lld-vend-overflow",
+          "resource-lld-vend-optional"
+        ],
+        "checkIds": [
+          "check-lld-57",
+          "check-lld-58",
+          "check-lld-59",
+          "check-lld-60",
+          "check-lld-112",
+          "check-lld-113",
+          "check-lld-63",
+          "check-lld-64"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-112",
+          "check-lld-113"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-61",
+          "check-lld-62"
+        ]
+      },
+      "sheetBefore": "sheet-lld-vend-guide",
+      "sheetAfter": "sheet-lld-vend-guide"
+    },
+    {
+      "id": "lld-concurrency-design",
+      "before": {
+        "resources": [
+          "card-lld-locks-1",
+          "card-lld-locks-2",
+          "card-lld-locks-3",
+          "card-lld-locks-4",
+          "card-lld-locks-5",
+          "sheet-lld-locks-interview",
+          "sheet-lld-locks-lab",
+          "resource-lld-locks-latch",
+          "resource-lld-locks-barrier",
+          "resource-lld-locks-stamps",
+          "resource-lld-locks-lock"
+        ],
+        "checkIds": [
+          "check-lld-65",
+          "check-lld-66",
+          "check-lld-67",
+          "check-lld-68",
+          "check-lld-69",
+          "check-lld-70",
+          "check-lld-71",
+          "check-lld-72"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-locks-1",
+          "card-lld-locks-2",
+          "card-lld-locks-3",
+          "card-lld-locks-4",
+          "card-lld-locks-5",
+          "sheet-lld-locks-interview",
+          "sheet-lld-locks-lab",
+          "resource-lld-locks-latch",
+          "resource-lld-locks-barrier",
+          "resource-lld-locks-stamps",
+          "resource-lld-locks-lock"
+        ],
+        "checkIds": [
+          "check-lld-114",
+          "check-lld-66",
+          "check-lld-67",
+          "check-lld-68",
+          "check-lld-69",
+          "check-lld-70",
+          "check-lld-71",
+          "check-lld-72"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-114"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-65"
+        ]
+      },
+      "sheetBefore": "sheet-lld-locks-guide",
+      "sheetAfter": "sheet-lld-locks-guide"
+    },
+    {
+      "id": "lld-scenario-inventory-reservation",
+      "before": {
+        "resources": [
+          "card-lld-stock-1",
+          "card-lld-stock-2",
+          "card-lld-stock-3",
+          "card-lld-stock-4",
+          "card-lld-stock-5",
+          "card-lld-stock-6",
+          "sheet-lld-stock-interview",
+          "sheet-lld-stock-practice",
+          "sheet-lld-stock-mistakes",
+          "resource-lld-stock-reference",
+          "resource-lld-stock-map",
+          "resource-lld-stock-readers",
+          "resource-lld-stock-units"
+        ],
+        "checkIds": [
+          "check-lld-73",
+          "check-lld-74",
+          "check-lld-75",
+          "check-lld-76",
+          "check-lld-77",
+          "check-lld-78",
+          "check-lld-79",
+          "check-lld-80"
+        ]
+      },
+      "after": {
+        "resources": [
+          "card-lld-stock-1",
+          "card-lld-stock-2",
+          "card-lld-stock-3",
+          "card-lld-stock-4",
+          "card-lld-stock-5",
+          "card-lld-stock-6",
+          "sheet-lld-stock-interview",
+          "sheet-lld-stock-practice",
+          "sheet-lld-stock-mistakes",
+          "resource-lld-stock-reference",
+          "resource-lld-stock-map",
+          "resource-lld-stock-readers",
+          "resource-lld-stock-units"
+        ],
+        "checkIds": [
+          "check-lld-115",
+          "check-lld-74",
+          "check-lld-75",
+          "check-lld-76",
+          "check-lld-77",
+          "check-lld-116",
+          "check-lld-117",
+          "check-lld-80"
+        ]
+      },
+      "added": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-115",
+          "check-lld-116",
+          "check-lld-117"
+        ]
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": [
+          "check-lld-73",
+          "check-lld-78",
+          "check-lld-79"
+        ]
+      },
+      "sheetBefore": "sheet-lld-stock-guide",
+      "sheetAfter": "sheet-lld-stock-guide"
+    }
+  ]
+}

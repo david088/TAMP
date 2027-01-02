@@ -404,6 +404,64 @@ const SUCC = (() => {
     for (const [k, x] of Object.entries(R41.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R41.to} is not the approved one`;
     return JSON.stringify(got.packs) === JSON.stringify(R41.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R41.to} are not the approved ones`;
   }
+  /* ---------- P3 (Redis, Kafka, key-value and wide-column databases): curriculum 1.42.0. Its own validator; the earlier ones are unchanged. Three topics grow and keep their titles; exactly two topics are new, written out here in full, and stand at the end of the topic list and of System Design in this order. shared: reading links that earlier topics already list. No item is replaced or retired and no link moves. All six approved hashes are written here too; the guided exercises stay at 1.23.0. ---------- */
+  const R42 = { contract: '1.4.0', from: '1.41.0', to: '1.42.0', area: 'System Design', nodes: [
+    { id: 'kafka', sheetBefore: null, sheetAfter: 'sheet-kafka-choose', lead: ['card-kafka-start', 'card-kafka-write', 'card-kafka-read', 'card-kafka-fail', 'card-kafka-choose', 'sheet-kafka-practice'], tail: [], checkIds: ['check-sd-321', 'check-sd-322', 'check-sd-323', 'check-sd-324', 'check-sd-325', 'check-sd-326'] },
+    { id: 'sd-caching', sheetBefore: 'sheet-sdf-cache-guide', sheetAfter: 'sheet-sdf-cache-guide', lead: [], tail: ['sheet-sdf-cache-routing'], checkIds: [] },
+    { id: 'sd-partitioning', sheetBefore: 'sheet-sdf-partition-guide', sheetAfter: 'sheet-sdf-partition-guide', lead: [], tail: ['sheet-sdf-cache-routing'], checkIds: [] }],
+    created: [
+    { shared: ['resource-sdf-eviction', 'resource-sdf-slots', 'resource-sdf-cache-persistence'], node: { id: 'sd-redis', title: 'Redis in practice', group: 'swe', order: 102, prereqs: ['sd-caching', 'sd-partitioning'], skills: ['system-design', 'system-design-caching'], cheatSheetId: 'sheet-redis-choose', drillIds: [],
+      resources: ['card-redis-start', 'card-redis-survive', 'card-redis-atomic', 'card-redis-handover', 'card-redis-grow', 'sheet-redis-practice', 'resource-sdf-eviction', 'resource-sdf-slots', 'resource-sdf-cache-persistence', 'sheet-sdf-cache-routing'],
+      checkIds: ['check-sd-315', 'check-sd-316', 'check-sd-317', 'check-sd-318', 'check-sd-319', 'check-sd-320'] } },
+    { shared: [], node: { id: 'sd-key-value-wide-column', title: 'Key-value and wide-column databases', group: 'swe', order: 103, prereqs: ['sd-data-store-selection', 'sd-partitioning', 'sd-replication'], skills: ['system-design', 'sd-data-modeling'], cheatSheetId: 'sheet-sdf-kv-choose', drillIds: [],
+      resources: ['card-sdf-kv-start', 'card-sdf-ddb-index', 'card-sdf-ddb-capacity', 'resource-sdf-ddb-model', 'card-sdf-cql-buckets', 'card-sdf-cql-repair', 'resource-sdf-cql-model'],
+      checkIds: ['check-sd-kv-01', 'check-sd-kv-02', 'check-sd-kv-03', 'check-sd-kv-04', 'check-sd-kv-05', 'check-sd-kv-06'] } }],
+    hashes: { change: '39d14faa8d359d3b0d0ba44c10b65c3b7dc45d5ea5eaf67e39e36563f4e752ef', tree: 'a50116a43b31fba0cb0e277609dde6f1cc4a9110c04e47ed9857b7b03d0d6980', navmap: 'a2fba377c3746f2b75022d828ea83e8fc42fb55ace2a251fd75f35715da538e8' },
+    packs: [['java-foundations', '1.42.0', '762b710db1996c1672f92ce179fa524eb8a543a4fa083d3497455d297eb50585'], ['java-recall', '1.40.0', '7dd990f51ff017d7035a30ae93b7086a78b83d0c6b1ca1b7481d098a4c7a087e'], ['java-structures-guided', '1.23.0', '48e0ec9ce6851f181593a6575f4dab273dc530dcc6db7a1f58ded8d6dd90f623']] };
+  const grow42 = (n, c) => ({ ...n, resources: [...c.lead, ...n.resources, ...c.tail], checkIds: [...n.checkIds, ...c.checkIds], cheatSheetId: c.sheetAfter });
+  function change42Errors(ch, prev, canon) {
+    if (!only(ch, ['contract', 'treeFrom', 'treeTo', 'navigationAppend', 'nodeChanges'])) return ['the change list has missing or unexpected fields'];
+    if (ch.contract !== R42.contract || ch.treeFrom !== R42.from || ch.treeTo !== R42.to) return ['the change list is for another version'];
+    if (!same(ch.navigationAppend, { [R42.area]: R42.created.map(c => c.node.id) }, canon)) return ['the change list may only add the two new topics at the end of System Design'];
+    const e = [], nodes = isObj(prev) && Array.isArray(prev.nodes) ? prev.nodes : [], at = new Map(nodes.map(n => [n.id, n])), want = [], parts = n => ({ title: n.title, resources: n.resources, checkIds: n.checkIds, drillIds: n.drillIds }), none = { resources: [], checkIds: [] };
+    const listed = r => nodes.some(n => n.resources.includes(r) || n.cheatSheetId === r), asked = r => nodes.some(n => n.checkIds.includes(r));
+    for (const c of R42.nodes) { const o = at.get(c.id); if (!o) { e.push(c.id + ' is not in the baseline'); continue; } if ((o.cheatSheetId || null) !== c.sheetBefore) e.push(c.id + ': the main sheet of the baseline differs');
+      for (const r of [...c.lead, ...c.tail, ...(c.sheetAfter === c.sheetBefore ? [] : [c.sheetAfter])]) if (listed(r)) e.push(`${c.id}: ${r} is already listed`);
+      for (const r of c.checkIds) if (asked(r)) e.push(`${c.id}: ${r} is already listed`);
+      want.push({ id: c.id, before: parts(o), after: parts(grow42(o, c)), added: { resources: [...c.lead, ...c.tail], checkIds: c.checkIds, drillIds: [] }, retiredFromTopic: none, sheetBefore: c.sheetBefore, sheetAfter: c.sheetAfter }); }
+    for (const { node: n, shared } of R42.created) { if (at.has(n.id)) e.push(n.id + ': listed as new but already exists'); if (nodes.some(o => o.order === n.order)) e.push(`${n.id}: the number ${n.order} is already in use`);
+      for (const p of n.prereqs) if (!at.has(p)) e.push(`${n.id}: ${p} is not in the baseline`);
+      for (const r of [...n.resources, n.cheatSheetId]) if (listed(r) !== shared.includes(r)) e.push(`${n.id}: ${r} is ${shared.includes(r) ? 'not in the baseline' : 'already listed'}`);
+      for (const r of n.checkIds) if (asked(r)) e.push(`${n.id}: ${r} is already listed`);
+      want.push({ id: n.id, created: n, added: { resources: n.resources, checkIds: n.checkIds, drillIds: n.drillIds }, retiredFromTopic: none, sheetBefore: null, sheetAfter: n.cheatSheetId }); }
+    return e.length ? e : same(ch.nodeChanges, want, canon) ? [] : ['the change list differs from the three approved topic changes and the two approved new topics'];
+  }
+  /* prev = the 1.41.0 tree, already accepted by its own chain. The whole tree must equal it with these three topic changes and the two new topics at the end. */
+  function vTree42(t, prev, ch, ids, vocab, deps) {
+    if (!isObj(t) || !Array.isArray(t.nodes)) return ['tree is not an object'];
+    if (t.requiresContract !== R42.contract) return [`tree ${R42.to} must carry requiresContract "${R42.contract}"`];
+    if (t.treeVersion !== R42.to) return [`expected tree ${R42.to}, got ${t.treeVersion}`];
+    if (!isObj(prev) || prev.treeVersion !== R42.from || prev.requiresContract !== R42.contract) return [`tree ${R42.to} needs the ${R42.from} baseline`];
+    const ce = change42Errors(ch, prev, deps.canon); if (ce.length) return ce;
+    const { requiresContract, ...rest } = t, e = deps.vTree(rest, ids, vocab); if (e.length) return e;
+    const by = new Map(R42.nodes.map(c => [c.id, c])), want = { ...prev, treeVersion: R42.to, nodes: [...prev.nodes.map(n => by.has(n.id) ? grow42(n, by.get(n.id)) : n), ...R42.created.map(c => c.node)] };
+    if (same(want, t, deps.canon)) return [];
+    if (want.nodes.map(n => n.id).join() !== t.nodes.map(n => n.id).join()) e.push('the topic list differs from the authorized list');
+    const got = new Map(t.nodes.map(n => [n.id, n])); for (const n of want.nodes) if (got.has(n.id) && !same(n, got.get(n.id), deps.canon)) e.push(n.id + ': differs from the authorized change');
+    return e.length ? e : ['the tree differs from the authorized change'];
+  }
+  function vNav42(m, prev, tree, deps) {
+    if (!isObj(m) || !isObj(m.categories)) return ['navigation map is missing'];
+    if (m.requiresContract !== R42.contract) return [`navigation map ${R42.to} lacks the ${R42.contract} marker`];
+    if (m.treeVersion !== R42.to || !isObj(tree) || tree.treeVersion !== R42.to || !isObj(prev) || prev.treeVersion !== R42.from) return ['navigation map version does not match its tree or baseline'];
+    const e = [...deps.validateNavMap(m, tree).errors]; const want = Object.fromEntries(Object.entries(prev.categories).map(([k, x]) => [k, k === R42.area ? [...x, ...R42.created.map(c => c.node.id)] : x])); if (!same({ ...prev, treeVersion: R42.to, categories: want }, m, deps.canon)) e.push('navigation map differs from the authorized change');
+    return e;
+  }
+  /* The same test as frozen37, for 1.42.0. */
+  function frozen42(got) {
+    for (const [k, x] of Object.entries(R42.hashes)) if (got[k] !== 'sha256:' + x) return `the bundled ${k} of ${R42.to} is not the approved one`;
+    return JSON.stringify(got.packs) === JSON.stringify(R42.packs.map(([i, v, x]) => [i, v, 'sha256:' + x])) ? '' : `the packs of ${R42.to} are not the approved ones`;
+  }
   /* What must be stored before 1.33.0 is used. need: [{packId, version, hash, items: [[ref, hash]]}]; recs: installed pack records; items: Map(ref -> stored item record); rehash: Map(ref -> hash recomputed from the stored content) for the added and changed items. */
   function installErrors(need, recs, items, rehash, rejected, badPacks) {
     const out = [], rej = rejected || new Map();
@@ -466,6 +524,6 @@ const SUCC = (() => {
     if (!L.has(r.id)) return { state: 'invalid', why: `it does not belong to its pack version ${r.packId} ${r.packVersion}` };
     return own && [...own.values()].some(x => x.has(r.id)) ? { state: 'active', why: '' } : { state: 'pending', why: `the install of ${r.packId} was not completed` };
   }
-  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, change41Errors, vTree41, vNav41, frozen41, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
+  return { vTree33, vNav33, change34Errors, vTree34, vNav34, change35Errors, vTree35, vNav35, change36Errors, vTree36, vNav36, change37Errors, vTree37, vNav37, frozen37, change38Errors, vTree38, vNav38, frozen38, change39Errors, vTree39, vNav39, frozen39, change40Errors, vTree40, vNav40, frozen40, change41Errors, vTree41, vNav41, frozen41, change42Errors, vTree42, vNav42, frozen42, installErrors, itemRecError, packRecError, packKey, mergePacks, lists, itemOwner };
 })();
 if (typeof module !== 'undefined') module.exports = SUCC;

@@ -1,0 +1,367 @@
+{
+  "contract": "1.4.0",
+  "treeFrom": "1.41.0",
+  "treeTo": "1.42.0",
+  "navigationAppend": {
+    "System Design": [
+      "sd-redis",
+      "sd-key-value-wide-column"
+    ]
+  },
+  "nodeChanges": [
+    {
+      "id": "kafka",
+      "before": {
+        "title": "Kafka",
+        "resources": [
+          "resource-ka"
+        ],
+        "checkIds": [],
+        "drillIds": []
+      },
+      "after": {
+        "title": "Kafka",
+        "resources": [
+          "card-kafka-start",
+          "card-kafka-write",
+          "card-kafka-read",
+          "card-kafka-fail",
+          "card-kafka-choose",
+          "sheet-kafka-practice",
+          "resource-ka"
+        ],
+        "checkIds": [
+          "check-sd-321",
+          "check-sd-322",
+          "check-sd-323",
+          "check-sd-324",
+          "check-sd-325",
+          "check-sd-326"
+        ],
+        "drillIds": []
+      },
+      "added": {
+        "resources": [
+          "card-kafka-start",
+          "card-kafka-write",
+          "card-kafka-read",
+          "card-kafka-fail",
+          "card-kafka-choose",
+          "sheet-kafka-practice"
+        ],
+        "checkIds": [
+          "check-sd-321",
+          "check-sd-322",
+          "check-sd-323",
+          "check-sd-324",
+          "check-sd-325",
+          "check-sd-326"
+        ],
+        "drillIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": null,
+      "sheetAfter": "sheet-kafka-choose"
+    },
+    {
+      "id": "sd-caching",
+      "before": {
+        "title": "Caching",
+        "resources": [
+          "card-sdf-cache-start",
+          "card-sdf-cache-flow",
+          "card-sdf-cache-writes",
+          "card-sdf-cache-races",
+          "card-sdf-cache-stampede",
+          "card-sdf-cache-choose",
+          "card-sdf-freshness",
+          "card-sdf-herd",
+          "card-sdf-edge",
+          "sheet-sdf-cache-interview",
+          "sheet-sdf-cache-practice",
+          "resource-sdf-leases",
+          "resource-sdf-eviction",
+          "resource-sdf-cache-practice",
+          "resource-sdf-cache-http",
+          "resource-sdf-cache-persistence",
+          "resource-sdf-cache-hi",
+          "resource-sdf-cache-hi-reads",
+          "resource-sdf-cache-hi-distributed",
+          "sheet-sdf-scaling-reads"
+        ],
+        "checkIds": [
+          "check-sd-201",
+          "check-sd-202",
+          "check-sd-203",
+          "check-sd-27",
+          "check-sd-28",
+          "check-sd-204",
+          "check-sd-205"
+        ],
+        "drillIds": []
+      },
+      "after": {
+        "title": "Caching",
+        "resources": [
+          "card-sdf-cache-start",
+          "card-sdf-cache-flow",
+          "card-sdf-cache-writes",
+          "card-sdf-cache-races",
+          "card-sdf-cache-stampede",
+          "card-sdf-cache-choose",
+          "card-sdf-freshness",
+          "card-sdf-herd",
+          "card-sdf-edge",
+          "sheet-sdf-cache-interview",
+          "sheet-sdf-cache-practice",
+          "resource-sdf-leases",
+          "resource-sdf-eviction",
+          "resource-sdf-cache-practice",
+          "resource-sdf-cache-http",
+          "resource-sdf-cache-persistence",
+          "resource-sdf-cache-hi",
+          "resource-sdf-cache-hi-reads",
+          "resource-sdf-cache-hi-distributed",
+          "sheet-sdf-scaling-reads",
+          "sheet-sdf-cache-routing"
+        ],
+        "checkIds": [
+          "check-sd-201",
+          "check-sd-202",
+          "check-sd-203",
+          "check-sd-27",
+          "check-sd-28",
+          "check-sd-204",
+          "check-sd-205"
+        ],
+        "drillIds": []
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-cache-routing"
+        ],
+        "checkIds": [],
+        "drillIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-cache-guide",
+      "sheetAfter": "sheet-sdf-cache-guide"
+    },
+    {
+      "id": "sd-partitioning",
+      "before": {
+        "title": "Partition keys and online moves",
+        "resources": [
+          "card-sdf-part-start",
+          "card-sdf-part-choose",
+          "card-sdf-placement",
+          "card-sdf-skew",
+          "card-sdf-scatter",
+          "card-sdf-move",
+          "sheet-sdf-partition-interview",
+          "resource-sdf-shards",
+          "resource-sdf-stripes",
+          "resource-sdf-hotspot",
+          "resource-sdf-slots",
+          "sheet-sdf-scaling-writes",
+          "sheet-sdf-part-practice",
+          "resource-sdf-ring",
+          "resource-sdf-hi-sharding",
+          "resource-sdf-hi-hashing"
+        ],
+        "checkIds": [
+          "check-sd-49",
+          "check-sd-212",
+          "check-sd-213",
+          "check-sd-214",
+          "check-sd-215",
+          "check-sd-53",
+          "check-sd-54"
+        ],
+        "drillIds": []
+      },
+      "after": {
+        "title": "Partition keys and online moves",
+        "resources": [
+          "card-sdf-part-start",
+          "card-sdf-part-choose",
+          "card-sdf-placement",
+          "card-sdf-skew",
+          "card-sdf-scatter",
+          "card-sdf-move",
+          "sheet-sdf-partition-interview",
+          "resource-sdf-shards",
+          "resource-sdf-stripes",
+          "resource-sdf-hotspot",
+          "resource-sdf-slots",
+          "sheet-sdf-scaling-writes",
+          "sheet-sdf-part-practice",
+          "resource-sdf-ring",
+          "resource-sdf-hi-sharding",
+          "resource-sdf-hi-hashing",
+          "sheet-sdf-cache-routing"
+        ],
+        "checkIds": [
+          "check-sd-49",
+          "check-sd-212",
+          "check-sd-213",
+          "check-sd-214",
+          "check-sd-215",
+          "check-sd-53",
+          "check-sd-54"
+        ],
+        "drillIds": []
+      },
+      "added": {
+        "resources": [
+          "sheet-sdf-cache-routing"
+        ],
+        "checkIds": [],
+        "drillIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": "sheet-sdf-partition-guide",
+      "sheetAfter": "sheet-sdf-partition-guide"
+    },
+    {
+      "id": "sd-redis",
+      "created": {
+        "id": "sd-redis",
+        "title": "Redis in practice",
+        "group": "swe",
+        "order": 102,
+        "prereqs": [
+          "sd-caching",
+          "sd-partitioning"
+        ],
+        "skills": [
+          "system-design",
+          "system-design-caching"
+        ],
+        "resources": [
+          "card-redis-start",
+          "card-redis-survive",
+          "card-redis-atomic",
+          "card-redis-handover",
+          "card-redis-grow",
+          "sheet-redis-practice",
+          "resource-sdf-eviction",
+          "resource-sdf-slots",
+          "resource-sdf-cache-persistence",
+          "sheet-sdf-cache-routing"
+        ],
+        "cheatSheetId": "sheet-redis-choose",
+        "checkIds": [
+          "check-sd-315",
+          "check-sd-316",
+          "check-sd-317",
+          "check-sd-318",
+          "check-sd-319",
+          "check-sd-320"
+        ],
+        "drillIds": []
+      },
+      "added": {
+        "resources": [
+          "card-redis-start",
+          "card-redis-survive",
+          "card-redis-atomic",
+          "card-redis-handover",
+          "card-redis-grow",
+          "sheet-redis-practice",
+          "resource-sdf-eviction",
+          "resource-sdf-slots",
+          "resource-sdf-cache-persistence",
+          "sheet-sdf-cache-routing"
+        ],
+        "checkIds": [
+          "check-sd-315",
+          "check-sd-316",
+          "check-sd-317",
+          "check-sd-318",
+          "check-sd-319",
+          "check-sd-320"
+        ],
+        "drillIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": null,
+      "sheetAfter": "sheet-redis-choose"
+    },
+    {
+      "id": "sd-key-value-wide-column",
+      "created": {
+        "id": "sd-key-value-wide-column",
+        "title": "Key-value and wide-column databases",
+        "group": "swe",
+        "order": 103,
+        "prereqs": [
+          "sd-data-store-selection",
+          "sd-partitioning",
+          "sd-replication"
+        ],
+        "skills": [
+          "system-design",
+          "sd-data-modeling"
+        ],
+        "resources": [
+          "card-sdf-kv-start",
+          "card-sdf-ddb-index",
+          "card-sdf-ddb-capacity",
+          "resource-sdf-ddb-model",
+          "card-sdf-cql-buckets",
+          "card-sdf-cql-repair",
+          "resource-sdf-cql-model"
+        ],
+        "cheatSheetId": "sheet-sdf-kv-choose",
+        "checkIds": [
+          "check-sd-kv-01",
+          "check-sd-kv-02",
+          "check-sd-kv-03",
+          "check-sd-kv-04",
+          "check-sd-kv-05",
+          "check-sd-kv-06"
+        ],
+        "drillIds": []
+      },
+      "added": {
+        "resources": [
+          "card-sdf-kv-start",
+          "card-sdf-ddb-index",
+          "card-sdf-ddb-capacity",
+          "resource-sdf-ddb-model",
+          "card-sdf-cql-buckets",
+          "card-sdf-cql-repair",
+          "resource-sdf-cql-model"
+        ],
+        "checkIds": [
+          "check-sd-kv-01",
+          "check-sd-kv-02",
+          "check-sd-kv-03",
+          "check-sd-kv-04",
+          "check-sd-kv-05",
+          "check-sd-kv-06"
+        ],
+        "drillIds": []
+      },
+      "retiredFromTopic": {
+        "resources": [],
+        "checkIds": []
+      },
+      "sheetBefore": null,
+      "sheetAfter": "sheet-sdf-kv-choose"
+    }
+  ]
+}
